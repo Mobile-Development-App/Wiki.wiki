@@ -12,5 +12,5 @@
 
 | Micro-Sprint | Due Date |
 |---|---|
-| MS1 | (Optional) January 24th, 5:00 AM |
-| MS2 | January 31st, 5:00 AM |
+| [[MS1]] | (Optional) January 24th, 5:00 AM |
+| [[MS2]] | January 31st, 5:00 AM |
