@@ -96,6 +96,17 @@ Interviewee: Juanes
 | 4 | Unclear merchant names create confusion and anxiety. | Reviews statements and sometimes can’t recognize transactions or recall their purpose. | Bank descriptions are vague and memory fades quickly. | Students who rely on statements to track spending. |
 | 5 | The solution is attractive but privacy is the main barrier. | Would try auto-categorization, prefers being asked when the app is unsure, and wants clear summaries. | Convenience matters, but adoption requires strong privacy guarantees. | Students open to fintech tools but sensitive to privacy. |
 
+### Interview 2 Situations  
+Interviewer: Juan Felipe Ledesma  
+Interviewee: Andresito
+
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | A viewer feels mainstream platforms have become “watered down” and less authentic. | Watches YouTube frequently and notices creators bleep words, avoid certain topics, or change their tone to stay safe. | Platform rules and monetization pressure push creators to self-censor, reducing spontaneity and authenticity. | Adult viewers and older teens who value raw, honest humor and commentary. |
+| 2 | The viewer struggles to find “uncensored” content in one reliable place. | Switches between platforms (clips, Twitch, Reddit/Twitter, older videos) to find the raw version of content. | Content is fragmented across different spaces; what’s removed or restricted on one platform appears elsewhere inconsistently. | Viewers who actively search for edgy/mature content and dislike platform-hopping. |
+| 3 | Creators’ fear of penalties affects the viewing experience directly. | Notices coded language, heavy censoring, clickbait titles, and overly safe content strategies. | Creators avoid demonetization, strikes, reduced reach, or removal—so they optimize for safety rather than originality. | Viewers of comedy/commentary/prank content; creators who depend on platform revenue. |
+| 4 | The idea of an adult-friendly platform is appealing, but safety boundaries are critical. | Reacts positively to “more freedom,” but immediately worries about toxicity if there’s no control. | Viewers want adult freedom (language, edgy humor) without harassment, hate, doxxing, or harmful behavior taking over. | Users who want mature content but still want a safe, non-toxic community. |
+| 5 | Trust depends on strong age-gating, filters, and transparent moderation. | Wants serious age verification, content toggles (mature language, dark humor, pranks), block/report tools, and clear moderation explanations. | A freer platform must protect users and remain fair; otherwise it becomes unsafe or “turns restrictive again.” | Adults willing to try an alternative platform, especially if control + transparency are built-in. |
 
 
 
