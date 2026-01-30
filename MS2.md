@@ -61,6 +61,8 @@ To better understand this problem, we designed a semi-structured interview focus
 | **Alternative Solutions** | - If you couldn’t use a platform like this, how do you solve this problem today (other platforms, forums, clips, VPN, older videos, etc.)? <br>- What do you dislike about your current workaround? | - Understand current coping strategies and gaps. <br>- Identify opportunity areas for differentiation. |
 | **Closing** | - Thank you so much for your time and insights. <br>- Would you be open to testing a prototype later? <br>- If this platform existed, what’s the one feature that would make you recommend it to friends? | - Close respectfully. <br>- Keep contact for testing and follow-up. <br>- Capture the strongest “must-have” value driver. |
 
+### Questions for Problem: Smart Spending Tracker (Finance Autocategorization)
+
 #### Version implemented by Santiago Orduz
 
 | Step | Question | Purpose |
