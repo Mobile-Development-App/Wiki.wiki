@@ -138,6 +138,8 @@ Interviewee: Juan Felipe Cano
 | 4 | Overspending causes stress and financial anxiety. | Notices low account balance late in the month. | Lack of visibility prevents proactive financial decisions. | Students concerned about saving and financial control. |
 | 5 | Automation is attractive if it reduces effort. | Would use an app that automatically categorizes expenses with minimal interaction. | Reducing friction increases the likelihood of sustained use. | Students looking for low-effort financial tools. |
 
+### Interview 4 Situations
+
 Interviewer: Luis Borbon Holguin 
 Interviewee: Edna Romero
 
