@@ -93,6 +93,8 @@ To explore this problem, we conducted one in-depth interview. For the interview,
 - A full transcript  
 - A short summary in audio format (no longer than 5 minutes)
 
+> **Note:** Professor Camilo clarified that each interview should have its own individual summary (so we did one summary per interview).
+
 The table below lists the interview along with links to all supporting materials.
 
 | № | Interviewer | Interviewee | Problem | Full Interview | Interview Summary |
@@ -200,6 +202,10 @@ What we did in Convergence:
 To keep it simple, we created a **new board** under the Divergence one and dragged each sticky note into a “cluster” (one cluster = one feature theme). This made it easier to see the main building blocks of the solution and how they could fit into one consistent inventory tool.
 
 The image below shows the **Convergence board**, where the ideas are grouped into categories for Problem 2.
+
+![Converge](https://github.com/user-attachments/assets/bd94956e-d9fd-43ee-87de-744a8f391b50)
+
+This approach helped us turn a big list of scattered ideas into a clear set of themes, which will steer what we build and test next.
 
 ## 7. Video of the solution prototype
 
