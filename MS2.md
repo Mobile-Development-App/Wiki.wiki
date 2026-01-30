@@ -71,3 +71,10 @@ Interviewee: Juanes
 | 3 | Small purchases accumulate and cause overspending. | Buys frequent small items (especially coffee), which feel insignificant but add up monthly. | Micro-spending is easy to ignore and hard to remember later. | Students with frequent day-to-day purchases. |
 | 4 | Unclear merchant names create confusion and anxiety. | Reviews statements and sometimes can’t recognize transactions or recall their purpose. | Bank descriptions are vague and memory fades quickly. | Students who rely on statements to track spending. |
 | 5 | The solution is attractive but privacy is the main barrier. | Would try auto-categorization, prefers being asked when the app is unsure, and wants clear summaries. | Convenience matters, but adoption requires strong privacy guarantees. | Students open to fintech tools but sensitive to privacy. |
+
+
+
+
+
+
+https://coffee-mind-69929893.figma.site
