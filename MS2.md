@@ -20,6 +20,8 @@
     - [Interview 4 Situations](#interview-4-situations)
   - [5. Journey Maps](#5-journey-maps)
   - [6. Brainstorming Process](#6-Brainstorming-Process)
+    - [Divergence](#divergence)
+    - [Convergence](#convergence)
   - [7. Video of the solution prototype](#7-video-of-the-solution-prototype)
 
 ---
@@ -156,26 +158,31 @@ Interviewee: Edna Romero
 
 ## 6. Brainstorming Process
 
-Our brainstorming session happened on Friday, January 23, during our in-class time. The goal was to turn what we had learned so far into concrete solution ideas for the two problems we were focusing on at that moment:
+Our brainstorming session took place on **Friday, January 23**, during **class time**. The goal was to turn what we had learned from interviews and our problem definitions into **clear solution ideas** for the **two problems we were focusing on at that moment**:
 
-- **Smart Spending Tracker (Finance Autocategorization)**: helping students track spending automatically across cards/accounts, with categories, summaries, and useful alerts.
-- **Inventory Management for Small Stores**: helping shop owners keep track of products, stock levels, pricing, and alerts (like low stock or expiration).
+- **Smart Spending Tracker (Finance Autocategorization):** helping students understand and organize their spending automatically across multiple cards/accounts, using categories, summaries, and useful alerts.
+- **Inventory Management for Stores:** helping small shop owners manage products, stock levels, pricing, and alerts (such as low stock or expiration).
 
-Since we already had interview insights and early problem definitions, we used them as the base to brainstorm features, user flows, and possible app approaches for both topics.
-
-This activity was part of the Ideate stage in the Design Thinking process. We first generated many ideas quickly, and then we organized them to identify the most promising directions.
+Since we already had insights from the interviews and early problem statements, we used those as the base to brainstorm possible features, user flows, and app approaches for both topics. This activity belongs to the **Ideate** stage in the Design Thinking process: we first created lots of ideas fast, and then organized them to see which directions looked most promising.
 
 ### Divergence
 
-We started with a Divergence phase, focused on creating a lot of options before choosing. During this part:
+We started with a Divergence phase, focused on producing **many ideas before deciding** which ones were best. During this part:
 
-- Everyone shared ideas freely, without filtering too early.
-- We avoided criticizing ideas while they were being proposed.
-- We included both realistic ideas and more creative ones to explore more possibilities.
-- We worked face-to-face in the classroom, discussing and writing ideas down fast so we could group them later.
+- Everyone shared ideas freely without filtering too early.
+- We avoided judging ideas while they were being proposed.
+- We included both realistic and more creative ideas to explore more possibilities.
+- Because we were working in person, we discussed ideas out loud and wrote them down quickly so we could group them later.
 
-The image below shows the complete brainstorming board with all the ideas we generated.
+The images below show the complete brainstorming board. To make the information easier to read, we **split the brainstorm into two sections**, one for each problem.
 
+## Problem 1 — Smart Spending Tracker (Finance Autocategorization)
+
+![BRAINSTORM (2)](https://github.com/user-attachments/assets/b4112284-2ef9-4835-bc0f-3126dda6b32d)
+
+## Problem 2 — Inventory Management for Stores
+
+![Problem2](https://github.com/user-attachments/assets/65fef422-b876-42b6-8a8d-a725da1732ea)
 
 ## 7. Video of the solution prototype
 
