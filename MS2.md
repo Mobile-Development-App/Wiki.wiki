@@ -80,6 +80,9 @@ Interviewee: Juanes
 
 
 
+
+## 5. Journey Maps
+
 ## 6. Video of the solution prototype
 
 [Figma](https://coffee-mind-69929893.figma.site)
