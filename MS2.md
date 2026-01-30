@@ -5,14 +5,21 @@
   - [Index](#index)
   - [1. Selection of Problems](#1-selection-of-problems)
     - [Smart Spending Tracker (Finance Autocategorization)](#smart-spending-tracker-finance-autocategorization)
+    - [Uncensored Video Platform (Adult-Friendly Creator Freedom)](#uncensored-video-platform-adult-friendly-creator-freedom)
   - [2. Interview Structure](#2-interview-structure)
     - [Questions for Problem: Smart Spending Tracker (Finance Autocategorization)](#questions-for-problem-smart-spending-tracker-finance-autocategorization)
       - [Version implemented by Angel Peñaranda](#version-implemented-by-angel-peñaranda)
+      - [Version implemented by Santiago Orduz](#version-implemented-by-santiago-orduz)
+    - [Questions for Problem: Adult-Friendly Video Platform (Less Restrictive Creator Freedom)](#questions-for-problem-adult-friendly-video-platform-less-restrictive-creator-freedom)
+      - [Version implemented by Juan Felipe Ledesma](#version-implemented-by-juan-felipe-ledesma)
   - [3. Interviews](#3-interviews)
   - [4. Interview Situations](#4-interview-situations)
     - [Interview 1 Situations](#interview-1-situations)
-  - [5. Journey Maps](#5-Journey-Maps)
-  - [7. Video of the solution prototype](#7-Video-of-the-solution-prototype)
+    - [Interview 2 Situations](#interview-2-situations)
+    - [Interview 3 Situations](#interview-3-situations)
+    - [Interview 4 Situations](#interview-4-situations)
+  - [5. Journey Maps](#5-journey-maps)
+  - [7. Video of the solution prototype](#7-video-of-the-solution-prototype)
 
 ---
 
@@ -45,6 +52,18 @@ To better understand this problem, we designed a semi-structured interview focus
 | **Alternative Solutions** | - If you couldn’t use an app like this, how would you solve the problem today? | - Understand current workaround and limitations. |
 | **Closing** | - Thank you so much for your time and insights. <br>- Would you be open to testing a prototype later? <br>- Would you like to be informed about the results or progress of this project? | - Close respectfully. <br>- Keep contact for testing and follow-up. |
 
+#### Version implemented by Santiago Orduz
+
+| Step | Question | Purpose |
+|------|----------|---------|
+| **Introduction** | - Do you manage your own spending? | - Understand level of financial independence. |
+| **Context & Habits** | - What kind of expenses do you usually have during a normal week? <br>- How clear are you about how much money you spend in a month? <br>- How often do you check your bank balance or transactions? | - Understand everyday spending behavior. <br>- Assess awareness of monthly expenses. |
+| **Current Tracking** | - Do you currently track your expenses in any way? <br>- How do you usually try to control your spending? | - Identify existing tracking methods. <br>- Understand current coping strategies. |
+| **Challenges** | - Have you had a situation where you realized you spent more money than expected? <br>- What is the most frustrating part about managing your expenses? <br>- Do small purchases add up more than you expect? | - Identify main pain points. <br>- Reveal hidden or underestimated spending patterns. |
+| **Experience with Tools** | - Have you ever used an expense tracking app? <br>- Why did you stop using it? | - Understand limitations of existing solutions. <br>- Identify reasons for abandonment. |
+| **Needs & Expectations** | - If an app automatically categorized your expenses, would you use it? Why or why not? <br>- What would an expense app need to do for you to use it regularly? | - Validate interest in automation. <br>- Identify key adoption drivers. |
+| **Closing** | - Would you be open to testing a prototype in the future? | - Validate willingness to engage in future stages. |
+
 ### Questions for Problem: Adult-Friendly Video Platform (Less Restrictive Creator Freedom)
 
 #### Version implemented by Juan Felipe Ledesma
@@ -61,22 +80,6 @@ To better understand this problem, we designed a semi-structured interview focus
 | **Alternative Solutions** | - If you couldn’t use a platform like this, how do you solve this problem today (other platforms, forums, clips, VPN, older videos, etc.)? <br>- What do you dislike about your current workaround? | - Understand current coping strategies and gaps. <br>- Identify opportunity areas for differentiation. |
 | **Closing** | - Thank you so much for your time and insights. <br>- Would you be open to testing a prototype later? <br>- If this platform existed, what’s the one feature that would make you recommend it to friends? | - Close respectfully. <br>- Keep contact for testing and follow-up. <br>- Capture the strongest “must-have” value driver. |
 
-### Questions for Problem: Smart Spending Tracker (Finance Autocategorization)
-
-#### Version implemented by Santiago Orduz
-
-| Step | Question | Purpose |
-|------|----------|---------|
-| **Introduction** | - Do you manage your own spending? | - Understand level of financial independence. |
-| **Context & Habits** | - What kind of expenses do you usually have during a normal week? <br>- How clear are you about how much money you spend in a month? <br>- How often do you check your bank balance or transactions? | - Understand everyday spending behavior. <br>- Assess awareness of monthly expenses. |
-| **Current Tracking** | - Do you currently track your expenses in any way? <br>- How do you usually try to control your spending? | - Identify existing tracking methods. <br>- Understand current coping strategies. |
-| **Challenges** | - Have you had a situation where you realized you spent more money than expected? <br>- What is the most frustrating part about managing your expenses? <br>- Do small purchases add up more than you expect? | - Identify main pain points. <br>- Reveal hidden or underestimated spending patterns. |
-| **Experience with Tools** | - Have you ever used an expense tracking app? <br>- Why did you stop using it? | - Understand limitations of existing solutions. <br>- Identify reasons for abandonment. |
-| **Needs & Expectations** | - If an app automatically categorized your expenses, would you use it? Why or why not? <br>- What would an expense app need to do for you to use it regularly? | - Validate interest in automation. <br>- Identify key adoption drivers. |
-| **Closing** | - Would you be open to testing a prototype in the future? | - Validate willingness to engage in future stages. |
-
-
-
 ---
 
 ## 3. Interviews
@@ -91,11 +94,10 @@ The table below lists the interview along with links to all supporting materials
 
 | № | Interviewer | Interviewee | Problem | Full Interview | Interview Summary |
 |---|---|---|---|---|---|
-| 1 | Angel Peñaranda | Juanes | Smart Spending Tracker (Finance Autocategorization) | [Full audio](https://uniandes-my.sharepoint.com/:v:/g/personal/a_penarandap_uniandes_edu_co/IQDUb9KBOoIESLz56yQUgzBaAR8pXCym2P9lWo-eS06cZJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=arDV66) <br> <br>[Interview transcript](https://uniandes-my.sharepoint.com/:w:/g/personal/a_penarandap_uniandes_edu_co/IQAcsqN1Rv-UQprc81YHdH70AU3HaI3fCcNLUUYsTMzBlm0?e=S69nPV) | [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd) |
-| 2 | Juan Felipe Ledesma | Andresito | Explicit youtube | [Full audio](https://youtu.be/2qhzXpovhWY)| [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd)|
-| 3 | Santiago Orduz | Juan Felipe Cano | Smart Spending Tracker (Finance Autocategorization) | Interview transcript | Interview summary |
-| 4 | Luis Borbon Holguin | Edna Romero | Inventory in supermarket | Interview transcript | [Interview Summary](https://uniandes-my.sharepoint.com/:v:/g/personal/l_borbonh_uniandes_edu_co/IQBltsFQiu2NRqMsSLRo2L6mAZK-rvyvISHbipYpNWahjyo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=WjJS6F)|
-
+| 1 | Angel Peñaranda | Juanes | Smart Spending Tracker (Finance Autocategorization) | [Full audio](https://uniandes-my.sharepoint.com/:v:/g/personal/a_penarandap_uniandes_edu_co/IQDUb9KBOoIESLz56yQUgzBaAR8pXCym2P9lWo-eS06cZJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=arDV66) <br><br>[Interview transcript](https://uniandes-my.sharepoint.com/:w:/g/personal/a_penarandap_uniandes_edu_co/IQAcsqN1Rv-UQprc81YHdH70AU3HaI3fCcNLUUYsTMzBlm0?e=S69nPV) | [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd) |
+| 2 | Santiago Orduz | Juan Felipe Cano | Smart Spending Tracker (Finance Autocategorization) | Interview transcript | Interview summary |
+| 3 | Juan Felipe Ledesma | Andresito | Explicit youtube | [Full audio](https://youtu.be/2qhzXpovhWY) | [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd) |
+| 4 | Luis Borbon Holguin | Edna Romero | Inventory in supermarket | Interview transcript | [Interview Summary](https://uniandes-my.sharepoint.com/:v:/g/personal/l_borbonh_uniandes_edu_co/IQBltsFQiu2NRqMsSLRo2L6mAZK-rvyvISHbipYpNWahjyo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=WjJS6F) |
 
 ---
 
@@ -113,19 +115,7 @@ Interviewee: Juanes
 | 4 | Unclear merchant names create confusion and anxiety. | Reviews statements and sometimes can’t recognize transactions or recall their purpose. | Bank descriptions are vague and memory fades quickly. | Students who rely on statements to track spending. |
 | 5 | The solution is attractive but privacy is the main barrier. | Would try auto-categorization, prefers being asked when the app is unsure, and wants clear summaries. | Convenience matters, but adoption requires strong privacy guarantees. | Students open to fintech tools but sensitive to privacy. |
 
-### Interview 2 Situations  
-Interviewer: Juan Felipe Ledesma  
-Interviewee: Andresito
-
-| Situation | What? | How? | Why? | Who? |
-|---|---|---|---|---|
-| 1 | A viewer feels mainstream platforms have become “watered down” and less authentic. | Watches YouTube frequently and notices creators bleep words, avoid certain topics, or change their tone to stay safe. | Platform rules and monetization pressure push creators to self-censor, reducing spontaneity and authenticity. | Adult viewers and older teens who value raw, honest humor and commentary. |
-| 2 | The viewer struggles to find “uncensored” content in one reliable place. | Switches between platforms (clips, Twitch, Reddit/Twitter, older videos) to find the raw version of content. | Content is fragmented across different spaces; what’s removed or restricted on one platform appears elsewhere inconsistently. | Viewers who actively search for edgy/mature content and dislike platform-hopping. |
-| 3 | Creators’ fear of penalties affects the viewing experience directly. | Notices coded language, heavy censoring, clickbait titles, and overly safe content strategies. | Creators avoid demonetization, strikes, reduced reach, or removal—so they optimize for safety rather than originality. | Viewers of comedy/commentary/prank content; creators who depend on platform revenue. |
-| 4 | The idea of an adult-friendly platform is appealing, but safety boundaries are critical. | Reacts positively to “more freedom,” but immediately worries about toxicity if there’s no control. | Viewers want adult freedom (language, edgy humor) without harassment, hate, doxxing, or harmful behavior taking over. | Users who want mature content but still want a safe, non-toxic community. |
-| 5 | Trust depends on strong age-gating, filters, and transparent moderation. | Wants serious age verification, content toggles (mature language, dark humor, pranks), block/report tools, and clear moderation explanations. | A freer platform must protect users and remain fair; otherwise it becomes unsafe or “turns restrictive again.” | Adults willing to try an alternative platform, especially if control + transparency are built-in. |
-
-### Interview 3 Situations
+### Interview 2 Situations
 
 Interviewer: Santiago Orduz  
 Interviewee: Juan Felipe Cano
@@ -138,9 +128,20 @@ Interviewee: Juan Felipe Cano
 | 4 | Overspending causes stress and financial anxiety. | Notices low account balance late in the month. | Lack of visibility prevents proactive financial decisions. | Students concerned about saving and financial control. |
 | 5 | Automation is attractive if it reduces effort. | Would use an app that automatically categorizes expenses with minimal interaction. | Reducing friction increases the likelihood of sustained use. | Students looking for low-effort financial tools. |
 
-### Interview 4 Situations
+### Interview 3 Situations  
+Interviewer: Juan Felipe Ledesma  
+Interviewee: Andresito
 
-Interviewer: Luis Borbon Holguin 
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | A viewer feels mainstream platforms have become “watered down” and less authentic. | Watches YouTube frequently and notices creators bleep words, avoid certain topics, or change their tone to stay safe. | Platform rules and monetization pressure push creators to self-censor, reducing spontaneity and authenticity. | Adult viewers and older teens who value raw, honest humor and commentary. |
+| 2 | The viewer struggles to find “uncensored” content in one reliable place. | Switches between platforms (clips, Twitch, Reddit/Twitter, older videos) to find the raw version of content. | Content is fragmented across different spaces; what’s removed or restricted on one platform appears elsewhere inconsistently. | Viewers who actively search for edgy/mature content and dislike platform-hopping. |
+| 3 | Creators’ fear of penalties affects the viewing experience directly. | Notices coded language, heavy censoring, clickbait titles, and overly safe content strategies. | Creators avoid demonetization, strikes, reduced reach, or removal—so they optimize for safety rather than originality. | Viewers of comedy/commentary/prank content; creators who depend on platform revenue. |
+| 4 | The idea of an adult-friendly platform is appealing, but safety boundaries are critical. | Reacts positively to “more freedom,” but immediately worries about toxicity if there’s no control. | Viewers want adult freedom (language, edgy humor) without harassment, hate, doxxing, or harmful behavior taking over. | Users who want mature content but still want a safe, non-toxic community. |
+| 5 | Trust depends on strong age-gating, filters, and transparent moderation. | Wants serious age verification, content toggles (mature language, dark humor, pranks), block/report tools, and clear moderation explanations. | A freer platform must protect users and remain fair; otherwise it becomes unsafe or “turns restrictive again.” | Adults willing to try an alternative platform, especially if control + transparency are built-in. |
+
+### Interview 4 Situations  
+Interviewer: Luis Borbon Holguin  
 Interviewee: Edna Romero
 
 | Situation | What? | How? | Why? | Who? |
@@ -149,8 +150,6 @@ Interviewee: Edna Romero
 | 2 | Register the basic information of each item in the system. | By implementing a preloaded national database within the software. | To speed up the process and avoid manually entering the information for each barcode from scratch. | Software developers and Edna Romero. |
 | 3 | Set the final selling price of the products. | By configuring the software to automatically apply a profit margin (e.g., 15%) over the entered cost. | Because the current system does not handle costs, and the owner must calculate and set each price manually. | Edna Romero assisted by the App’s functionality. |
 | 4 | Control product expiration dates and inventory levels. | Through App features that generate expiration alerts and notify minimum stock levels in storage. | To prevent products from expiring on shelves and ensure that merchandise is always available for sale. | Edna Romero through system monitoring. |
-
-
 
 ## 5. Journey Maps
 
