@@ -173,6 +173,23 @@ Interviewee: Edna Romero
 | 3 | Set the final selling price of the products. | By configuring the software to automatically apply a profit margin (e.g., 15%) over the entered cost. | Because the current system does not handle costs, and the owner must calculate and set each price manually. | Edna Romero assisted by the App’s functionality. |
 | 4 | Control product expiration dates and inventory levels. | Through App features that generate expiration alerts and notify minimum stock levels in storage. | To prevent products from expiring on shelves and ensure that merchandise is always available for sale. | Edna Romero through system monitoring. |
 
+
+
+
+
+### Interview 5 Situations
+
+| Situation | What?                                    | How?                     | Why?                  | Who?                 |
+| --------- | ---------------------------------------- | ------------------------ | --------------------- | -------------------- |
+| 1         | Restaurant depends on wholesale markets. | Buys from Abastos.       | Centralized sourcing. | Restaurant owners.   |
+| 2         | Price variability.                       | Prices change often.     | Market fluctuations.  | Buyers.              |
+| 3         | Quality issues.                          | Products arrive damaged. | Transport problems.   | Restaurants.         |
+| 4         | Time efficiency prioritized.             | Wants faster purchasing. | Operational workload. | Small businesses.    |
+| 5         | Interested in direct farmer connection.  | Would try platform.      | Efficiency.           | Early adopters.      |
+| 6         | Reliability required.                    | Needs compliance.        | Trust.                | Professional buyers. |
+
+
+
 ## 5. Journey Maps
 ### Smart Spending Tracker (Finance Autocategorization)
 
