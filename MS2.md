@@ -22,6 +22,7 @@ University students often lose track of their spending—not because they don’
 
 ### Uncensored Video Platform (Adult-Friendly Creator Freedom)
 Many viewers and creators feel that mainstream video platforms have become overly sanitized over the last decade—not because audiences only want “family-friendly” content, but because monetization rules, algorithmic penalties, and unclear moderation guidelines push creators to self-censor. As a result, creators avoid mature language, edgy comedy, and controversial-but-legitimate discussions, often “coding” their speech, bleeping words, or reshaping topics to stay eligible for recommendations and revenue. For viewers, this can make content feel less authentic, less spontaneous, and more repetitive, especially for adult audiences who want unfiltered humor and honest commentary. When people try to find “raw” content elsewhere, they typically bounce across multiple platforms (clips, forums, livestreams), which is fragmented and unreliable. There’s a need for a dedicated platform that supports adult-oriented creative freedom while still enforcing clear, consistent boundaries against harassment, hate, doxxing, and dangerous content—using strong age-gating, user-controlled content filters, transparent moderation decisions, and recommendation controls so the experience stays fun and authentic without becoming toxic or unsafe.
+
 ---
 
 ## 2. Interview Structure
