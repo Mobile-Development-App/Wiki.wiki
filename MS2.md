@@ -11,6 +11,7 @@
   - [3. Interviews](#3-interviews)
   - [4. Interview Situations](#4-interview-situations)
     - [Interview 1 Situations](#interview-1-situations)
+  - [5. Journey Maps](#5-Journey-Maps)
   - [6. Video of the solution prototype](#6-Video-of-the-solution-prototype)
 
 ---
