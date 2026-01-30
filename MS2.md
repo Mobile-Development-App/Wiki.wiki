@@ -83,6 +83,23 @@ To better understand this problem, we designed a semi-structured interview focus
 | **Alternative Solutions** | - If you couldn’t use a platform like this, how do you solve this problem today (other platforms, forums, clips, VPN, older videos, etc.)? <br>- What do you dislike about your current workaround? | - Understand current coping strategies and gaps. <br>- Identify opportunity areas for differentiation. |
 | **Closing** | - Thank you so much for your time and insights. <br>- Would you be open to testing a prototype later? <br>- If this platform existed, what’s the one feature that would make you recommend it to friends? | - Close respectfully. <br>- Keep contact for testing and follow-up. <br>- Capture the strongest “must-have” value driver. |
 
+### Questions for Problem: Inventory problem in a supermarket
+
+#### Version implemented by Luis Borbon Holguin
+
+| Step | Question | Purpose |
+|------|---------|---------|
+| Introduction | - Do you mind if I record this conversation?<br>- What is your name and the name of your business?<br>- Where is your supermarket located? | - Obtain consent to record.<br>- Identify the interviewee and business context.<br>- Establish geographic and operational setting. |
+| Business Context | - Approximately how many product references do you manage?<br>- Do you manage inventory yourself or with additional staff? | - Understand inventory scale (700–1,000 references).<br>- Identify workload concentration and responsibility. |
+| Current Inventory Process | - How long does it take you to complete a full inventory count?<br>- Do you perform inventory while the store is open to customers? | - Measure time impact (≈ one week).<br>- Identify operational interruptions during business hours. |
+| Complexity of References | - Do products usually have multiple sizes or flavors?<br>- Does each variation have a different barcode? | - Identify complexity caused by product variants.<br>- Validate barcode-based inventory challenges. |
+| Challenges | - What makes the inventory process take so long?<br>- Which part of the process feels the most exhausting or inefficient? | - Identify main pain points (manual scanning, interruptions).<br>- Validate need for optimization. |
+| Proposed Solutions | - Would a preloaded barcode database speed up your inventory process?<br>- Would you pay for an external team to perform inventory and provide technical support? | - Validate interest in software automation.<br>- Confirm willingness to pay for outsourced inventory services. |
+| Pricing & Automation | - Do you currently calculate product prices manually?<br>- Would you like the system to automatically apply a profit margin (e.g., 15%) when entering costs? | - Identify pricing pain points.<br>- Validate automation of profit margin calculation. |
+| Stock & Expiration Control | - Would alerts for product expiration dates be useful for your business?<br>- Would you like the system to notify you when stock reaches a minimum level? | - Reduce losses due to expired products.<br>- Improve restocking decisions and availability. |
+| Value Perception | - Which of these features would save you the most time?<br>- Which feature would you consider essential for adopting the app? | - Identify highest-value features.<br>- Prioritize development focus. |
+| Closing | - Would you be willing to use or test an improved inventory app?<br>- May we contact you again for follow-up or prototype testing? | - Measure adoption intent.<br>- Enable future validation and iteration. |
+
 ---
 
 ## 3. Interviews
