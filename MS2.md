@@ -174,8 +174,10 @@ Interviewee: Edna Romero
 | 4 | Control product expiration dates and inventory levels. | Through App features that generate expiration alerts and notify minimum stock levels in storage. | To prevent products from expiring on shelves and ensure that merchandise is always available for sale. | Edna Romero through system monitoring. |
 
 ## 5. Journey Maps
+### Smart Spending Tracker (Finance Autocategorization)
 
-<img width="1920" height="1080" alt="Journey Map(1)" src="https://github.com/user-attachments/assets/b688a4c4-bc14-40c6-bd2f-d4396cfd625b" />
+
+<img width="2160" height="1080" alt="Journey Map(1)" src="https://github.com/user-attachments/assets/b688a4c4-bc14-40c6-bd2f-d4396cfd625b" />
 
 
 ## 6. Brainstorming Process
