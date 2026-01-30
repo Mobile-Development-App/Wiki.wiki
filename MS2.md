@@ -175,6 +175,9 @@ Interviewee: Edna Romero
 
 ## 5. Journey Maps
 
+<img width="1920" height="1080" alt="Journey Map(1)" src="https://github.com/user-attachments/assets/b688a4c4-bc14-40c6-bd2f-d4396cfd625b" />
+
+
 ## 6. Brainstorming Process
 
 Our brainstorming session took place on **Friday, January 23**, during **class time**. The goal was to turn what we had learned from interviews and our problem definitions into **clear solution ideas** for the **two problems we were focusing on at that moment**:
