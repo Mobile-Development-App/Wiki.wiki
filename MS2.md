@@ -56,6 +56,8 @@ The table below lists the interview along with links to all supporting materials
 | № | Interviewer | Interviewee | Problem | Full Interview | Interview Summary |
 |---|---|---|---|---|---|
 | 1 | Angel Peñaranda | Juanes | Smart Spending Tracker (Finance Autocategorization) | [Full audio](https://uniandes-my.sharepoint.com/:v:/g/personal/a_penarandap_uniandes_edu_co/IQDUb9KBOoIESLz56yQUgzBaAR8pXCym2P9lWo-eS06cZJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=arDV66) <br> <br>[Interview transcript](https://uniandes-my.sharepoint.com/:w:/g/personal/a_penarandap_uniandes_edu_co/IQAcsqN1Rv-UQprc81YHdH70AU3HaI3fCcNLUUYsTMzBlm0?e=S69nPV) | [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd) |
+| 2 | Juan Felipe Ledesma | Andresito | Explicit youtube | [Full audio][((https://youtu.be/2qhzXpovhWY)[Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd) ]|
+
 
 ---
 
