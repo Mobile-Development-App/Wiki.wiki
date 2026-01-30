@@ -47,7 +47,7 @@ To better understand this problem, we designed a semi-structured interview focus
 
 ### Questions for Problem: Adult-Friendly Video Platform (Less Restrictive Creator Freedom)
 
-#### Version implemented by Juanfe Ledesma
+#### Version implemented by Juan Felipe Ledesma
 
 | Step | Question | Purpose |
 |---|---|---|
