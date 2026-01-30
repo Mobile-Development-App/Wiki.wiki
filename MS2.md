@@ -65,7 +65,7 @@ To better understand this problem, we designed a semi-structured interview focus
 
 | Step | Question | Purpose |
 |------|----------|---------|
-| **Introduction** | - Do you mind if I record this conversation? <br>- Do you manage your own spending? | - Obtain consent to record. <br>- Understand level of financial independence. |
+| **Introduction** | - Do you manage your own spending? | - Understand level of financial independence. |
 | **Context & Habits** | - What kind of expenses do you usually have during a normal week? <br>- How clear are you about how much money you spend in a month? <br>- How often do you check your bank balance or transactions? | - Understand everyday spending behavior. <br>- Assess awareness of monthly expenses. |
 | **Current Tracking** | - Do you currently track your expenses in any way? <br>- How do you usually try to control your spending? | - Identify existing tracking methods. <br>- Understand current coping strategies. |
 | **Challenges** | - Have you had a situation where you realized you spent more money than expected? <br>- What is the most frustrating part about managing your expenses? <br>- Do small purchases add up more than you expect? | - Identify main pain points. <br>- Reveal hidden or underestimated spending patterns. |
