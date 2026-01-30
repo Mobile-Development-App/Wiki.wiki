@@ -61,6 +61,19 @@ To better understand this problem, we designed a semi-structured interview focus
 | **Alternative Solutions** | - If you couldn’t use a platform like this, how do you solve this problem today (other platforms, forums, clips, VPN, older videos, etc.)? <br>- What do you dislike about your current workaround? | - Understand current coping strategies and gaps. <br>- Identify opportunity areas for differentiation. |
 | **Closing** | - Thank you so much for your time and insights. <br>- Would you be open to testing a prototype later? <br>- If this platform existed, what’s the one feature that would make you recommend it to friends? | - Close respectfully. <br>- Keep contact for testing and follow-up. <br>- Capture the strongest “must-have” value driver. |
 
+#### Version implemented by Santiago Orduz
+
+| Step | Question | Purpose |
+|------|----------|---------|
+| **Introduction** | - Do you mind if I record this conversation? <br>- Do you manage your own spending? | - Obtain consent to record. <br>- Understand level of financial independence. |
+| **Context & Habits** | - What kind of expenses do you usually have during a normal week? <br>- How clear are you about how much money you spend in a month? <br>- How often do you check your bank balance or transactions? | - Understand everyday spending behavior. <br>- Assess awareness of monthly expenses. |
+| **Current Tracking** | - Do you currently track your expenses in any way? <br>- How do you usually try to control your spending? | - Identify existing tracking methods. <br>- Understand current coping strategies. |
+| **Challenges** | - Have you had a situation where you realized you spent more money than expected? <br>- What is the most frustrating part about managing your expenses? <br>- Do small purchases add up more than you expect? | - Identify main pain points. <br>- Reveal hidden or underestimated spending patterns. |
+| **Experience with Tools** | - Have you ever used an expense tracking app? <br>- Why did you stop using it? | - Understand limitations of existing solutions. <br>- Identify reasons for abandonment. |
+| **Needs & Expectations** | - If an app automatically categorized your expenses, would you use it? Why or why not? <br>- What would an expense app need to do for you to use it regularly? | - Validate interest in automation. <br>- Identify key adoption drivers. |
+| **Closing** | - Would you be open to testing a prototype in the future? | - Validate willingness to engage in future stages. |
+
+
 
 ---
 
@@ -78,6 +91,8 @@ The table below lists the interview along with links to all supporting materials
 |---|---|---|---|---|---|
 | 1 | Angel Peñaranda | Juanes | Smart Spending Tracker (Finance Autocategorization) | [Full audio](https://uniandes-my.sharepoint.com/:v:/g/personal/a_penarandap_uniandes_edu_co/IQDUb9KBOoIESLz56yQUgzBaAR8pXCym2P9lWo-eS06cZJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=arDV66) <br> <br>[Interview transcript](https://uniandes-my.sharepoint.com/:w:/g/personal/a_penarandap_uniandes_edu_co/IQAcsqN1Rv-UQprc81YHdH70AU3HaI3fCcNLUUYsTMzBlm0?e=S69nPV) | [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd) |
 | 2 | Juan Felipe Ledesma | Andresito | Explicit youtube | [Full audio](https://youtu.be/2qhzXpovhWY)| [Interview Summary](https://uniandes-my.sharepoint.com/:u:/g/personal/a_penarandap_uniandes_edu_co/IQCL29IDWre0Q4ZNj3qKPj7_AS3n_8NmcSBPo3Rrssv0RGE?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=XQNnSd)|
+| 3 | Santiago Orduz | Juan Felipe Cano | Smart Spending Tracker (Finance Autocategorization) | Interview transcript | Interview summary |
+
 
 
 ---
@@ -107,6 +122,19 @@ Interviewee: Andresito
 | 3 | Creators’ fear of penalties affects the viewing experience directly. | Notices coded language, heavy censoring, clickbait titles, and overly safe content strategies. | Creators avoid demonetization, strikes, reduced reach, or removal—so they optimize for safety rather than originality. | Viewers of comedy/commentary/prank content; creators who depend on platform revenue. |
 | 4 | The idea of an adult-friendly platform is appealing, but safety boundaries are critical. | Reacts positively to “more freedom,” but immediately worries about toxicity if there’s no control. | Viewers want adult freedom (language, edgy humor) without harassment, hate, doxxing, or harmful behavior taking over. | Users who want mature content but still want a safe, non-toxic community. |
 | 5 | Trust depends on strong age-gating, filters, and transparent moderation. | Wants serious age verification, content toggles (mature language, dark humor, pranks), block/report tools, and clear moderation explanations. | A freer platform must protect users and remain fair; otherwise it becomes unsafe or “turns restrictive again.” | Adults willing to try an alternative platform, especially if control + transparency are built-in. |
+
+### Interview 3 Situations
+
+Interviewer: Santiago Orduz  
+Interviewee: Juan Felipe Cano
+
+| Situation | What? | How? | Why? | Who? |
+|---------|------|------|------|-----|
+| 1 | A student has weekly expenses but lacks clarity about total monthly spending. | Relies on checking the bank balance instead of tracking individual expenses. | The balance alone does not reveal spending patterns or categories. | Students managing their own finances. |
+| 2 | Expense tracking attempts are short-lived. | Tries using an expense tracking app but stops after a few days. | Manual input feels tedious and provides no immediate value. | Students who want to budget but lack consistency. |
+| 3 | Small daily purchases accumulate unnoticed. | Spends frequently on food, coffee, and small outings. | Micro-expenses feel insignificant individually but add up quickly. | Students with frequent small transactions. |
+| 4 | Overspending causes stress and financial anxiety. | Notices low account balance late in the month. | Lack of visibility prevents proactive financial decisions. | Students concerned about saving and financial control. |
+| 5 | Automation is attractive if it reduces effort. | Would use an app that automatically categorizes expenses with minimal interaction. | Reducing friction increases the likelihood of sustained use. | Students looking for low-effort financial tools. |
 
 
 
