@@ -12,7 +12,7 @@
   - [4. Interview Situations](#4-interview-situations)
     - [Interview 1 Situations](#interview-1-situations)
   - [5. Journey Maps](#5-Journey-Maps)
-  - [6. Video of the solution prototype](#6-Video-of-the-solution-prototype)
+  - [7. Video of the solution prototype](#7-Video-of-the-solution-prototype)
 
 ---
 
@@ -154,6 +154,6 @@ Interviewee: Edna Romero
 
 ## 5. Journey Maps
 
-## 6. Video of the solution prototype
+## 7. Video of the solution prototype
 
 [Figma](https://coffee-mind-69929893.figma.site)
