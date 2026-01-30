@@ -19,6 +19,7 @@
     - [Interview 3 Situations](#interview-3-situations)
     - [Interview 4 Situations](#interview-4-situations)
   - [5. Journey Maps](#5-journey-maps)
+  - [6. Brainstorming Process](#6-Brainstorming-Process)
   - [7. Video of the solution prototype](#7-video-of-the-solution-prototype)
 
 ---
@@ -152,6 +153,29 @@ Interviewee: Edna Romero
 | 4 | Control product expiration dates and inventory levels. | Through App features that generate expiration alerts and notify minimum stock levels in storage. | To prevent products from expiring on shelves and ensure that merchandise is always available for sale. | Edna Romero through system monitoring. |
 
 ## 5. Journey Maps
+
+## 6. Brainstorming Process
+
+Our brainstorming session happened on Friday, January 23, during our in-class time. The goal was to turn what we had learned so far into concrete solution ideas for the two problems we were focusing on at that moment:
+
+- **Smart Spending Tracker (Finance Autocategorization)**: helping students track spending automatically across cards/accounts, with categories, summaries, and useful alerts.
+- **Inventory Management for Small Stores**: helping shop owners keep track of products, stock levels, pricing, and alerts (like low stock or expiration).
+
+Since we already had interview insights and early problem definitions, we used them as the base to brainstorm features, user flows, and possible app approaches for both topics.
+
+This activity was part of the Ideate stage in the Design Thinking process. We first generated many ideas quickly, and then we organized them to identify the most promising directions.
+
+### Divergence
+
+We started with a Divergence phase, focused on creating a lot of options before choosing. During this part:
+
+- Everyone shared ideas freely, without filtering too early.
+- We avoided criticizing ideas while they were being proposed.
+- We included both realistic ideas and more creative ones to explore more possibilities.
+- We worked face-to-face in the classroom, discussing and writing ideas down fast so we could group them later.
+
+The image below shows the complete brainstorming board with all the ideas we generated.
+
 
 ## 7. Video of the solution prototype
 
