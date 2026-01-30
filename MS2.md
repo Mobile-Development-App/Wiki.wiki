@@ -1,1 +1,73 @@
-Entregable
+# Micro-Sprint 2 Deliverable
+
+## Index
+- [Micro-Sprint 2 Deliverable](#micro-sprint-2-deliverable)
+  - [Index](#index)
+  - [1. Selection of Problems](#1-selection-of-problems)
+    - [Smart Spending Tracker (Finance Autocategorization)](#smart-spending-tracker-finance-autocategorization)
+  - [2. Interview Structure](#2-interview-structure)
+    - [Questions for Problem: Smart Spending Tracker (Finance Autocategorization)](#questions-for-problem-smart-spending-tracker-finance-autocategorization)
+      - [Version implemented by Angel Peñaranda](#version-implemented-by-angel-peñaranda)
+  - [3. Interviews](#3-interviews)
+  - [4. Interview Situations](#4-interview-situations)
+    - [Interview 1 Situations](#interview-1-situations)
+
+---
+
+## 1. Selection of Problems
+
+### Smart Spending Tracker (Finance Autocategorization)
+University students often lose track of their spending—not because they don’t care, but because purchases happen quickly and are hard to remember later. Many students use multiple payment methods (debit card, credit card, digital wallets, family cards), which spreads expenses across different apps and statements. Bank apps usually show unclear merchant names and don’t reliably categorize transactions into meaningful groups like food, transport, entertainment, or dates/partner. Manual expense tracking is time-consuming and easy to forget, so small purchases (coffee, snacks, rides) quietly add up. As a result, students may overspend without noticing and only realize it when their balance drops or the month ends. There is a need for a simple tool that automatically organizes spending across payment methods, helps users confirm unclear transactions, and provides practical tips and alerts to reduce overspending—without compromising privacy.
+
+---
+
+## 2. Interview Structure
+
+To better understand this problem, we designed a semi-structured interview focused on students’ spending habits, pain points with tracking expenses, privacy concerns, and expectations for an automated categorization app. The interview moves from basic context questions to deeper exploration of challenges, then validates the proposed solution and closes with feedback and willingness to test a prototype.
+
+### Questions for Problem: Smart Spending Tracker (Finance Autocategorization)
+
+#### Version implemented by Angel Peñaranda
+
+| Step | Question | Purpose |
+|---|---|---|
+| **Introduction** | - Good afternoon—do you mind if I record this conversation? <br>- What’s your name and how old are you? <br>- Where do you study, and how long have you been studying there? <br>- What program or major are you studying? <br>- Do you manage your own spending, or do you share expenses with your family or a partner? | - Get consent to record. <br>- Gather participant profile. <br>- Understand financial autonomy/support. |
+| **Context & Habits** | - Which payment methods do you use most: debit card, credit card, cash, or digital wallets? <br>- Do you regularly use more than one card or account? Why? <br>- How do you currently track your spending? <br>- How often do you check your bank transactions? <br>- In a typical week, what categories do you spend the most on? | - Understand spending setup and routines. <br>- Detect fragmentation across accounts. <br>- Identify top spending categories. |
+| **Challenges** | - What’s the most frustrating part about tracking your expenses? <br>- Have you ever checked your statement and not understood what a transaction was? <br>- Do you ever forget what a purchase was for by the next day? <br>- Do small purchases—like coffee, snacks, or rides—add up more than you expect? <br>- Have you ever run out of money earlier than expected during the month? | - Identify key pain points. <br>- Validate hidden spending patterns. <br>- Understand consequences (stress/anxiety, running out early). |
+| **Needs & Expectations** | - If an app automatically categorized your purchases, would you use it? Why or why not? <br>- What categories would be most useful for you? <br>- Would you rather the app auto-categorize everything, or ask you when it’s unsure? <br>- What would be more valuable: weekly/monthly summaries or real-time notifications after each purchase? | - Validate desirability and adoption. <br>- Define useful categories. <br>- Choose interaction model. <br>- Prioritize feedback timing. |
+| **Advice / Recommendations** | - Would you want tips to help you spend less? What kind of tips feel helpful vs. annoying? <br>- Would you prefer gentle suggestions or strict limits/alerts? <br>- In what situations would you want an overspending alert? | - Validate coaching features. <br>- Understand tone preferences. <br>- Identify high-value alerts and triggers. |
+| **Privacy & Trust** | - Would you feel comfortable connecting your bank accounts or cards to an external app? Why or why not? <br>- What information would you NOT want the app to access (for example: card number, CVV, PIN)? <br>- What would make you trust the app more in terms of privacy? | - Identify adoption barriers. <br>- Define minimum acceptable data access. <br>- Discover trust-building requirements. |
+| **Alternative Solutions** | - If you couldn’t use an app like this, how would you solve the problem today? | - Understand current workaround and limitations. |
+| **Closing** | - Thank you so much for your time and insights. <br>- Would you be open to testing a prototype later? <br>- Would you like to be informed about the results or progress of this project? | - Close respectfully. <br>- Keep contact for testing and follow-up. |
+
+---
+
+## 3. Interviews
+
+To explore this problem, we conducted one in-depth interview. For the interview, we included:
+
+- The full audio recording  
+- A full transcript  
+- A short summary in audio format (no longer than 5 minutes)
+
+The table below lists the interview along with links to all supporting materials.
+
+| № | Interviewer | Interviewee | Problem | Full Interview | Interview Summary |
+|---|---|---|---|---|---|
+| 1 | Angel Peñaranda | Juanes | Smart Spending Tracker (Finance Autocategorization) | [Full audio](https://uniandes-my.sharepoint.com/:v:/g/personal/a_penarandap_uniandes_edu_co/IQDUb9KBOoIESLz56yQUgzBaAR8pXCym2P9lWo-eS06cZJM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=arDV66) <br> [Interview transcript](https://uniandes-my.sharepoint.com/:w:/g/personal/a_penarandap_uniandes_edu_co/IQAcsqN1Rv-UQprc81YHdH70AU3HaI3fCcNLUUYsTMzBlm0?e=S69nPV) | [Interview Summary](#) |
+
+---
+
+## 4. Interview Situations
+
+### Interview 1 Situations  
+Interviewer: Angel Peñaranda  
+Interviewee: Juanes
+
+| Situation | What? | How? | Why? | Who? |
+|---|---|---|---|---|
+| 1 | A student uses multiple payment methods and struggles to keep spending organized. | Uses debit, credit, and digital wallets across different accounts and checks transactions every few days. | Spending is fragmented across platforms, making it hard to get a clear picture. | Students with more than one card/account. |
+| 2 | Manual expense tracking feels heavy and inconsistent. | Logs purchases in a tracking app (Buddy), but often forgets to register transactions. | Manual tracking depends on memory and constant effort, so it fails under real routines. | Students trying to budget but lacking time for manual logging. |
+| 3 | Small purchases accumulate and cause overspending. | Buys frequent small items (especially coffee), which feel insignificant but add up monthly. | Micro-spending is easy to ignore and hard to remember later. | Students with frequent day-to-day purchases. |
+| 4 | Unclear merchant names create confusion and anxiety. | Reviews statements and sometimes can’t recognize transactions or recall their purpose. | Bank descriptions are vague and memory fades quickly. | Students who rely on statements to track spending. |
+| 5 | The solution is attractive but privacy is the main barrier. | Would try auto-categorization, prefers being asked when the app is unsure, and wants clear summaries. | Convenience matters, but adoption requires strong privacy guarantees. | Students open to fintech tools but sensitive to privacy. |
