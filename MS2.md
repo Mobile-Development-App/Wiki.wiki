@@ -176,8 +176,9 @@ Interviewee: Edna Romero
 ## 5. Journey Maps
 ### Smart Spending Tracker (Finance Autocategorization)
 
+![Journey Map](https://github.com/user-attachments/assets/c0c5d644-4bc7-4491-a934-6f349f80d227)
 
-<img width="2160" height="1080" alt="Journey Map(1)" src="https://github.com/user-attachments/assets/b688a4c4-bc14-40c6-bd2f-d4396cfd625b" />
+
 
 
 ## 6. Brainstorming Process
