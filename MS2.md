@@ -138,6 +138,16 @@ Interviewee: Juan Felipe Cano
 | 4 | Overspending causes stress and financial anxiety. | Notices low account balance late in the month. | Lack of visibility prevents proactive financial decisions. | Students concerned about saving and financial control. |
 | 5 | Automation is attractive if it reduces effort. | Would use an app that automatically categorizes expenses with minimal interaction. | Reducing friction increases the likelihood of sustained use. | Students looking for low-effort financial tools. |
 
+Interviewer: Luis Borbon Holguin 
+Interviewee: Edna Romero
+
+| Situation | What? | How? | Why? | Who? |
+|----------|-------|------|------|------|
+| 1 | Count between 700 and 1,000 product references. | By scanning each barcode individually while the store remains open to the public. | Because the process becomes lengthy due to the wide variety of sizes and flavors for each product. | Edna Romero (business owner). |
+| 2 | Register the basic information of each item in the system. | By implementing a preloaded national database within the software. | To speed up the process and avoid manually entering the information for each barcode from scratch. | Software developers and Edna Romero. |
+| 3 | Set the final selling price of the products. | By configuring the software to automatically apply a profit margin (e.g., 15%) over the entered cost. | Because the current system does not handle costs, and the owner must calculate and set each price manually. | Edna Romero assisted by the App’s functionality. |
+| 4 | Control product expiration dates and inventory levels. | Through App features that generate expiration alerts and notify minimum stock levels in storage. | To prevent products from expiring on shelves and ensure that merchandise is always available for sale. | Edna Romero through system monitoring. |
+
 
 
 ## 5. Journey Maps
