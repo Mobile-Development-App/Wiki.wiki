@@ -225,6 +225,9 @@ Situation | What? (Observed Situation) | How? (Manifestation in Practice) | Why?
 
 ![Journey Map](https://github.com/user-attachments/assets/c0c5d644-4bc7-4491-a934-6f349f80d227)
 
+### Inventory problem in supermarket (AInventory)
+![Journey Map](https://github.com/user-attachments/assets/d18e0b2d-adbf-425d-bbf2-d717f64d5e9a)
+
 
 
 
