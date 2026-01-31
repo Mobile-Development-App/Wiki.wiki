@@ -25,6 +25,7 @@
     - [Interview 3 Situations](#interview-3-situations)
     - [Interview 4 Situations](#interview-4-situations)
     - [Interview 5 Situations](#interview-5-situations)
+    - [Interview 6 Situations](#interview-6-situations)
   - [5. Journey Maps](#5-journey-maps)
   - [6. Brainstorming Process](#6-Brainstorming-Process)
     - [Divergence](#divergence)
