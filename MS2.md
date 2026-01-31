@@ -17,7 +17,7 @@
       - [Version implemented by Juan Felipe Ledesma](#version-implemented-by-juan-felipe-ledesma)
     - [Questions for Problem: Direct connection between restaurants and farmers](#questions-for-problem-direct-connection-between-restaurants-and-farmers)
       - [Version implemented by Brayan Estiven Salcedo](#version-implemented-by-brayan-estiven-salcedo)
-    - [Questions for Problem: Inventory problems in a supermarket](#Questions for Problem: Inventory Management for Small Businesses)
+    - [Questions for Problem: Inventory problems in a supermarket](#questions-for-problem-inventory-management-for-small-businesses)
       - [Version implemented by Daniel Felipe Torres Lopez](#version-implemented-by-daniel-felipe-torres-l%C3%B3pez)
   - [3. Interviews](#3-interviews)
   - [4. Interview Situations](#4-interview-situations)
@@ -150,6 +150,7 @@ To better understand this problem, we designed a semi-structured interview focus
 | **Stock & Expiration Control** | - Would alerts for product expiration dates be useful?<br>- Would you like notifications when stock reaches a low level? | - Reduce losses from expired products.<br>- Improve restocking decisions. |
 | **Value Perception** | - Which of these features would save you the most time?<br>- Which feature would be essential for you to use the app? | - Identify highest-value features.<br>- Prioritize development focus. |
 | **Closing** | - Do you think an inventory management app would help your business?<br>- Would you be willing to test the app in the future? | - Measure adoption interest.<br>- Enable future testing and follow-up. |
+
 
 
 ---
