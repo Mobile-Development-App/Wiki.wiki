@@ -148,6 +148,8 @@ The table below lists the interview along with links to all supporting materials
 | 3 | Juan Felipe Ledesma | Andresito | Explicit youtube | [Full audio](https://youtu.be/2qhzXpovhWY) | [Interview Summary](https://youtu.be/fMjqCafHAkc) |
 | 4 | Luis Borbon Holguin | Edna Romero | Inventory in supermarket | [Interview Audio](https://uniandes-my.sharepoint.com/:v:/g/personal/l_borbonh_uniandes_edu_co/IQCo8n4mwluOSY39buGj_n73ATPYEo8QtD-5pMQhw2ZM-nk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=8ZmBae) | [Interview Summary](https://uniandes-my.sharepoint.com/:v:/g/personal/l_borbonh_uniandes_edu_co/IQBltsFQiu2NRqMsSLRo2L6mAZK-rvyvISHbipYpNWahjyo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=WjJS6F) |
 
+| 5 | Brayan Estiven Salcedo | Luis Antonio Hernandez | Direct connection between restaurants and farmers | Interview Audio <br><br> Interview transcript | Interview summary |
+
 ---
 
 ## 4. Interview Situations
