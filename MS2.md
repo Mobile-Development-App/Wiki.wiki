@@ -17,7 +17,8 @@
       - [Version implemented by Juan Felipe Ledesma](#version-implemented-by-juan-felipe-ledesma)
     - [Questions for Problem: Direct connection between restaurants and farmers](#questions-for-problem-direct-connection-between-restaurants-and-farmers)
       - [Version implemented by Brayan Estiven Salcedo](#version-implemented-by-brayan-estiven-salcedo)
-
+    - [Questions for Problem: Inventory problems in a supermarket](#Questions for Problem: Inventory Management for Small Businesses)
+      - [Version implemented by Daniel Felipe Torres Lopez](#version-implemented-by-daniel-felipe-torres-l%C3%B3pez)
   - [3. Interviews](#3-interviews)
   - [4. Interview Situations](#4-interview-situations)
     - [Interview 1 Situations](#interview-1-situations)
@@ -139,11 +140,16 @@ To better understand this problem, we designed a semi-structured interview focus
 
 | Step | Question | Purpose |
 |---|---|---|
-| **Introduction** | - Good afternoon, do you mind if I ask you a few questions about how you manage your business?<br>- What is your role in the business?<br>- How long have you been running this business? | - Get consent to conduct the interview.<br>- Understand the interviewee’s role.<br>- Provide context about business experience. |
-| **Pricing & Automation** | - How do you currently calculate the selling price of your products?<br>- Do you calculate prices manually or do you use any system or tool?<br>- Have you experienced difficulties when defining prices or profits? | - Identify current pricing practices.<br>- Detect pricing-related pain points. |
-| **Stock & Expiration Control** | - How do you currently keep track of your inventory?<br>- Has it ever happened that a product runs out without you noticing?<br>- Have you had losses due to expired products? | - Identify inventory control issues.<br>- Detect losses caused by lack of tracking. |
-| **Value Perception** | - Which task takes the most time when managing your business?<br>- What process would you like to simplify the most?<br>- What problem would you like an app to help you solve first? | - Identify highest-value features.<br>- Prioritize development focus. |
-| **Closing** | - Do you think an inventory management app would be useful for your business?<br>- Would you be willing to try or test an improved app in the future?<br>- May we contact you again for follow-up or prototype testing? | - Measure adoption intent.<br>- Enable future validation and iteration. |
+| **Introduction** | - Do you mind if I record this conversation?<br>- What is your name and the name of your business?<br>- Where is your supermarket located? | - Obtain consent to record.<br>- Identify the interviewee and business context.<br>- Establish geographic and operational setting. |
+| **Business Context** | - Approximately how many different products do you manage?<br>- Do you manage inventory by yourself or with additional staff? | - Understand inventory scale.<br>- Identify who is responsible for inventory management. |
+| **Current Inventory Process** | - How long does it usually take to complete a full inventory count?<br>- Do you perform inventory while the store is open to customers? | - Measure time impact of inventory tasks.<br>- Identify interruptions during daily operations. |
+| **Complexity of References** | - Do your products have different sizes, flavors, or versions?<br>- Does each variation have a different barcode? | - Identify complexity caused by product variations.<br>- Validate barcode-related difficulties. |
+| **Challenges** | - What makes the inventory process take so much time?<br>- Which part of the process feels the most tiring or inefficient? | - Identify main pain points.<br>- Validate need for process improvement. |
+| **Proposed Solutions** | - Would a system with preloaded barcodes make inventory faster?<br>- Would you consider paying for an external team to help with inventory and technical support? | - Validate interest in automation tools.<br>- Evaluate willingness to pay for support services. |
+| **Pricing & Automation** | - Do you currently calculate product prices manually?<br>- Would you like the system to automatically add a profit margin when you enter product costs? | - Identify pricing-related issues.<br>- Validate interest in automated pricing. |
+| **Stock & Expiration Control** | - Would alerts for product expiration dates be useful?<br>- Would you like notifications when stock reaches a low level? | - Reduce losses from expired products.<br>- Improve restocking decisions. |
+| **Value Perception** | - Which of these features would save you the most time?<br>- Which feature would be essential for you to use the app? | - Identify highest-value features.<br>- Prioritize development focus. |
+| **Closing** | - Do you think an inventory management app would help your business?<br>- Would you be willing to test the app in the future? | - Measure adoption interest.<br>- Enable future testing and follow-up. |
 
 
 ---
