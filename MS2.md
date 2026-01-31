@@ -317,4 +317,7 @@ This approach helped us turn a big list of scattered ideas into a clear set of t
 
 ## 7. Video of the solution prototype
 
+[![Solution Prototype Video](https://img.youtube.com/vi/IikwJtEuFIQ/0.jpg)](https://youtu.be/IikwJtEuFIQ)
+
 [Figma](https://coffee-mind-69929893.figma.site)
+
