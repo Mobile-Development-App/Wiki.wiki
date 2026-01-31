@@ -106,6 +106,24 @@ To better understand this problem, we designed a semi-structured interview focus
 | Value Perception | - Which of these features would save you the most time?<br>- Which feature would you consider essential for adopting the app? | - Identify highest-value features.<br>- Prioritize development focus. |
 | Closing | - Would you be willing to use or test an improved inventory app?<br>- May we contact you again for follow-up or prototype testing? | - Measure adoption intent.<br>- Enable future validation and iteration. |
 
+
+
+### Questions for Problem: Direct connection between restaurants and farmers  
+
+#### Version implemented by Brayan Estiven Salcedo  
+
+| Step | Question | Purpose |
+|------|---------|---------|
+| Introduction | - Do you mind if I record this conversation?<br>- We are students developing a proof of concept for a digital platform to improve how restaurants acquire agricultural products. We are not selling anything; we only want to understand your experience and validate this idea. | - Obtain consent to record.<br>- Explain interview purpose and scope. |
+| Business Context | - Could you briefly tell us about your restaurant and the type of food you offer? | - Understand restaurant profile and cuisine type. |
+| Current Procurement Process | - How do you currently acquire fruits, vegetables, and other agricultural products?<br>- Do you work with fixed suppliers or with multiple suppliers?<br>- How often do you purchase these products? | - Identify sourcing channels.<br>- Understand supplier structure.<br>- Determine purchasing frequency. |
+| Experience with Current Process | - What do you value the most about your current suppliers?<br>- What do you like the least about the current purchasing process?<br>- Have you had problems with prices, quality, or availability? | - Identify strengths of current system.<br>- Reveal main pain points.<br>- Validate core problems. |
+| Costs & Pricing | - Do you consider the prices you currently pay to be fair?<br>- How important is reducing ingredient costs for your business?<br>- Do you think buying directly from farmers could help you improve costs? | - Understand price perception.<br>- Measure importance of cost reduction.<br>- Validate perceived value of direct sourcing. |
+| Technology Usage | - What digital tools do you currently use to place orders?<br>- Would you be willing to use an application to manage ingredient purchasing? | - Assess digital maturity.<br>- Validate openness to technology adoption. |
+| Perception of the Idea | - What do you think about a platform that connects restaurants directly with farmers?<br>- What benefits do you see in such a solution?<br>- What concerns would you have about using it? | - Validate desirability of the concept.<br>- Identify perceived advantages.<br>- Surface adoption barriers. |
+| Validation & Features | - If a pilot version of this platform existed, would you try it?<br>- What functionalities do you consider indispensable? | - Measure early adoption intent.<br>- Prioritize key features. |
+| Closing | - Is there anything else you would like to add about your ingredient purchasing process?<br>- Thank you very much for your time. Your opinion is very valuable for our proof of concept. | - Capture additional insights.<br>- Close interview respectfully. |
+
 ---
 
 ## 3. Interviews
