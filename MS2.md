@@ -223,6 +223,19 @@ Situation | What? (Observed Situation) | How? (Manifestation in Practice) | Why?
 5 | Openness toward a platform enabling direct farmer-restaurant connections. | The interviewee expresses willingness to test a digital solution if it demonstrates reliability and convenience. | Perceived potential to improve cost control, quality consistency, and sourcing transparency. | Early adopters, tech-savvy restaurant owners, farmers.
 6 | Need for reliability, traceability, and fulfillment guarantees. | Requires that orders arrive on time, match specifications, and offer accountability mechanisms. | Direct sourcing introduces perceived risk without institutional safeguards. | Professional buyers, suppliers, platform operators.
 
+### Interview 6 Situations  
+Interviewer: Daniel Felipe Torres López  
+Interviewee: Luis Eduardo Romero
+
+| Situation | What? | How? | Why? | Who? |
+|----------|-------|------|------|------|
+| 1 | Manage inventory for a small grocery store. | By manually recording products using basic digital tools such as Microsoft Word. | Because the business needs to keep track of products, but current tools are limited and slow. | Luis Eduardo Romero (business owner). |
+| 2 | Register income and expenses from daily operations. | By writing down how much is paid to suppliers and how much is earned from product sales. | To maintain financial control and meet DIAN reporting requirements. | Luis Eduardo Romero. |
+| 3 | Generate invoices required by DIAN. | By manually entering product values and transaction details for each invoice. | Because existing tools do not automate invoice generation. | Luis Eduardo Romero. |
+| 4 | Store historical business information. | By keeping records in different formats, including digital files and handwritten notes. | Because previous data must be preserved for reference and legal purposes. | Luis Eduardo Romero. |
+| 5 | Transition to a new inventory management system. | By migrating existing records into a new application with guidance and support. | To centralize all information in one system and reduce repetitive manual work. | Luis Eduardo Romero with technical assistance. |
+
+
 ## 5. Journey Maps
 ### Smart Spending Tracker (Finance Autocategorization)
 
