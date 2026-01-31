@@ -6,6 +6,7 @@
   - [1. Selection of Problems](#1-selection-of-problems)
     - [Smart Spending Tracker (Finance Autocategorization)](#smart-spending-tracker-finance-autocategorization)
     - [Uncensored Video Platform (Adult-Friendly Creator Freedom)](#uncensored-video-platform-adult-friendly-creator-freedom)
+    - [Direct Connection Between Restaurants and Farmers](#direct-connection-between-restaurants-and-farmers)
   - [2. Interview Structure](#2-interview-structure)
     - [Questions for Problem: Smart Spending Tracker (Finance Autocategorization)](#questions-for-problem-smart-spending-tracker-finance-autocategorization)
       - [Version implemented by Angel Peñaranda](#version-implemented-by-angel-peñaranda)
