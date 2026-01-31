@@ -180,22 +180,20 @@ Interviewee: Edna Romero
 
 
 
+##Interview 5 Situations
 
-
-### Interview 5 Situations
 Interviewer: Brayan Estiven Salcedo
 
 Interviewee: Luis Antonio Hernandez
-| Situation | What?                                    | How?                     | Why?                  | Who?                 |
-| --------- | ---------------------------------------- | ------------------------ | --------------------- | -------------------- |
-| 1         | Restaurant depends on wholesale markets. | Buys from Abastos.       | Centralized sourcing. | Restaurant owners.   |
-| 2         | Price variability.                       | Prices change often.     | Market fluctuations.  | Buyers.              |
-| 3         | Quality issues.                          | Products arrive damaged. | Transport problems.   | Restaurants.         |
-| 4         | Time efficiency prioritized.             | Wants faster purchasing. | Operational workload. | Small businesses.    |
-| 5         | Interested in direct farmer connection.  | Would try platform.      | Efficiency.           | Early adopters.      |
-| 6         | Reliability required.                    | Needs compliance.        | Trust.                | Professional buyers. |
 
-
+Situation | What? (Observed Situation) | How? (Manifestation in Practice) | Why? (Underlying Cause) | Who? (Stakeholders Affected)
+-- | -- | -- | -- | --
+1 | Dependence on centralized wholesale markets for food procurement. | The restaurant purchases most fruits, vegetables, and staples through large wholesale hubs such as Abastos instead of dealing directly with producers. | Centralized markets simplify logistics by aggregating suppliers, but limit visibility into origin and producer conditions. | Restaurant owners, kitchen managers, wholesale vendors.
+2 | High variability and unpredictability of ingredient prices. | Prices fluctuate significantly between weeks or even days, forcing frequent menu cost adjustments or profit margin absorption. | Agricultural supply is influenced by seasonality, climate, intermediaries’ pricing strategies, and demand shocks. | Restaurant owners, accountants, menu planners.
+3 | Inconsistent product quality and occasional physical damage. | Products sometimes arrive bruised, overripe, or improperly packaged, leading to partial waste or emergency repurchasing. | Long transportation chains and multiple handling stages increase deterioration risk. | Chefs, kitchen staff, inventory managers.
+4 | Strong emphasis on minimizing time spent on purchasing activities. | The owner prefers fast, one-stop procurement even if quality or transparency is reduced. | Small businesses operate with limited staff, making time a critical operational resource. | Small restaurant owners, managers.
+5 | Openness toward a platform enabling direct farmer-restaurant connections. | The interviewee expresses willingness to test a digital solution if it demonstrates reliability and convenience. | Perceived potential to improve cost control, quality consistency, and sourcing transparency. | Early adopters, tech-savvy restaurant owners, farmers.
+6 | Need for reliability, traceability, and fulfillment guarantees. | Requires that orders arrive on time, match specifications, and offer accountability mechanisms. | Direct sourcing introduces perceived risk without institutional safeguards. | Professional buyers, suppliers, platform operators.
 
 ## 5. Journey Maps
 ### Smart Spending Tracker (Finance Autocategorization)
