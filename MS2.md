@@ -315,9 +315,14 @@ The image below shows the **Convergence board**, where the ideas are grouped int
 
 This approach helped us turn a big list of scattered ideas into a clear set of themes, which will steer what we build and test next.
 
-## 7. Video of the solution prototype
+## 7. Video of the Solution Prototype
+
+Below you will find the demonstration video of the solution prototype, where each team member explains and supports the functionalities they implemented.
 
 [![Solution Prototype Video](https://img.youtube.com/vi/IikwJtEuFIQ/0.jpg)](https://youtu.be/IikwJtEuFIQ)
 
+Additionally, we attach the Figma prototype so you can explore in detail all the screens and functionalities of the mockup:
+
 [Figma](https://coffee-mind-69929893.figma.site)
+
 
