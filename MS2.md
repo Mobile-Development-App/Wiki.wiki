@@ -133,6 +133,19 @@ To better understand this problem, we designed a semi-structured interview focus
 | Validation & Features | - If a pilot version of this platform existed, would you try it?<br>- What functionalities do you consider indispensable? | - Measure early adoption intent.<br>- Prioritize key features. |
 | Closing | - Is there anything else you would like to add about your ingredient purchasing process?<br>- Thank you very much for your time. Your opinion is very valuable for our proof of concept. | - Capture additional insights.<br>- Close interview respectfully. |
 
+### Questions for Problem: Inventory Management for Small Businesses
+
+#### Version implemented by Daniel Felipe Torres López
+
+| Step | Question | Purpose |
+|---|---|---|
+| **Introduction** | - Good afternoon, do you mind if I ask you a few questions about how you manage your business?<br>- What is your role in the business?<br>- How long have you been running this business? | - Get consent to conduct the interview.<br>- Understand the interviewee’s role.<br>- Provide context about business experience. |
+| **Pricing & Automation** | - How do you currently calculate the selling price of your products?<br>- Do you calculate prices manually or do you use any system or tool?<br>- Have you experienced difficulties when defining prices or profits? | - Identify current pricing practices.<br>- Detect pricing-related pain points. |
+| **Stock & Expiration Control** | - How do you currently keep track of your inventory?<br>- Has it ever happened that a product runs out without you noticing?<br>- Have you had losses due to expired products? | - Identify inventory control issues.<br>- Detect losses caused by lack of tracking. |
+| **Value Perception** | - Which task takes the most time when managing your business?<br>- What process would you like to simplify the most?<br>- What problem would you like an app to help you solve first? | - Identify highest-value features.<br>- Prioritize development focus. |
+| **Closing** | - Do you think an inventory management app would be useful for your business?<br>- Would you be willing to try or test an improved app in the future?<br>- May we contact you again for follow-up or prototype testing? | - Measure adoption intent.<br>- Enable future validation and iteration. |
+
+
 ---
 
 ## 3. Interviews
