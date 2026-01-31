@@ -13,6 +13,9 @@
       - [Version implemented by Santiago Orduz](#version-implemented-by-santiago-orduz)
     - [Questions for Problem: Adult-Friendly Video Platform (Less Restrictive Creator Freedom)](#questions-for-problem-adult-friendly-video-platform-less-restrictive-creator-freedom)
       - [Version implemented by Juan Felipe Ledesma](#version-implemented-by-juan-felipe-ledesma)
+    - [Questions for Problem: Direct connection between restaurants and farmers](#questions-for-problem-direct-connection-between-restaurants-and-farmers)
+      - [Version implemented by Brayan Estiven Salcedo](#version-implemented-by-brayan-estiven-salcedo)
+
   - [3. Interviews](#3-interviews)
   - [4. Interview Situations](#4-interview-situations)
     - [Interview 1 Situations](#interview-1-situations)
