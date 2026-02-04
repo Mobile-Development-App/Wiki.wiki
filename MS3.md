@@ -172,7 +172,9 @@ Luis Borbon Holguin
 
 ## Empathy Map — Daniel Torres 
 
-<img width="763" height="1006" alt="image" src="https://github.com/user-attachments/assets/6b0af49b-67cc-450a-b809-7ecf360cfa82" />
+Based on the insights gathered from interviews and previous brainstorming sessions, we conducted an additional ideation round focused specifically on 
+
+<img width="760" height="991" alt="image" src="https://github.com/user-attachments/assets/1c10846b-63bb-4237-9e59-893a62317df1" />
 
 
 [Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit?utm_content=DAHAWkvzAA4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
