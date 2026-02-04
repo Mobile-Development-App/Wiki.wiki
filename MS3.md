@@ -143,6 +143,10 @@ The AInventory app addresses this through:
 ---
 
 ## 7. Persona diagram
+Brayan Estiven Salcedo
+<img width="1414" height="2000" alt="Persona map (1)" src="https://github.com/user-attachments/assets/bb8cbe6c-9e19-4b11-b174-995c1ccd8c36" />
+
+
 Luis Borbon Holguin
 ![WhatsApp Image 2026-02-03 at 7 13 05 PM](https://github.com/user-attachments/assets/af97ea6d-ce4d-4391-9cc7-7bd3b3349669)
 ## 8. Empathy map
