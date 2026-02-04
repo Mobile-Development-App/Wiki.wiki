@@ -170,9 +170,9 @@ Luis Borbon Holguin
 [Empathy map Angel Peñaranda.pdf](https://github.com/user-attachments/files/25062212/Empathy.map.Angel.Penaranda.pdf)
 
 
-## Empathy Map — Daniel Torres 
+## Empathy Map — Luis Eduardo Romero (Daniel Torres) 
 
-Based on the insights gathered from interviews and previous brainstorming sessions, we conducted an additional ideation round focused specifically on 
+Based on Luis Eduardo Romero – This empathy map is based on a small grocery store supplier who works with multiple local stores. Luis is responsible for delivering products and managing orders, often relying on manual information provided by store owners. Due to poor inventory control, unclear stock data, and last-minute changes, he faces frequent mistakes, wasted products, and time losses. Based on this context, this empathy map represents Luis’s experience and challenges.
 
 <img width="760" height="991" alt="image" src="https://github.com/user-attachments/assets/1c10846b-63bb-4237-9e59-893a62317df1" />
 
