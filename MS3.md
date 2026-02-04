@@ -146,6 +146,9 @@ The AInventory app addresses this through:
 Brayan Estiven Salcedo
 <img width="1414" height="2000" alt="Persona map (1)" src="https://github.com/user-attachments/assets/bb8cbe6c-9e19-4b11-b174-995c1ccd8c36" />
 
+Juan Felipe Ledesma
+<img width="1545" height="2000" alt="Persona Template pdf" src="https://github.com/user-attachments/assets/6350c617-3a80-48b1-a166-7da5783c3894" />
+
 
 Luis Borbon Holguin
 ![WhatsApp Image 2026-02-03 at 7 13 05 PM](https://github.com/user-attachments/assets/af97ea6d-ce4d-4391-9cc7-7bd3b3349669)
