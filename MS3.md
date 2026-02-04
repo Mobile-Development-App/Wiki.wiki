@@ -165,7 +165,7 @@ Luis Borbon Holguin
 
 ## Empathy Map — Angel Peñaranda 
 
-<img width="707" height="876" alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/bc89333a-484f-4b68-a928-8800aedaef54" />
+<img alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/bc89333a-484f-4b68-a928-8800aedaef54" />
 
 [Empathy map Angel Peñaranda.pdf](https://github.com/user-attachments/files/25062212/Empathy.map.Angel.Penaranda.pdf)
 
