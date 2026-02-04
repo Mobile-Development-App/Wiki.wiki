@@ -1,5 +1,5 @@
 
-#  Micro-Sprint 3 – Inventory Management (AInventory)
+#  Micro-Sprint 3 – Inventory Management (InventorIA)
 
 ## 1. Enhanced Brainstorming (Smart Features & New Approaches)
 
