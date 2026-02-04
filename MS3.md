@@ -155,8 +155,18 @@ Link al canva: https://www.canva.com/design/DAHAThxH1zQ/xIeSzfueI3iAZ679usEvxg/e
 Luis Borbon Holguin
 ![WhatsApp Image 2026-02-03 at 7 13 05 PM](https://github.com/user-attachments/assets/af97ea6d-ce4d-4391-9cc7-7bd3b3349669)
 ## 8. Empathy map
-Brayan Estiven Salcedo
+## Empathy Map — Brayan Estiven Salcedo
+
 <img width="707" height="876" alt="empathy_map" src="https://github.com/user-attachments/assets/8a1aaaf2-5070-4fc4-90cf-19817902ec39" />
 
-
 [Empathy_map_Brayan.pdf](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf)
+
+---
+
+## Empathy Map — Angel Peñaranda 
+
+<img width="707" height="876" alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/bc89333a-484f-4b68-a928-8800aedaef54" />
+
+[Empathy map Angel Peñaranda.pdf](https://github.com/user-attachments/files/25062212/Empathy.map.Angel.Penaranda.pdf)
+
+
