@@ -149,6 +149,8 @@ Brayan Estiven Salcedo
 Juan Felipe Ledesma
 <img width="1545" height="2000" alt="Persona Template pdf" src="https://github.com/user-attachments/assets/6350c617-3a80-48b1-a166-7da5783c3894" />
 
+Link al canva: https://www.canva.com/design/DAHAThxH1zQ/xIeSzfueI3iAZ679usEvxg/edit?utm_content=DAHAThxH1zQ&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+
 
 Luis Borbon Holguin
 ![WhatsApp Image 2026-02-03 at 7 13 05 PM](https://github.com/user-attachments/assets/af97ea6d-ce4d-4391-9cc7-7bd3b3349669)
