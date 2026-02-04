@@ -140,3 +140,9 @@ The AInventory app addresses this through:
 * High real-world usefulness
 * Suitable for iterative improvement
 
+---
+
+## 7. Persona diagram
+Luis Borbon Holguin
+![Uploading WhatsApp Image 2026-02-03 at 7.13.05 PM.jpeg…]()
+
