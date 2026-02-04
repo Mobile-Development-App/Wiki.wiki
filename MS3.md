@@ -174,7 +174,8 @@ Luis Borbon Holguin
 
 Based on Luis Eduardo Romero – This empathy map is based on a small grocery store supplier who works with multiple local stores. Luis is responsible for delivering products and managing orders, often relying on manual information provided by store owners. Due to poor inventory control, unclear stock data, and last-minute changes, he faces frequent mistakes, wasted products, and time losses. Based on this context, this empathy map represents Luis’s experience and challenges.
 
-<img width="760" height="991" alt="image" src="https://github.com/user-attachments/assets/1c10846b-63bb-4237-9e59-893a62317df1" />
+<img width="762" height="1005" alt="image" src="https://github.com/user-attachments/assets/fee2ebfb-1cec-4b69-addb-75f2187bd3ad" />
+
 
 
 [Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit?utm_content=DAHAWkvzAA4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
