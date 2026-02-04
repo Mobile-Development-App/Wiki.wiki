@@ -170,3 +170,11 @@ Luis Borbon Holguin
 [Empathy map Angel Peñaranda.pdf](https://github.com/user-attachments/files/25062212/Empathy.map.Angel.Penaranda.pdf)
 
 
+## Empathy Map — Daniel Torres 
+
+<img width="763" height="1006" alt="image" src="https://github.com/user-attachments/assets/6b0af49b-67cc-450a-b809-7ecf360cfa82" />
+
+
+[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit?utm_content=DAHAWkvzAA4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+
