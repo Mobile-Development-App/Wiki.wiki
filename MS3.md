@@ -144,7 +144,8 @@ The AInventory app addresses this through:
 
 ## 7. Persona diagram
 Brayan Estiven Salcedo
-<img width="1414" height="2000" alt="Persona map (1)" src="https://github.com/user-attachments/assets/bb8cbe6c-9e19-4b11-b174-995c1ccd8c36" />
+
+<img width="1545" height="2000" alt="Persona Template pdf pptx" src="https://github.com/user-attachments/assets/65b2f494-2bd9-4329-a640-65fbef9a127f" />
 
 Juan Felipe Ledesma
 <img width="1545" height="2000" alt="Persona Template pdf" src="https://github.com/user-attachments/assets/6350c617-3a80-48b1-a166-7da5783c3894" />
