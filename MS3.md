@@ -2,39 +2,45 @@
 
 # MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas
 
+Index
 
-## Index
+MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas
 
-* [[MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#ms3--defining-a-solution-problem-solution-empathy-maps-and-personas)](#ms3--defining-a-solution-problem-solution-empathy-maps-and-personas)
+Table of Contents
 
-* [[Table of Contents](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#table-of-contents)](#table-of-contents)
+1. Brainstorming Process
 
-* [[1. Brainstorming Process](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#1-brainstorming-process)](#1-brainstorming-process)
+[1.1 Smart Features (Intelligent / Automated)](https://github.com/Mobile-Development-App/Wiki/wiki/MS3/_edit#11-smart-features-intelligent--automated)
 
-  * [[1.1 Smart Features (Intelligent / Automated)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#11-smart-features-intelligent--automated)](#11-smart-features-intelligent--automated)
-  * [[1.2 Improvements to Traditional Inventory Apps](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#12-improvements-to-traditional-inventory-apps)](#12-improvements-to-traditional-inventory-apps)
-  * [[1.3 New Ways to Attack the Problem](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#13-new-ways-to-attack-the-problem)](#13-new-ways-to-attack-the-problem)
-  * [[1.4 Brainstorming Evidence](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#14-brainstorming-evidence)](#14-brainstorming-evidence)
+1.2 Improvements to Traditional Inventory Apps
 
-* [[2. Decision Process](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#2-decision-process)](#2-decision-process)
+1.3 New Ways to Attack the Problem
 
-  * [[Selected Main Problem](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#selected-main-problem)](#selected-main-problem)
+1.4 Brainstorming Evidence
 
-* [[3. Empathy Maps (XY)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#3-empathy-maps-xy)](#3-empathy-maps-xy)
+2. Decision Process
 
-  * [[Empathy Map — Brayan Estiven Salcedo](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--brayan-estiven-salcedo)](#empathy-map--brayan-estiven-salcedo)
-  * [[Empathy Map — Angel Peñaranda](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--angel-pe%C3%B1aranda)](#empathy-map--angel-peñaranda)
-  * [[Empathy Map — Camila Rojas (Juan Felipe Ledesma)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--camila-rojas-juan-felipe-ledesma)](#empathy-map--camila-rojas-juan-felipe-ledesma)
-  * [[Empathy Map — Edna Romero (Daniel Torres)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--edna-romero-daniel-torres)](#empathy-map--edna-romero-daniel-torres)
+Selected Main Problem
 
-* [[4. Personas (YX)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#4-personas-yx)](#4-personas-yx)
+3. Empathy Maps (XY)
 
-  * [[Persona — Brayan Estiven Salcedo](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--brayan-estiven-salcedo)](#persona--brayan-estiven-salcedo)
-  * [[Persona — Juan Felipe Ledesma](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--juan-felipe-ledesma)](#persona--juan-felipe-ledesma)
-  * [[Persona — Luis Borbon Holguin](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--luis-borbon-holguin)](#persona--luis-borbon-holguin)
+Empathy Map — Brayan Estiven Salcedo
 
-* [[5. Solution Description](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#5-solution-description)](#5-solution-description)
+Empathy Map — Angel Peñaranda
 
+Empathy Map — Camila Rojas (Juan Felipe Ledesma)
+
+Empathy Map — Edna Romero (Daniel Torres)
+
+4. Personas (YX)
+
+Persona — Brayan Estiven Salcedo
+
+Persona — Juan Felipe Ledesma
+
+Persona — Luis Borbon Holguin
+
+5. Solution Description
 ## 1. Brainstorming Process
 
 We conducted an enhanced brainstorming session based on insights gathered from interviews and previous brainstorming activities. The objective was to explore **smart features**, **improvements over traditional inventory apps**, and **new approaches** to address inventory management problems in small stores.
