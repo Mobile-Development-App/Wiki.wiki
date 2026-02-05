@@ -85,9 +85,12 @@ Each empathy map corresponds to a different prospective user and follows the cou
 ### Empathy Map — Brayan Estiven Salcedo
 <img width="707" height="876" alt="empathy_map" src="https://github.com/user-attachments/assets/8a1aaaf2-5070-4fc4-90cf-19817902ec39" />
 
-[[Empathy_map_Brayan.pdf](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf)
-](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf
-)
+[[Empathy_map_Brayan.pdf]()
+<img width="399" height="393" alt="image" src="https://github.com/user-attachments/assets/5eef23fa-c384-47b5-8b3d-93b8eebc6564" />
+
+
+[Empathy.pdf](https://github.com/user-attachments/files/25110039/Empathy.pdf)
+
 
 ### Empathy Map — Angel Peñaranda
 <img alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/98e2bbc2-5aef-460f-b5df-e7e38df26298" />
