@@ -81,12 +81,9 @@ Small business owners struggle to know real stock levels, product status, and pr
 ### 3. Empathy Maps (XY)
 
 Each empathy map corresponds to a different prospective user and follows the course template.
+![Empathy_page-0001](https://github.com/user-attachments/assets/683e0fd5-7538-427a-a93e-a6414b0a9860)
 
 ### Empathy Map — Brayan Estiven Salcedo
-<img width="707" height="876" alt="empathy_map" src="https://github.com/user-attachments/assets/8a1aaaf2-5070-4fc4-90cf-19817902ec39" />
-
-[[Empathy_map_Brayan.pdf]()
-<img width="399" height="393" alt="image" src="https://github.com/user-attachments/assets/5eef23fa-c384-47b5-8b3d-93b8eebc6564" />
 
 
 [Empathy.pdf](https://github.com/user-attachments/files/25110039/Empathy.pdf)
