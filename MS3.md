@@ -175,6 +175,9 @@ Based on Edna Romero – This empathy map is based on a small grocery store supp
 
 <img width="762" height="1005" alt="image" src="https://github.com/user-attachments/assets/fee2ebfb-1cec-4b69-addb-75f2187bd3ad" />
 
+[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit?utm_content=DAHAWkvzAA4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
+
 ## Empathy Map - Camila Rojas (Juan Felipe Ledesma)
 
 <img width="1587" height="2245" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/f170fac0-59d6-4adc-a65f-7862d3b62a00" />
@@ -182,6 +185,5 @@ Based on Edna Romero – This empathy map is based on a small grocery store supp
 Link al canva: https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit?utm_content=DAHAXqognLI&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
 
 
-[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit?utm_content=DAHAWkvzAA4&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
 
 
