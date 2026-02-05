@@ -76,6 +76,7 @@ The image below shows the **Convergence board**, where the ideas are grouped int
 ![Converge](https://github.com/user-attachments/assets/bd94956e-d9fd-43ee-87de-744a8f391b50)
 
 This approach helped us turn a big list of scattered ideas into a clear set of themes, which will steer what we build and test next.
+
 To build on the initial clustering we did in MS2 and deepen our analysis for this deliverable, we added an extra Convergence step using the Four Categories framework introduced in class. This let us evaluate each **Inventory Management for Stores** idea not only by theme, but also through feasibility, value for shopkeepers, team interest, and innovation potential. We reviewed every idea and placed it into **The Rational Choice**, **The Most Likely to Delight**, **The Darling**, or **The Long Shot**, which helped us clearly separate the “core” features that should anchor the solution (e.g., barcode scanning, fast product setup, stock/expiration alerts, simple dashboards) from add-on improvements that enhance the experience (e.g., AI restock suggestions, duplicate detection, quick shipment mode), and from more ambitious bets (e.g., photo-based product recognition, dynamic price recommendations, predictive insights). This combination of thematic grouping plus structured classification allowed us to refine our direction without losing the creativity of the original brainstorm.
 
 
