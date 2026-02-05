@@ -153,7 +153,8 @@ Link al canva: https://www.canva.com/design/DAHAThxH1zQ/xIeSzfueI3iAZ679usEvxg/e
 
 
 Luis Borbon Holguin
-![WhatsApp Image 2026-02-03 at 7 13 05 PM](https://github.com/user-attachments/assets/af97ea6d-ce4d-4391-9cc7-7bd3b3349669)
+![ednaMap](https://github.com/user-attachments/assets/49371781-71a3-4fbb-89d9-8b8372b7f93e)
+
 ## 8. Empathy map
 ## Empathy Map — Brayan Estiven Salcedo
 
