@@ -104,9 +104,14 @@ Small business owners struggle to know real stock levels, product status, and pr
 
 ---
 ### 3. Empathy Maps (XY)
+Each empathy map corresponds to a different prospective user and follows the course template.
+
 ### Empathy Map — Brayan Estiven Salcedo
 
-Each empathy map corresponds to a different prospective user and follows the course template.
+
+
+Based on Valentina Rodríguez – a 28-year-old shopkeeper who manages a small local store with a wide variety of products and suppliers. Valentina is responsible for daily sales, customer service, and inventory control, all while the store is open. She wants to keep her business organized and profitable, but struggles with manual inventory management, lack of real-time stock visibility, and product expiration losses. With this in mind, the following empathy map reflects Valentina’s thoughts, feelings, actions, and observations within the context of an inventory management application for small stores.
+
 ![Empathy_page-0001](https://github.com/user-attachments/assets/683e0fd5-7538-427a-a93e-a6414b0a9860)
 
 
@@ -139,9 +144,15 @@ Based on Edna Romero – This empathy map is based on a small grocery store supp
 
 
 ## 4. Personas (YX)
+Persona Description
+
+Following the class guidelines, we developed a set of personas representing the main users of our solution. These personas were created using the course-provided template and were directly derived from the empathy maps developed in earlier stages of the process. Each persona reflects distinct goals, motivations, behaviors, and pain points related to inventory management in small retail stores.
+
+
 
 ### Persona — Brayan Estiven Salcedo
 
+Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small neighborhood store in Nobsa, Boyacá. Focused and productive, she handles multiple responsibilities throughout the day, including sales, customer service, and inventory control. Valentina wants to know exactly how much stock she has at any given moment and reduce the time spent counting products manually. She feels frustrated with traditional inventory methods, such as notebooks or spreadsheets, which are slow, error-prone, and difficult to maintain while the store is open. Her main motivation is to simplify inventory management so she can focus more on selling, helping customers, and growing her business.
 <img width="1545" height="2000" alt="Persona Template pdf pptx" src="https://github.com/user-attachments/assets/f911e847-705e-4e04-9d8c-a685a2400981" />
 
 ---
