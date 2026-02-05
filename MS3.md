@@ -8,10 +8,8 @@
 - [Table of Contents](#table-of-contents)
 
 - [1. Brainstorming Process](#1-brainstorming-process)
-  - [1.1 Smart Features (Intelligent / Automated)](#11-smart-features-intelligent--automated)
-  - [1.2 Improvements to Traditional Inventory Apps](#12-improvements-to-traditional-inventory-apps)
-  - [1.3 New Ways to Attack the Problem](#13-new-ways-to-attack-the-problem)
-  - [1.4 Brainstorming Evidence](#14-brainstorming-evidence)
+    - [Divergence](#divergence)
+    - [Convergence](#convergence)
 
 - [2. Decision Process](#2-decision-process)
   - [Selected Main Problem](#selected-main-problem)
@@ -31,44 +29,55 @@
 
 ## 1. Brainstorming Process
 
-We conducted an enhanced brainstorming session based on insights gathered from interviews and previous brainstorming activities. The objective was to explore **smart features**, **improvements over traditional inventory apps**, and **new approaches** to address inventory management problems in small stores.
 
-### 1.1 Smart Features (Intelligent / Automated)
+Our brainstorming session took place on **Friday, January 23**, during **class time**. The goal was to turn what we had learned from interviews and our problem definitions into **clear solution ideas** for the **two problems we were focusing on at that moment**:
 
-* Automatic product recognition using barcode or camera scan.
-* Preloaded national/international barcode database with basic product information.
-* Smart expiration date prediction based on product category.
-* Automatic low-stock detection with predictive restocking suggestions.
-* Automatic price calculation using configurable profit margins.
-* AI-assisted duplicate product detection.
-* Smart alerts prioritization (urgent vs. non-urgent).
-* Trend analysis of fast-selling and slow-moving products.
-* Recommendation of optimal purchase quantities.
-* Smart categorization of products (food, cleaning, drinks, etc.).
+- **Smart Spending Tracker (Finance Autocategorization):** helping students understand and organize their spending automatically across multiple cards/accounts, using categories, summaries, and useful alerts.
+- **Inventory Management for Stores:** helping small shop owners manage products, stock levels, pricing, and alerts (such as low stock or expiration).
 
-### 1.2 Improvements to Traditional Inventory Apps
+Since we already had insights from the interviews and early problem statements, we used those as the base to brainstorm possible features, user flows, and app approaches for both topics. This activity belongs to the **Ideate** stage in the Design Thinking process: we first created lots of ideas fast, and then organized them to see which directions looked most promising.
 
-* Offline-first mode with automatic cloud sync.
-* Faster bulk scanning mode.
-* One-tap inventory count mode.
-* Visual stock level indicators (color-coded).
-* Simple onboarding with guided setup.
-* Import existing inventories from Excel/CSV.
-* Integrated invoicing support.
-* Multi-user roles (owner vs. employee).
-* Activity history and change logs.
+### Divergence
 
-### 1.3 New Ways to Attack the Problem
+We started with a Divergence phase, focused on producing **many ideas before deciding** which ones were best. During this part:
 
-* Hybrid solution: software + optional external inventory support service.
-* Mobile-only approach (no need for PC).
-* Step-by-step inventory workflow instead of spreadsheets.
-* Centralized dashboard for stock, prices, and expirations.
-* Inventory snapshots instead of continuous manual updates.
+- Everyone shared ideas freely without filtering too early.
+- We avoided judging ideas while they were being proposed.
+- We included both realistic and more creative ideas to explore more possibilities.
+- Because we were working in person, we discussed ideas out loud and wrote them down quickly so we could group them later.
 
-### 1.4 Brainstorming Evidence
+The images below show the complete brainstorming board. To make the information easier to read, we **split the brainstorm into two sections**, one for each problem.
 
-(Add screenshots or images of brainstorming sessions, whiteboards, or digital boards here)
+## Problem 1 — Smart Spending Tracker (Finance Autocategorization)
+
+![BRAINSTORM (2)](https://github.com/user-attachments/assets/b4112284-2ef9-4835-bc0f-3126dda6b32d)
+
+## Problem 2 — Inventory Management for Stores
+
+![Problem2](https://github.com/user-attachments/assets/65fef422-b876-42b6-8a8d-a725da1732ea)
+
+### Convergence
+
+Once we had a big list of ideas from the Divergence phase, we switched to **Convergence** by zooming in on **Problem 2 — Inventory Management for Stores**. We picked this problem because it felt the most practical, had strong real-life value, and the ideas naturally connected into a clear app concept.
+
+In this step, we weren’t trying to “cut” ideas. The point was to **make sense of everything** we wrote down and turn it into a few strong directions. So instead of removing ideas, we organized them to see what features actually belong together.
+
+What we did in Convergence:
+
+* Went through every idea from the brainstorming board
+* Put similar ideas into the same groups (based on what they solve)
+* Noted which concepts kept showing up across different people
+* Turned those repeated ideas into bigger feature blocks that could shape the app
+
+To keep it simple, we created a **new board** under the Divergence one and dragged each sticky note into a “cluster” (one cluster = one feature theme). This made it easier to see the main building blocks of the solution and how they could fit into one consistent inventory tool.
+
+The image below shows the **Convergence board**, where the ideas are grouped into categories for Problem 2.
+
+![Converge](https://github.com/user-attachments/assets/bd94956e-d9fd-43ee-87de-744a8f391b50)
+
+This approach helped us turn a big list of scattered ideas into a clear set of themes, which will steer what we build and test next.
+To build on the initial clustering we did in MS2 and deepen our analysis for this deliverable, we added an extra Convergence step using the Four Categories framework introduced in class. This let us evaluate each **Inventory Management for Stores** idea not only by theme, but also through feasibility, value for shopkeepers, team interest, and innovation potential. We reviewed every idea and placed it into **The Rational Choice**, **The Most Likely to Delight**, **The Darling**, or **The Long Shot**, which helped us clearly separate the “core” features that should anchor the solution (e.g., barcode scanning, fast product setup, stock/expiration alerts, simple dashboards) from add-on improvements that enhance the experience (e.g., AI restock suggestions, duplicate detection, quick shipment mode), and from more ambitious bets (e.g., photo-based product recognition, dynamic price recommendations, predictive insights). This combination of thematic grouping plus structured classification allowed us to refine our direction without losing the creativity of the original brainstorm.
+
 
 ---
 
