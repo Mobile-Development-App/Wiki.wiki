@@ -84,33 +84,20 @@ To build on the initial clustering we did in MS2 and deepen our analysis for thi
 
 ## 2. Decision Process
 
-We selected the main problem using convergence and divergence strategies, comparing ideas based on the following criteria:
+To choose which problem we would develop for the rest of the semester, we ran an extra **Convergence** step where we compared what came out of our brainstorming for **Smart Spending Tracker (Finance Autocategorization)** and **Inventory Management for Stores**, using the Divergence–Convergence approach from class. At the start we had four possible directions, but after quick research and the first interviews, we narrowed it down to these two because they had stronger evidence and clearer user pain points. To describe each problem clearly, we also used a simple **What / How / Why** breakdown, supported by short real-life situations that captured what users struggle with, how it happens, and why it matters.
 
-### Impact
+During convergence, we reviewed ideas from both problems and judged them using these criteria:
+- **Impact:** Inventory mistakes directly affect income, product availability, and waste (expired or overbought items).
+- **Frequency:** Inventory-related tasks happen daily or weekly, so improvements would be felt constantly.
+- **Interest:** Team members were especially motivated by the practicality and real-world value of the inventory problem.
+- **Viability:** It’s feasible to build and test within a semester using mobile technologies (camera/barcode scanning, cloud sync, notifications).
+- **Evidence from interviews:** Interviewees confirmed long inventory counting times, heavy manual work, frequent errors, and a strong desire for automation.
 
-Inventory errors directly affect income, product availability, and waste.
+Both topics had potential, but **Inventory Management for Stores** stood out because the brainstorm naturally produced a clearer end-to-end solution that a shop owner could use day to day: fast product registration (barcode/AI scan), stock and expiration control, alerts, supplier/delivery tracking, and simple analytics. The finance tracker ideas were also strong, but many depended on sensitive integrations (bank connections and privacy/trust barriers) and messy transaction data, which could slow down validation with real users and make testing harder in the short term.
 
-### Frequency
+Because of this, we agreed to move forward with **Inventory Management for Stores** as our main problem for the semester. From this point on, our documentation focuses on this direction. As supporting evidence of our decision-making process, the **convergence panel for the project we did not choose (Smart Spending Tracker)** is included below.
 
-Inventory-related tasks occur daily or weekly.
 
-### Interest
-
-Team members were motivated by the practicality of the problem.
-
-### Viability
-
-Feasible using mobile technologies (camera, barcode scanning, cloud sync, notifications).
-
-### Evidence from Interviews
-
-Multiple interviewees confirmed long inventory times, manual work, and desire for automation.
-
-### Selected Main Problem
-
-**Inefficient and error-prone inventory management in small stores and supermarkets caused by manual processes and lack of automation.**
-
-Small business owners struggle to know real stock levels, product status, and pricing accurately and in real time, which leads to losses, wasted time, and poor purchasing decisions.
 
 ---
 ### 3. Empathy Maps (XY)
