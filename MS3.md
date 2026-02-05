@@ -12,7 +12,7 @@
     - [Convergence](#convergence)
 
 - [2. Decision Process](#2-decision-process)
-  - [Selected Main Problem](#selected-main-problem)
+  - [Applying the Four Categories Framework](#applying-the-four-categories-framework)
 
 - [3. Empathy Maps (XY)](#3-empathy-maps-xy)
   - [Empathy Map — Brayan Estiven Salcedo](#empathy-map--brayan-estiven-salcedo)
@@ -97,6 +97,9 @@ Both topics had potential, but **Inventory Management for Stores** stood out bec
 
 Because of this, we agreed to move forward with **Inventory Management for Stores** as our main problem for the semester. From this point on, our documentation focuses on this direction. As supporting evidence of our decision-making process, the **convergence panel for the project we did not choose (Smart Spending Tracker)** is included below.
 
+![Convergence Smart Tracker](https://github.com/user-attachments/assets/2fab7777-33b4-4008-a3bc-8ea421000ef4)
+
+## Applying the Four Categories Framework
 
 
 ---
