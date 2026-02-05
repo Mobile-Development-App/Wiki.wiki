@@ -167,7 +167,7 @@ Luis Borbon Holguin
 
 <img alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/98e2bbc2-5aef-460f-b5df-e7e38df26298" />
 
-[Empathy.pdf](https://github.com/user-attachments/files/25102806/Empathy.pdf)
+[Empathy Angel Peñaranda.pdf](https://github.com/user-attachments/files/25102806/Empathy.pdf)
 
 ## Empathy Map — Edna Romero (Daniel Torres) 
 
