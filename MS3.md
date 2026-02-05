@@ -143,6 +143,5 @@ NovaStock is a mobile application designed for small store owners and employees 
 
 The system provides low-stock alerts, expiration date notifications, and automatic price calculations based on configurable profit margins. A centralized dashboard displays stock status, trends, and critical alerts, enabling better purchasing and restocking decisions.
 
-InventorIA works offline-first, synchronizing data with the cloud once internet connection is available, ensuring usability even in low-connectivity environments.
+NovaStock works offline-first, synchronizing data with the cloud once internet connection is available, ensuring usability even in low-connectivity environments.
 
-Solo dime 👍
