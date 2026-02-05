@@ -5,33 +5,50 @@
 ## Table of Contents
 
 1. [[Brainstorming Process](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#1-brainstorming-process)](#1-brainstorming-process)
+
    1.1 [[Smart Features (Intelligent / Automated Capabilities)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#11-smart-features-intelligent--automated-capabilities)](#11-smart-features-intelligent--automated-capabilities)
-   1.2 [[Improvements over Traditional Inventory Applications](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#12-improvements-over-traditional-inventory-applications)](#12-improvements-over-traditional-inventory-applications)
-   1.3 [[New Approaches to Address the Problem](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#13-new-approaches-to-address-the-problem)](#13-new-approaches-to-address-the-problem)
-   1.4 [[Brainstorming Evidence](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#14-brainstorming-evidence)](#14-brainstorming-evidence)
+   
+1.2 [[Improvements over Traditional Inventory Applications](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#12-improvements-over-traditional-inventory-applications)](#12-improvements-over-traditional-inventory-applications)
+   
+1.3 [[New Approaches to Address the Problem](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#13-new-approaches-to-address-the-problem)](#13-new-approaches-to-address-the-problem)
+   
+1.4 [[Brainstorming Evidence](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#14-brainstorming-evidence)](#14-brainstorming-evidence)
 
 2. [[Decision Process](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#2-decision-process)](#2-decision-process)
    2.1 [[Applied Decision-Making Technique](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#21-applied-decision-making-technique)](#21-applied-decision-making-technique)
-   2.2 [[Selected Main Problem](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#selected-main-problem)](#selected-main-problem)
+   
+2.2 [[Selected Main Problem](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#selected-main-problem)](#selected-main-problem)
 
 3. [[Empathy Maps (XY)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#3-empathy-maps-xy)](#3-empathy-maps-xy)
-   3.1 [[Empathy Map — Brayan Estiven Salcedo](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--brayan-estiven-salcedo)](#empathy-map--brayan-estiven-salcedo)
-   3.2 [[Empathy Map — Angel Peñaranda](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--angel-pe%C3%B1aranda)](#empathy-map--angel-peñaranda)
-   3.3 [[Empathy Map — Camila Rojas (Juan Felipe Ledesma)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--camila-rojas-juan-felipe-ledesma)](#empathy-map--camila-rojas-juan-felipe-ledesma)
-   3.4 [[Empathy Map — Edna Romero (Daniel Torres)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--edna-romero-daniel-torres)](#empathy-map--edna-romero-daniel-torres)
+   
+3.1 [[Empathy Map — Brayan Estiven Salcedo](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--brayan-estiven-salcedo)](#empathy-map--brayan-estiven-salcedo)
+   
+3.2 [[Empathy Map — Angel Peñaranda](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--angel-pe%C3%B1aranda)](#empathy-map--angel-peñaranda)
+   
+3.3 [[Empathy Map — Camila Rojas (Juan Felipe Ledesma)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--camila-rojas-juan-felipe-ledesma)](#empathy-map--camila-rojas-juan-felipe-ledesma)
+   
+3.4 [[Empathy Map — Edna Romero (Daniel Torres)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--edna-romero-daniel-torres)](#empathy-map--edna-romero-daniel-torres)
    3.5 [[Empathy Map — Additional User](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#empathy-map--additional-user)](#empathy-map--additional-user)
 
 4. [[Personas (YX)](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#4-personas-yx)](#4-personas-yx)
-   4.1 [[Persona — Brayan Estiven Salcedo](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--brayan-estiven-salcedo)](#persona--brayan-estiven-salcedo)
-   4.2 [[Persona — Juan Felipe Ledesma](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--juan-felipe-ledesma)](#persona--juan-felipe-ledesma)
-   4.3 [[Persona — Luis Borbon Holguin](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--luis-borbon-holguin)](#persona--luis-borbon-holguin)
+   
+4.1 [[Persona — Brayan Estiven Salcedo](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--brayan-estiven-salcedo)](#persona--brayan-estiven-salcedo)
+   
+4.2 [[Persona — Juan Felipe Ledesma](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--juan-felipe-ledesma)](#persona--juan-felipe-ledesma)
+   
+4.3 [[Persona — Luis Borbon Holguin](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#persona--luis-borbon-holguin)](#persona--luis-borbon-holguin)
 
 5. [[Solution Description](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#5-solution-description)](#5-solution-description)
-   5.1 [[Target Users](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#target-users)](#target-users)
-   5.2 [[Main Features](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#main-features)](#main-features)
-   5.3 [[AI Components](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#ai-components)](#ai-components)
-   5.4 [[High-Level User Flow](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#high-level-user-flow)](#high-level-user-flow)
-   5.5 [[Expected Benefits](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#expected-benefits)](#expected-benefits)
+   
+5.1 [[Target Users](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#target-users)](#target-users)
+   
+5.2 [[Main Features](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#main-features)](#main-features)
+   
+5.3 [[AI Components](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#ai-components)](#ai-components)
+   
+5.4 [[High-Level User Flow](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#high-level-user-flow)](#high-level-user-flow)
+   
+5.5 [[Expected Benefits](https://chatgpt.com/c/6984efe0-d378-8332-b4c6-82610343ce2d#expected-benefits)](#expected-benefits)
 
 ## 1. Brainstorming Process
 
