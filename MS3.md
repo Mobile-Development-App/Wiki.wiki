@@ -78,44 +78,39 @@ Multiple interviewees confirmed long inventory times, manual work, and desire fo
 Small business owners struggle to know real stock levels, product status, and pricing accurately and in real time, which leads to losses, wasted time, and poor purchasing decisions.
 
 ---
-
-## 3. Empathy Maps (XY)
+3. Empathy Maps (XY)
 
 Each empathy map corresponds to a different prospective user and follows the course template.
 
-### Empathy Map — Brayan Estiven Salcedo
-
+Empathy Map — Brayan Estiven Salcedo
 <img width="707" height="876" alt="empathy_map" src="https://github.com/user-attachments/assets/8a1aaaf2-5070-4fc4-90cf-19817902ec39" />
 
-[[Empathy_map_Brayan.pdf](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf)](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf)
+[[Empathy_map_Brayan.pdf](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf)
+](https://github.com/user-attachments/files/25060899/Empathy_map_Brayan.pdf
+)
 
----
-
-### Empathy Map — Angel Peñaranda
-
+Empathy Map — Angel Peñaranda
 <img alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/98e2bbc2-5aef-460f-b5df-e7e38df26298" />
 
-[[Empathy Angel Peñaranda.pdf](https://github.com/user-attachments/files/25102806/Empathy.pdf)](https://github.com/user-attachments/files/25102806/Empathy.pdf)
+[[Empathy Angel Peñaranda.pdf](https://github.com/user-attachments/files/25102806/Empathy.pdf)
+](https://github.com/user-attachments/files/25102806/Empathy.pdf
+)
 
----
+Empathy Map — Camila Rojas (Juan Felipe Ledesma)
+<img width="1587" height="2245" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/f170fac0-59d6-4adc-a65f-7862d3b62a00" />
 
-### Empathy Map — Edna Romero (Daniel Torres)
+https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit
+
+Empathy Map — Edna Romero (Daniel Torres)
 
 Based on Edna Romero – This empathy map is based on a small grocery store supplier who works with multiple local stores. Luis is responsible for delivering products and managing orders, often relying on manual information provided by store owners. Due to poor inventory control, unclear stock data, and last-minute changes, he faces frequent mistakes, wasted products, and time losses.
 
 <img width="762" height="1005" alt="image" src="https://github.com/user-attachments/assets/fee2ebfb-1cec-4b69-addb-75f2187bd3ad" />
 
-[[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit)](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit)
+[[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit)
+](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit
+)
 
----
-
-### Empathy Map — Camila Rojas (Juan Felipe Ledesma)
-
-<img width="1587" height="2245" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/f170fac0-59d6-4adc-a65f-7862d3b62a00" />
-
-[https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit](https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit)
-
----
 
 ## 4. Personas (YX)
 
