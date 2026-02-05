@@ -1,46 +1,34 @@
 
 
 # MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas
+## Index
 
-Index
+- [MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas](#ms3--defining-a-solution-problem-solution-empathy-maps-and-personas)
 
-MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas
+- [Table of Contents](#table-of-contents)
 
-Table of Contents
+- [1. Brainstorming Process](#1-brainstorming-process)
+  - [1.1 Smart Features (Intelligent / Automated)](#11-smart-features-intelligent--automated)
+  - [1.2 Improvements to Traditional Inventory Apps](#12-improvements-to-traditional-inventory-apps)
+  - [1.3 New Ways to Attack the Problem](#13-new-ways-to-attack-the-problem)
+  - [1.4 Brainstorming Evidence](#14-brainstorming-evidence)
 
-1. Brainstorming Process
+- [2. Decision Process](#2-decision-process)
+  - [Selected Main Problem](#selected-main-problem)
 
-[1.1 Smart Features (Intelligent / Automated)](https://github.com/Mobile-Development-App/Wiki/wiki/MS3/_edit#11-smart-features-intelligent--automated)
+- [3. Empathy Maps (XY)](#3-empathy-maps-xy)
+  - [Empathy Map — Brayan Estiven Salcedo](#empathy-map--brayan-estiven-salcedo)
+  - [Empathy Map — Angel Peñaranda](#empathy-map--angel-peñaranda)
+  - [Empathy Map — Camila Rojas (Juan Felipe Ledesma)](#empathy-map--camila-rojas-juan-felipe-ledesma)
+  - [Empathy Map — Edna Romero (Daniel Torres)](#empathy-map--edna-romero-daniel-torres)
 
-1.2 Improvements to Traditional Inventory Apps
+- [4. Personas (YX)](#4-personas-yx)
+  - [Persona — Brayan Estiven Salcedo](#persona--brayan-estiven-salcedo)
+  - [Persona — Juan Felipe Ledesma](#persona--juan-felipe-ledesma)
+  - [Persona — Luis Borbon Holguin](#persona--luis-borbon-holguin)
 
-1.3 New Ways to Attack the Problem
+- [5. Solution Description](#5-solution-description)
 
-1.4 Brainstorming Evidence
-
-2. Decision Process
-
-Selected Main Problem
-
-3. Empathy Maps (XY)
-
-Empathy Map — Brayan Estiven Salcedo
-
-Empathy Map — Angel Peñaranda
-
-Empathy Map — Camila Rojas (Juan Felipe Ledesma)
-
-Empathy Map — Edna Romero (Daniel Torres)
-
-4. Personas (YX)
-
-Persona — Brayan Estiven Salcedo
-
-Persona — Juan Felipe Ledesma
-
-Persona — Luis Borbon Holguin
-
-5. Solution Description
 ## 1. Brainstorming Process
 
 We conducted an enhanced brainstorming session based on insights gathered from interviews and previous brainstorming activities. The objective was to explore **smart features**, **improvements over traditional inventory apps**, and **new approaches** to address inventory management problems in small stores.
