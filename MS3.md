@@ -1,7 +1,7 @@
 
 
 # MS3 – Defining a Solution: Problem, Solution, Empathy Maps, and Personas
-Perfecto — voy a **eliminar TODOS los links externos**, **arreglar indentación**, **numeración**, y dejar **solo anclas internas correctas para GitHub Wiki**.
+
 
 ## Table of Contents
 
