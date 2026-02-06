@@ -167,12 +167,9 @@ Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small ne
 
 <img alt="ednaMap" src="https://github.com/user-attachments/assets/49371781-71a3-4fbb-89d9-8b8372b7f93e" />
 
----
-Excelente, aquí tienes el **texto en formato tipo wiki**, con títulos claros, tono académico y estructura limpia, **adaptado 100 % a tu solución de inventarios para tiendas pequeñas**. Está listo para pegar en una wiki, Notion o documento del proyecto.
 
----
 
-# 📦 Smart Inventory Management App for Small Stores
+# Smart Inventory Management App for Small Stores
 
 ## Overview
 
