@@ -192,80 +192,227 @@ The persona diagram represents Edna Romero, she is 32 years-old and is the owner
 
 
 
-# Smart Inventory Management App for Small Stores
+# Smart Inventory Management App for Small Stores (NovaStock)
 
 ## Overview
 
-After completing key stages of the design thinking cycle including interviews with small shopkeepers, empathy mapping, ideation, and the application of the Divergence–Convergence Pattern we propose a mobile application designed to simplify and optimize inventory management for small retail stores.
+After completing key stages of the **Design Thinking cycle**—including interviews with small shopkeepers, persona definition (for example, *Camila Rojas*), empathy mapping, ideation, and the **Divergence–Convergence Pattern**—we propose **NovaStock**, a mobile application designed to simplify and optimize inventory management for small retail stores.
 
-This process allowed us to identify recurring pain points shared by shopkeepers operating neighborhood stores with limited staff, time, and technological resources. Through structured brainstorming and feature prioritization, we developed a solution that combines essential inventory functionalities with smart features tailored to the daily realities of small businesses.
+Our research consistently showed that many small businesses operate with **limited staff, constant interruptions, and informal processes**, which makes inventory control inconsistent and reactive. NovaStock transforms inventory from a “guessing game” into a **fast, trustworthy, and actionable workflow**: shopkeepers can scan items, the app helps identify and classify products, and the store gets clear visibility into what they have, what is running out, what is not moving, and what requires attention (low stock, dead stock, expiration risk). The solution is intentionally designed for users with **basic-to-intermediate technical ability**, prioritizing **speed, low friction, and clarity** over complex enterprise features.
 
 ---
 
-## Key Pain Points
+## Problem Statement
 
-User research revealed that small shopkeepers face multiple challenges related to inventory control. The most common issues include:
+Small retail stores often lack an easy way to maintain **accurate, real-time inventory** while the store is open. Inventory is frequently tracked using notebooks, memory, or spreadsheets that quickly become outdated. This leads to:
 
-* Lack of clear knowledge about current stock levels.
-* Loss of money due to expired products.
-* Excessive time spent manually counting inventory.
-* Managing many product variations (brands, sizes, flavors).
-* Stock control performed while the store is open, leading to errors.
-* No clear record of minimum stock levels.
-* Dependence on notebooks or spreadsheets that are hard to update consistently.
+- **Stockouts** (lost sales and disappointed customers)
+- **Overstock and dead stock** (cash tied up and wasted shelf space)
+- **Expired products** (direct financial loss)
+- **Time waste** (manual counting and constant corrections)
+- **Stress and reduced confidence** in ordering decisions
 
-These insights guided our ideation process and helped prioritize solutions that balance usability, efficiency, and real-world feasibility.
+---
 
+## Target Users
 
-## Final Solution: Smart Inventory Management App (NovaStock)
+NovaStock is designed for **small shop owners and store managers** who:
 
-The result of this exploration is a simple and intuitive mobile application designed for Android and iOS that helps shopkeepers register, track, and manage inventory in real time.
+- Manage purchasing, customer service, and operations simultaneously
+- Handle **hundreds to thousands of SKUs** (brands, sizes, flavors, variants)
+- Perform inventory tasks **during business hours**
+- Prefer simple tools and **step-by-step guided apps**
+- May face unreliable connectivity and limited time to train employees
 
-The app empowers small business owners to maintain accurate stock records, reduce product losses, and save time, allowing them to focus more on sales, customer service, and business growth.
+**Primary Persona Example**  
+**Camila Rojas (35)** — a small convenience store owner/manager who wants **quick scanning, reliable counts, rotation insights**, and alerts that prevent losses.
 
+---
 
+## Key Pain Points (from user research)
 
-## Key Features of the App
+Interviews and empathy mapping revealed recurring issues that strongly affect performance, cash flow, and daily operations:
 
-The application combines core inventory functions with smart features that directly address the identified pain points:
+- Lack of clear knowledge about current stock levels (inventory “visibility gap”)
+- Loss of money due to expired products and avoidable waste
+- Excessive time spent manually counting or reconciling stock
+- High product variability (brands, sizes, flavors) complicates tracking
+- Stock control happens **while the store is open**, increasing interruptions and errors
+- No consistent definition of **minimum stock** and no reminders to reorder
+- Fragmented data sources: notebooks, WhatsApp messages, receipts, and outdated spreadsheets
+- Low trust in inventory numbers due to inconsistent naming and mixed units (piece, box, pack)
 
-### Real-Time Stock Tracking
+These insights guided feature prioritization toward solutions that are **realistic, usable, and immediately beneficial** for small-store contexts.
 
-Automatically updates product quantities when items are sold or restocked, providing an accurate view of inventory at all times.
+---
 
-### Barcode Scanning (Smart Feature)
+## Final Solution: NovaStock (Smart Inventory Management App)
 
-Allows fast product registration and updates using the smartphone camera, reducing manual input and errors.
+NovaStock is a simple and intuitive mobile app (Android and iOS) that helps shopkeepers **register, track, and analyze inventory** in real time. It combines essential inventory basics with “smart” features that reduce manual work and improve decision-making.
 
-### Low-Stock Alerts (Smart Feature)
+**What makes NovaStock different**: it doesn’t only store inventory—it **turns inventory into decisions** (what to reorder, what to discount, what is at risk, and what is slowing the business down).
 
-Notifies the user when products reach a predefined minimum stock level, helping prevent empty shelves and missed sales.
+---
 
-### Expiration Date Alerts (Smart Feature)
+## Core Value Proposition
 
-Warns shopkeepers when products are close to expiring, helping reduce financial losses and improve stock rotation.
+NovaStock helps small stores:
 
-### Product Variations Management
+- **Save time** by replacing manual counting with scanning and guided updates
+- **Reduce losses** from expirations, overstock, and dead stock
+- **Increase sales** by preventing stockouts and improving availability
+- **Improve decision-making** with rotation analytics and actionable alerts
+- **Build confidence** by keeping inventory data consistent, clean, and traceable
 
-Supports multiple product attributes such as brand, size, and flavor, simplifying the management of complex inventories.
+---
 
-### Inventory History and Records
+## Key Features of the App (Core + Smart)
 
-Maintains a digital record of inventory changes, replacing notebooks or spreadsheets with organized and reliable data.
+### 1) Real-Time Stock Tracking
+- View current quantities per item and per category
+- Update stock quickly through:
+  - Restock input (purchase arrivals)
+  - Adjustments (damage, shrinkage, corrections)
+- Designed to work fast during store hours with minimal steps
 
-### Simple Daily Summary
+**Value**: keeps inventory visible at all times, reducing guesswork and emergency restocking.
 
-Provides a quick overview of total stock, low inventory items, and upcoming expirations in one screen.
+---
 
+### 2) Barcode Scanning (Smart Feature)
+- Register or update products by scanning barcodes using the phone camera
+- Reduces manual typing and naming inconsistencies
+- Speeds up “add product / add quantity” workflows
+
+**Value**: faster onboarding, fewer errors, consistent product identification.
+
+---
+
+### 3) Smart Product Identification & Auto-Classification (Smart Feature)
+- Suggests product category (for example, snacks, beverages, cleaning)
+- Suggests attributes and tags (brand, size, flavor, unit type)
+- Learns from the store’s past entries to improve future recognition
+
+**Value**: reduces data-entry effort and improves organization and analytics quality.
+
+---
+
+### 4) Low-Stock Alerts (Smart Feature)
+- Minimum stock thresholds per product (and optionally per category)
+- Notifications when stock falls below a threshold
+- Auto-generated “reorder list” (optional)
+
+**Value**: prevents missed sales and improves customer satisfaction through better availability.
+
+---
+
+### 5) Expiration Date Alerts (Smart Feature)
+- Track expiration dates for relevant products
+- Alerts before expiry with configurable lead time (for example, 7/14/30 days)
+- Suggests actions (discount, bundle, move to front, pause reordering)
+
+**Value**: reduces waste, protects margins, and improves rotation.
+
+---
+
+### 6) Product Variations Management
+- Supports variants and attributes:
+  - Brand, size, flavor, packaging type, supplier, unit
+- Prevents duplicate entries for the same product
+
+**Value**: makes real-world, complex inventories manageable and searchable.
+
+---
+
+### 7) Inventory History & Audit Trail
+- Logs inventory changes (who changed what, when, and why)
+- Helps explain mismatches and supports accountability
+
+**Value**: increases trust in the data and makes corrections traceable.
+
+---
+
+### 8) Rotation & Performance Analytics (Smart Feature)
+- Slow movers vs. fast movers
+- Days-in-stock estimate (how long items sit)
+- Simple sell-through signals (what actually moves)
+- Simple charts and ranked lists designed for quick decisions
+
+**Value**: turns inventory into insight—helping the store buy smarter and avoid dead stock.
+
+---
+
+### 9) Simple Daily Summary (Manager Dashboard)
+One screen that answers:
+- What’s low stock today?
+- What’s at risk of expiring soon?
+- What’s not moving?
+- What changed since yesterday?
+
+**Value**: fast situational awareness without navigating many menus.
+
+---
+
+### 10) Export & Backup (Practical Feature)
+- Export inventory (for example, spreadsheet format) for reporting or sharing
+- Optional cloud backup for data protection
+- Simple restore flow if the phone changes
+
+**Value**: reduces data-loss anxiety and supports reporting and evaluation.
+
+---
+
+## User Experience Principles (why it will actually be used)
+
+NovaStock is designed for the reality of small stores:
+
+- **Fast actions** (scan → confirm → done)
+- **Low cognitive load** (clear labels, minimal jargon)
+- **Interrupt-friendly** (autosave, quick resume)
+- **Offline-first mindset** (basic workflows still work with weak internet)
+- **Guided onboarding** (learn-by-doing rather than long tutorials)
+
+---
+
+## Example User Flow (high-level)
+
+1. Open the app → **Daily Summary**
+2. Scan a product → choose **Add stock** or **Remove stock**
+3. App suggests **category + attributes**
+4. User confirms → inventory updates instantly
+5. Alerts update (low stock, expiration risk, slow movers)
+6. User checks **Reorder List** → contacts supplier and places an order
+
+---
 
 ## Impact and Value Proposition
 
-By digitizing inventory management and introducing smart automation, the app reduces manual workload, minimizes human error, and improves decision-making. This solution is specifically designed for shopkeepers with basic technical skills, ensuring accessibility and ease of adoption.
+By digitizing inventory management and introducing smart automation, NovaStock reduces manual workload, minimizes human error, and improves decision-making. It is designed for shopkeepers with basic technical skills, ensuring the experience stays accessible and easy to adopt.
 
-Ultimately, the Smart Inventory Management App helps small stores operate more efficiently, reduce losses, and improve overall business performance.
+Ultimately, NovaStock helps small stores operate more efficiently, reduce losses, and improve overall business performance—so owners can focus more on sales, customer service, and growth instead of constantly correcting stock problems.
 
+---
 
+## Feasibility Notes (useful for academic justification)
+
+- Barcode scanning is feasible using standard mobile camera libraries.
+- Auto-classification can start rule-based (category suggestions) and evolve into ML-assisted classification.
+- Offline-first storage can use a local database with optional sync later.
+- Analytics can begin simple (for example, moving averages, days-in-stock estimates) and become more advanced over time.
+
+---
+
+## Success Metrics (how to measure value)
+
+- Time to register a new product (seconds per product)
+- Reduction in weekly manual counting time
+- Fewer stockouts per week
+- Lower percentage of expired items
+- Improved reorder accuracy (less emergency buying)
+- Active usage rate (daily or weekly)
+
+---
+
+## Visual (feature mockup)
 
 ![feature](https://github.com/user-attachments/assets/9bf995bc-2242-43a7-b94e-55772f6298c0)
-
-
