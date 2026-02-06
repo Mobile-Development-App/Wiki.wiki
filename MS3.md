@@ -101,6 +101,11 @@ Because of this, we agreed to move forward with **Inventory Management for Store
 
 ## Applying the Four Categories Framework
 
+After Divergence, we did an extra Convergence step using the **Four Categories** method introduced in class. Instead of only grouping ideas by theme, we also judged them by **how useful they are for store owners, how easy they are to build, and how innovative they feel**. We reviewed every post-it from the **Inventory Management for Stores** brainstorm and placed each idea into one of four groups: **The Rational Choice, The Most Likely to Delight, The Darling,** and **The Long Shot**. This helped us separate the **core features** we must build from the **nice extras** and the **high-risk ideas** that would need more time or data.
+
+In our case, **barcode scanning**, **minimum stock limits**, **low/out-of-stock alerts**, and **basic stock movement logs** went into **The Rational Choice**, because they solve the main daily problem and are realistic to implement. Features like **delivery checklists**, **duplicate detection**, **quick add for new shipments**, and **adding photos/notes to products** were placed in **Most Likely to Delight**, since they save time and make store tasks smoother. Our “favorite” ideas like **AI price suggestions**, **auto restock lists**, **simple demand insights** (for example, “Thursdays sell more”), and **photo-based product recognition to autofill data** fit into **The Darling**, because they make the app feel smarter while still being possible if we keep the scope controlled. Finally, ideas that depend on **a lot of external data**, like **strong competitor pricing comparisons** or **advanced prediction/automation**, were labeled **The Long Shot**, because they could be great but are harder to validate and build within one semester.
+
+
 ![Converge brainstorm](https://github.com/user-attachments/assets/cde077d0-eb9e-4208-b3fe-4a287aeec5bd)
 
 ---
@@ -174,7 +179,7 @@ Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small ne
 
 ## Overview
 
-After completing key stages of the design thinking cycle — including interviews with small shopkeepers, empathy mapping, ideation, and the application of the Divergence–Convergence Pattern — we propose a mobile application designed to simplify and optimize inventory management for small retail stores.
+After completing key stages of the design thinking cycle including interviews with small shopkeepers, empathy mapping, ideation, and the application of the Divergence–Convergence Pattern we propose a mobile application designed to simplify and optimize inventory management for small retail stores.
 
 This process allowed us to identify recurring pain points shared by shopkeepers operating neighborhood stores with limited staff, time, and technological resources. Through structured brainstorming and feature prioritization, we developed a solution that combines essential inventory functionalities with smart features tailored to the daily realities of small businesses.
 
