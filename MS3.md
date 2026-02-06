@@ -108,6 +108,18 @@ In our case, **barcode scanning**, **minimum stock limits**, **low/out-of-stock 
 
 ![Converge brainstorm](https://github.com/user-attachments/assets/cde077d0-eb9e-4208-b3fe-4a287aeec5bd)
 
+We also used the Four Categories results to think about how we would plan our work. We agreed to start with **The Rational Choice** items first, because they represent the minimum features the app needs to be useful in a real store. In our case, that means building the basics of the inventory system: **adding products quickly (barcode scan/manual add), viewing the product list, editing product data, setting minimum stock thresholds, and showing low-stock / out-of-stock alerts**. Once that foundation is working, we can move to features that improve daily workflows, such as **stock movement logs**, **restock lists**, and a simple **dashboard** that summarizes the store’s current situation.
+
+After defining this order, we selected the “smart” features we think matter most at this stage. We decided to focus on four key ideas:
+
+- **AI-assisted product registration** (scan a barcode or take a photo to autofill name/category)
+- **Auto-generated restock list + alerts** (based on thresholds and recent sales)
+- **AI insights and recommendations** (e.g., products that sell faster on certain days, what to restock earlier)
+- **Price support** (simple suggested price based on margin rules and basic market references)
+
+We believe these features keep the solution realistic while still adding clear value beyond a basic spreadsheet. They address the main pain points we found in interviews **time waste, counting errors, missing products, and poor purchasing decisions** and they leave room to improve later with more data (for example, better predictions and smarter recommendations over time).
+
+
 ---
 ### 3. Empathy Maps (XY)
 Each empathy map corresponds to a different prospective user and follows the course template.
