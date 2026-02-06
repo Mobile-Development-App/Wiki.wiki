@@ -149,7 +149,7 @@ Based on **Andrés Villa** a **52-year-old** mini-supermarket owner who manages 
 
 ### Empathy Map — Camila Rojas (Juan Felipe Ledesma)
 This empathy map is based on Camila Rojas, a 35-year-old owner and day-to-day manager of a small convenience store in Bogotá. Camila is responsible for purchasing, sales, and inventory control, often while serving customers and handling multiple tasks at once. She wants a clear, reliable view of what is in stock, what is running out, and what is not moving, but she frequently deals with inconsistent manual records, rushed counting, and uncertainty about real stock levels. These gaps lead to overordering, stockouts, expired items, and constant “catch-up” work. With this context, the empathy map captures what Camila thinks, sees, feels, and does when trying to manage inventory, and it highlights the opportunities for an app that scans items, auto-classifies products, and provides rotation insights and smart alerts.
-<img width="1587" height="2245" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/f170fac0-59d6-4adc-a65f-7862d3b62a00" />
+< alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/f170fac0-59d6-4adc-a65f-7862d3b62a00" />
 
 https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit
 
@@ -157,7 +157,7 @@ https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit
 
 Based on Edna Romero – This empathy map is based on a small grocery store supplier who works with multiple local stores. Luis is responsible for delivering products and managing orders, often relying on manual information provided by store owners. Due to poor inventory control, unclear stock data, and last-minute changes, he faces frequent mistakes, wasted products, and time losses.
 
-<img width="762" height="1005" alt="image" src="https://github.com/user-attachments/assets/fee2ebfb-1cec-4b69-addb-75f2187bd3ad" />
+< alt="image" src="https://github.com/user-attachments/assets/fee2ebfb-1cec-4b69-addb-75f2187bd3ad" />
 
 [[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit)
 ](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit
