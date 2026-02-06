@@ -139,6 +139,8 @@ Based on Valentina Rodríguez – a 28-year-old shopkeeper who manages a small l
 
 
 ### Empathy Map — Angel Peñaranda
+Based on **Andrés Villa** a **52-year-old** mini-supermarket owner who manages a small store with many product types and constant daily demand. Andrés is in charge of purchasing, stock control, and solving customer requests while the store is open. He wants the business to run smoothly and avoid losing money, but he frequently struggles with **incorrect counts**, **missing products on shelves**, and **unclear stock levels** that lead to rushed restocking and avoidable losses. With this in mind, the following empathy map reflects Andrés’s thoughts, feelings, actions, and observations within the context of an inventory management application for small stores.
+
 <img alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/98e2bbc2-5aef-460f-b5df-e7e38df26298" />
 
 [[Empathy Angel Peñaranda.pdf](https://github.com/user-attachments/files/25102806/Empathy.pdf)
