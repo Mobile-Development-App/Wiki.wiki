@@ -168,12 +168,83 @@ Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small ne
 <img alt="ednaMap" src="https://github.com/user-attachments/assets/49371781-71a3-4fbb-89d9-8b8372b7f93e" />
 
 ---
+Excelente, aquí tienes el **texto en formato tipo wiki**, con títulos claros, tono académico y estructura limpia, **adaptado 100 % a tu solución de inventarios para tiendas pequeñas**. Está listo para pegar en una wiki, Notion o documento del proyecto.
 
-## 5. Solution Description
+---
 
-NovaStock is a mobile application designed for small store owners and employees to manage inventory quickly and accurately using smart automation. The app allows users to register products through barcode scanning or camera recognition, automatically store product information, and track stock levels in real time.
+# 📦 Smart Inventory Management App for Small Stores
 
-The system provides low-stock alerts, expiration date notifications, and automatic price calculations based on configurable profit margins. A centralized dashboard displays stock status, trends, and critical alerts, enabling better purchasing and restocking decisions.
+## Overview
 
-NovaStock works offline-first, synchronizing data with the cloud once internet connection is available, ensuring usability even in low-connectivity environments.
+After completing key stages of the design thinking cycle — including interviews with small shopkeepers, empathy mapping, ideation, and the application of the Divergence–Convergence Pattern — we propose a mobile application designed to simplify and optimize inventory management for small retail stores.
+
+This process allowed us to identify recurring pain points shared by shopkeepers operating neighborhood stores with limited staff, time, and technological resources. Through structured brainstorming and feature prioritization, we developed a solution that combines essential inventory functionalities with smart features tailored to the daily realities of small businesses.
+
+---
+
+## Key Pain Points
+
+User research revealed that small shopkeepers face multiple challenges related to inventory control. The most common issues include:
+
+* Lack of clear knowledge about current stock levels.
+* Loss of money due to expired products.
+* Excessive time spent manually counting inventory.
+* Managing many product variations (brands, sizes, flavors).
+* Stock control performed while the store is open, leading to errors.
+* No clear record of minimum stock levels.
+* Dependence on notebooks or spreadsheets that are hard to update consistently.
+
+These insights guided our ideation process and helped prioritize solutions that balance usability, efficiency, and real-world feasibility.
+
+
+## Final Solution: Smart Inventory Management App (NovaStock)
+
+The result of this exploration is a simple and intuitive mobile application designed for Android and iOS that helps shopkeepers register, track, and manage inventory in real time.
+
+The app empowers small business owners to maintain accurate stock records, reduce product losses, and save time, allowing them to focus more on sales, customer service, and business growth.
+
+
+
+## Key Features of the App
+
+The application combines core inventory functions with smart features that directly address the identified pain points:
+
+### Real-Time Stock Tracking
+
+Automatically updates product quantities when items are sold or restocked, providing an accurate view of inventory at all times.
+
+### Barcode Scanning (Smart Feature)
+
+Allows fast product registration and updates using the smartphone camera, reducing manual input and errors.
+
+### Low-Stock Alerts (Smart Feature)
+
+Notifies the user when products reach a predefined minimum stock level, helping prevent empty shelves and missed sales.
+
+### Expiration Date Alerts (Smart Feature)
+
+Warns shopkeepers when products are close to expiring, helping reduce financial losses and improve stock rotation.
+
+### Product Variations Management
+
+Supports multiple product attributes such as brand, size, and flavor, simplifying the management of complex inventories.
+
+### Inventory History and Records
+
+Maintains a digital record of inventory changes, replacing notebooks or spreadsheets with organized and reliable data.
+
+### Simple Daily Summary
+
+Provides a quick overview of total stock, low inventory items, and upcoming expirations in one screen.
+
+
+## Impact and Value Proposition
+
+By digitizing inventory management and introducing smart automation, the app reduces manual workload, minimizes human error, and improves decision-making. This solution is specifically designed for shopkeepers with basic technical skills, ensuring accessibility and ease of adoption.
+
+Ultimately, the Smart Inventory Management App helps small stores operate more efficiently, reduce losses, and improve overall business performance.
+
+![Solucion](https://github.com/user-attachments/assets/bcc5a06f-407c-42f0-8f6d-e5d863ec2555)
+
+
 
