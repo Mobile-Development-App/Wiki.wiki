@@ -187,7 +187,7 @@ Camila Rojas is a 35-year-old small business owner who runs a one-location mini-
 ---
 
 ### Persona — Luis Borbon Holguin
-
+The persona diagram represents Edna Romero, she is 32 years-old and is the owner of La Despensa de Oriente, a small local supermarket located in Fómeque, Cundinamarca. This persona was developed based on an in-depth interview that explored her daily operations, challenges, motivations, and expectations regarding inventory management and business efficiency.
 <img alt="ednaMap" src="https://github.com/user-attachments/assets/49371781-71a3-4fbb-89d9-8b8372b7f93e" />
 
 
