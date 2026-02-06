@@ -101,6 +101,7 @@ Because of this, we agreed to move forward with **Inventory Management for Store
 
 ## Applying the Four Categories Framework
 
+![Converge brainstorm](https://github.com/user-attachments/assets/cde077d0-eb9e-4208-b3fe-4a287aeec5bd)
 
 ---
 ### 3. Empathy Maps (XY)
