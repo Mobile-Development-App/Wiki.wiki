@@ -244,7 +244,8 @@ By digitizing inventory management and introducing smart automation, the app red
 
 Ultimately, the Smart Inventory Management App helps small stores operate more efficiently, reduce losses, and improve overall business performance.
 
-![Solucion](https://github.com/user-attachments/assets/bcc5a06f-407c-42f0-8f6d-e5d863ec2555)
 
+
+![feature](https://github.com/user-attachments/assets/9bf995bc-2242-43a7-b94e-55772f6298c0)
 
 
