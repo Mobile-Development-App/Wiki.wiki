@@ -175,7 +175,8 @@ Her inventory process is mostly manual, she writes down missing items during the
 
 Diego is a 29 year old operations supervisor managing inventory across two small retail stores. He coordinates purchase decisions, monitors product availability, and supports store staff with basic operational processes. The stores use spreadsheets and WhatsApp messages to report what’s running low, but each location records information differently, which creates inconsistencies.
 
-<img width="720" height="1080" alt="Diego Rincón_2026-02-07_00-44-47" src="https://github.com/user-attachments/assets/e68d4b5e-4783-4d66-9ce1-e3f5c23d2844" />
+<img width="720" height="1080" alt="Diego Rincón_2026-02-07_00-44-47" src="https://github.com/user-attachments/assets/8d6c1463-9450-4898-b9ad-2897e00798ea" />
+
 
 
 
