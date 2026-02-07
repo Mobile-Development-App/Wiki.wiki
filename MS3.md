@@ -200,6 +200,8 @@ Camila Rojas is a 35-year-old small business owner who runs a one-location mini-
 
 <img width="1080" height="2000" alt="Persona Template pdf" src="https://github.com/user-attachments/assets/6350c617-3a80-48b1-a166-7da5783c3894" />
 
+Because of the image resolution and size, some text boxes may not display clearly. We’ve included the Canva link so you can zoom in or access any missing information if something is hard to read. -> https://www.canva.com/design/DAHAThxH1zQ/xIeSzfueI3iAZ679usEvxg/edit
+
 ---
 
 ### Persona — Luis Borbon Holguin
