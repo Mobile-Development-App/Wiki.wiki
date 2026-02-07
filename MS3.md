@@ -163,6 +163,15 @@ Based on Edna Romero – This empathy map is based on a small grocery store supp
 ](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit
 )
 
+### Empathy Map — Martha Gómez (Santiago Orduz)
+
+Martha is a 42-year-old owner of a neighborhood minimarket in Bogotá. She is responsible for purchasing, pricing, and daily operations, with help from two employees who rotate between cashier and restocking. The store carries around 900 units of total inventory, including many product variants (different sizes, flavors, and brands), which makes tracking stock more complex.
+
+Her inventory process is mostly manual, she writes down missing items during the day and later updates an Excel sheet at night or on weekends. Because the store stays open, counting is frequently interrupted by customers, deliveries, and staff questions, which increases mistakes. Martha’s biggest risks are stockouts (lost sales and unhappy customers) and overstock (cash tied up and products expiring). She wants a simple, fast way to keep inventory accurate without adding extra work.
+[Martha Gómez_2026-02-07_00-33-52.pdf](https://github.com/user-attachments/files/25140710/Martha.Gomez_2026-02-07_00-33-52.pdf)
+
+### Empathy Map — On Process (Santiago Orduz)
+
 
 ## 4. Personas (YX)
 Persona Description
