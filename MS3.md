@@ -198,7 +198,7 @@ Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small ne
 
 Camila Rojas is a 35-year-old small business owner who runs a one-location mini-market with a wide variety of products and limited staff support. Practical and hardworking, she manages supplier orders, customer service, and daily operations, but inventory is one of her biggest pain points because it is tracked “by intuition,” notebooks, or outdated spreadsheets that quickly fall out of sync with reality. Camila’s goal is to reduce the time spent counting and correcting stock while gaining confidence in her decisions about what to reorder, how much to buy, and which items are becoming dead stock. She is motivated by protecting cash flow, avoiding waste, and keeping customers satisfied with consistent availability. An inventory-scanning app that automatically identifies items and turns scans into clear stock totals, rotation stats, and actionable alerts would help her run the store with less stress and more control.
 
-<img width="1545" height="2000" alt="Persona Template pdf" src="https://github.com/user-attachments/assets/6350c617-3a80-48b1-a166-7da5783c3894" />
+<img width="1800" height="2000" alt="Persona Template pdf" src="https://github.com/user-attachments/assets/6350c617-3a80-48b1-a166-7da5783c3894" />
 
 ---
 
