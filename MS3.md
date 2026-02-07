@@ -169,7 +169,7 @@ Martha is a 42-year-old owner of a neighborhood minimarket in Bogotá. She is re
 
 Her inventory process is mostly manual, she writes down missing items during the day and later updates an Excel sheet at night or on weekends. Because the store stays open, counting is frequently interrupted by customers, deliveries, and staff questions, which increases mistakes. Martha’s biggest risks are stockouts (lost sales and unhappy customers) and overstock (cash tied up and products expiring). She wants a simple, fast way to keep inventory accurate without adding extra work.
 
-<img width="3573" height="4454" alt="Martha Gómez_2026-02-07_00-38-27" src="https://github.com/user-attachments/assets/d39cde52-a989-4ef1-94ce-c6c667f365f0" />
+<img width="720" height="1080" alt="Martha Gómez_2026-02-07_00-38-27" src="https://github.com/user-attachments/assets/d39cde52-a989-4ef1-94ce-c6c667f365f0" />
 
 ### Empathy Map — On Process (Santiago Orduz)
 
