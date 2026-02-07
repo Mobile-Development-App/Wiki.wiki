@@ -190,7 +190,7 @@ Following the class guidelines, we developed a set of personas representing the 
 ### Persona — Brayan Estiven Salcedo
 
 Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small neighborhood store in Nobsa, Boyacá. Focused and productive, she handles multiple responsibilities throughout the day, including sales, customer service, and inventory control. Valentina wants to know exactly how much stock she has at any given moment and reduce the time spent counting products manually. She feels frustrated with traditional inventory methods, such as notebooks or spreadsheets, which are slow, error-prone, and difficult to maintain while the store is open. Her main motivation is to simplify inventory management so she can focus more on selling, helping customers, and growing her business.
-<img width="1545" height="2000" alt="Persona Template pdf pptx" src="https://github.com/user-attachments/assets/f911e847-705e-4e04-9d8c-a685a2400981" />
+<img width="1545" height="2000" alt="Persona Template pdf pptx (2)" src="https://github.com/user-attachments/assets/c52564a8-500c-41ac-bd0d-d19b1690f65e" />
 
 ---
 
