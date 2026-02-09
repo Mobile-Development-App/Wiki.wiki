@@ -29,7 +29,7 @@ Small retail stores operate in highly dynamic environments where inventory decis
 
 ## 2. Solution Description 
 
-NovaStock is a mobile inventory management solution designed specifically for the operational realities of small retail businesses. The application enables real-time inventory tracking, streamlined product registration through barcode scanning or manual input, systematic monitoring of expiration dates, and the generation of analytical insights to support restocking, pricing, and operational decisions. By consolidating dispersed inventory events into a unified data layer and transforming raw data into actionable intelligence, NovaStock reduces decision uncertainty, mitigates operational risk, and supports a transition toward data-informed inventory management.
+InventarIA is a mobile inventory management solution designed specifically for the operational realities of small retail businesses. The application enables real-time inventory tracking, streamlined product registration through barcode scanning or manual input, systematic monitoring of expiration dates, and the generation of analytical insights to support restocking, pricing, and operational decisions. By consolidating dispersed inventory events into a unified data layer and transforming raw data into actionable intelligence, InventarIA reduces decision uncertainty, mitigates operational risk, and supports a transition toward data-informed inventory management.
 
 ---
 
@@ -55,17 +55,17 @@ Diego is responsible for transforming operational inventory data into insights t
 
 | No. | Problem | Alternative | Solution |
 |---:|---|---|---|
-| 1 | Inventory decisions are predominantly reactive due to the absence of real-time visibility and historical demand analysis. | Store owners rely on intuition, manual counts, or periodically updated spreadsheets. | NovaStock continuously captures inventory events and structures them into analyzable data, enabling real-time visibility and historically grounded decision-making. |
-| 2 | Excessive product expiration and capital immobilization occur due to misaligned replenishment cycles. | Businesses accept waste as an unavoidable operational cost or reduce product variety. | NovaStock integrates expiration monitoring with demand-driven insights to optimize replenishment strategies and minimize waste. |
-| 3 | Stock records drift from reality because sales, returns, damaged items, and internal consumption are not logged consistently, causing frequent mismatches between the system and the shelf. | Teams do spot-checks, adjust “by memory,” or run full counts only when the problem becomes urgent. | NovaStock keeps an audit-friendly stock movement log (sale, return, damage, transfer) and enables fast adjustments with reason codes and user tracking to reconcile discrepancies quickly and improve accuracy over time. |
-| 4 | Replenishment is inefficient because ordering is not centralized and deliveries are not verified, leading to missing items, duplicates, and incorrect quantities. | Owners order through calls/WhatsApp and verify deliveries informally using paper notes and experience. | NovaStock generates restock lists based on minimum stock levels and demand signals, and adds a delivery checklist (scan/confirm quantities on arrival) to ensure orders match what is received. |
+| 1 | Inventory decisions are predominantly reactive due to the absence of real-time visibility and historical demand analysis. | Store owners rely on intuition, manual counts, or periodically updated spreadsheets. | InventarIA continuously captures inventory events and structures them into analyzable data, enabling real-time visibility and historically grounded decision-making. |
+| 2 | Excessive product expiration and capital immobilization occur due to misaligned replenishment cycles. | Businesses accept waste as an unavoidable operational cost or reduce product variety. | InventarIA integrates expiration monitoring with demand-driven insights to optimize replenishment strategies and minimize waste. |
+| 3 | Stock records drift from reality because sales, returns, damaged items, and internal consumption are not logged consistently, causing frequent mismatches between the system and the shelf. | Teams do spot-checks, adjust “by memory,” or run full counts only when the problem becomes urgent. | InventarIA keeps an audit-friendly stock movement log (sale, return, damage, transfer) and enables fast adjustments with reason codes and user tracking to reconcile discrepancies quickly and improve accuracy over time. |
+| 4 | Replenishment is inefficient because ordering is not centralized and deliveries are not verified, leading to missing items, duplicates, and incorrect quantities. | Owners order through calls/WhatsApp and verify deliveries informally using paper notes and experience. | InventarIA generates restock lists based on minimum stock levels and demand signals, and adds a delivery checklist (scan/confirm quantities on arrival) to ensure orders match what is received. |
 
 
 ---
 
 ## 5. Context Canvas 
 
-NovaStock operates within small retail environments characterized by limited staffing, high transaction frequency, constrained physical storage capacity, and volatile demand patterns. Inventory data is generated continuously through sales, restocking, and product aging events. The system consolidates this data to support operational efficiency, financial control, and medium- to long-term planning under significant resource constraints.
+InventarIA operates within small retail environments characterized by limited staffing, high transaction frequency, constrained physical storage capacity, and volatile demand patterns. Inventory data is generated continuously through sales, restocking, and product aging events. The system consolidates this data to support operational efficiency, financial control, and medium- to long-term planning under significant resource constraints.
 
 ---
 
@@ -76,7 +76,7 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ### 6.1 Type 1 – App’s Telemetry
 
-1. What is the average processing latency of the NovaStock application between receiving an inventory event and persisting the updated state in the local or backend database?
+1. What is the average processing latency of the InventarIA application between receiving an inventory event and persisting the updated state in the local or backend database?
 
 **Reason:** This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information.
 
@@ -87,10 +87,10 @@ NovaStock operates within small retail environments characterized by limited sta
 2. How many days pass, on average, between a product reaching its minimum stock threshold and the user performing a restocking action?  
 **Reason:** This helps improve alert timing and supports users in preventing stockouts during daily operations.
 
-3. What percentage of products approaching their expiration date are sold before expiration after the user receives NovaStock notifications?  
+3. What percentage of products approaching their expiration date are sold before expiration after the user receives InventarIA notifications?  
 **Reason:** This measures whether expiration alerts effectively support user decision-making and reduce waste.
 
-4. Which NovaStock screens or actions are most frequently used during peak business hours?  
+4. Which InventarIA screens or actions are most frequently used during peak business hours?  
 **Reason:** Identifying high-usage interactions enables interface optimization for faster and smoother daily use.
 
 5. How often do users manually correct inventory levels after automatic updates from sales or restocking events?  
@@ -127,4 +127,4 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ## 7. Value–Data (VD) Map 
 
-NovaStock creates value by converting raw inventory events—such as sales, restocking actions, and product aging—into structured data that supports descriptive, diagnostic, predictive, prescriptive, and strategic analytics. This alignment between business questions and data enables waste reduction, improved product availability, optimized cash flow, and increased long-term resilience and competitiveness for small retail businesses.
+InventarIA creates value by converting raw inventory events—such as sales, restocking actions, and product aging—into structured data that supports descriptive, diagnostic, predictive, prescriptive, and strategic analytics. This alignment between business questions and data enables waste reduction, improved product availability, optimized cash flow, and increased long-term resilience and competitiveness for small retail businesses.
