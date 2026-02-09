@@ -67,53 +67,56 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ## 6. Business Questions 
 
-### 6.1 Type 1 Business Questions (Descriptive) {#61-type-1-business-questions-descriptive}
 
-1. How do inventory levels and stock turnover rates vary across product categories and time periods within small retail stores?  
-**Reason:** This provides a baseline understanding of inventory dynamics and demand distribution, enabling identification of structural inefficiencies and category-specific behavior.
+## 6. Business Questions 
 
----
+### 6.1 Type 1 – App’s Telemetry {#61-type-1-app-telemetry}
 
-### 6.2 Type 2 Business Questions (Diagnostic) 
-
-2. What operational factors most strongly contribute to stockouts in small retail environments?  
-**Reason:** Identifying root causes of stockouts allows targeted operational interventions rather than generic inventory increases.
-
-3. Which product characteristics are associated with higher rates of expiration and inventory waste?  
-**Reason:** Understanding these associations supports corrective actions in product selection, ordering policies, and shelf management.
-
-4. How does restocking frequency influence inventory accuracy and product availability?  
-**Reason:** This reveals whether current replenishment practices are aligned with actual demand and operational capacity.
-
-5. What patterns of inventory misalignment emerge between recorded stock levels and actual availability?  
-**Reason:** Detecting discrepancies between system records and physical stock helps identify process failures or data integrity issues.
+1. What is the average time required for an inventory event (sale, restock, adjustment) to be processed and reflected in the available stock within NovaStock?  
+**Reason:** This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information.
 
 ---
 
-### 6.3 Type 3 Business Questions (Predictive) 
+### 6.2 Type 2 – Direct User Experience Improvement
 
-6. Which products are most likely to experience stockouts within the next replenishment cycle?  
-**Reason:** Anticipating imminent stockouts enables proactive restocking decisions and prevents lost sales.
+2. How many days pass, on average, between a product reaching its minimum stock threshold and the user performing a restocking action?  
+**Reason:** This helps improve alert timing and supports users in preventing stockouts during daily operations.
 
-7. What is the probability that specific products will expire before being sold based on historical demand patterns?  
-**Reason:** Estimating expiration risk supports demand-aligned ordering and waste reduction strategies.
+3. What percentage of products approaching their expiration date are sold before expiration after the user receives NovaStock notifications?  
+**Reason:** This measures whether expiration alerts effectively support user decision-making and reduce waste.
 
-8. How will changes in demand volatility affect optimal inventory levels over the next planning horizon?  
-**Reason:** This supports adaptive inventory policies under uncertain and fluctuating demand conditions.
+4. Which NovaStock screens or actions are most frequently used during peak business hours?  
+**Reason:** Identifying high-usage interactions enables interface optimization for faster and smoother daily use.
 
----
-
-### 6.4 Type 4 Business Questions (Prescriptive) 
-
-9. What inventory replenishment strategies minimize stockouts and expiration losses while respecting storage and budget constraints?  
-**Reason:** This directly informs actionable policies that balance service level, cost, and operational feasibility.
+5. How often do users manually correct inventory levels after automatic updates from sales or restocking events?  
+**Reason:** Frequent corrections may indicate usability issues or unclear workflows affecting the user experience.
 
 ---
 
-### 6.5 Type 5 Business Questions (Strategic / Transformational) 
+### 6.3 Type 3 – Features Analysis
 
-10. How can inventory analytics be leveraged to transition small retail businesses from reactive stock management to data-driven operational and strategic decision-making?  
-**Reason:** This question frames analytics as a long-term capability that reshapes organizational decision culture and competitive positioning.
+6. How does the use of barcode scanning compare to manual product entry in terms of inventory accuracy over time?  
+**Reason:** This informs decisions on improving, promoting, or simplifying product registration features.
+
+7. Which analytical features (alerts, reports, recommendations) are used regularly by active users, and which are rarely accessed?  
+**Reason:** Usage patterns guide feature prioritization, updates, or removal.
+
+8. How does enabling predictive restocking recommendations affect the frequency of stockouts?  
+**Reason:** This evaluates the impact of a key feature and supports decisions about further investment or refinement.
+
+---
+
+### 6.4 Type 4 – Benefits from Data
+
+9. What aggregated inventory and demand trends can be identified across similar small retail stores that could be shared with suppliers without exposing individual store data?  
+**Reason:** These insights can generate value through partnerships while preserving user privacy.
+
+---
+
+### 6.5 Type* – Mixed (UX + Features + Business Value)
+
+10. At which points in the inventory management workflow do users spend the most time before making restocking decisions, and how can these points be optimized or monetized?  
+**Reason:** This question improves user experience, guides feature optimization, and identifies potential high-value interaction points.
 
 ---
 
