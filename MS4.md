@@ -134,3 +134,37 @@ InventarIA operates within small retail environments characterized by limited st
 ## 7. Value–Data (VD) Map 
 
 InventarIA creates value by converting raw inventory events—such as sales, restocking actions, and product aging—into structured data that supports descriptive, diagnostic, predictive, prescriptive, and strategic analytics. This alignment between business questions and data enables waste reduction, improved product availability, optimized cash flow, and increased long-term resilience and competitiveness for small retail businesses.
+
+flowchart LR
+  A[(Stores DB)] --> P1((Stock On Hand))
+  B[(Users DB)] --> P2((Audit Layer))
+  C[(Products Catalog DB)] --> P6((Catalog Standardization))
+  D[(Inventory Events DB)] --> P1
+  D --> P2
+  D --> P3((Rotation & Velocity))
+  D --> P7((Time Aggregation))
+  E[(Batches/Expiry DB)] --> P4((Expiry Risk Scoring))
+  F[(Suppliers & Orders DB)] --> P5((Reorder Engine))
+  G[(Alerts/Tasks DB)] --> V1[Dashboard KPI Cards]
+
+  P1 --> V1
+  P3 --> V1
+  P4 --> V1
+
+  P1 --> V2[Bar: Inventory by Category]
+  C --> V2
+
+  P5 --> V3[Reorder List Table]
+  C --> V3
+
+  P7 --> V4[Time Series: Stockouts/Sales/Restocks]
+  P7 --> V5[Heatmap: Day/Hour Activity]
+
+  P3 --> V6[Scatter: Velocity vs Stock]
+  P1 --> V6
+
+  P4 --> V7[Expiry FEFO Board]
+
+  F --> V8[Supplier Performance Panel]
+  P2 --> V9[Discrepancy & Audit View]
+  P2 --> V10[Word Cloud: Reason Codes]
