@@ -48,8 +48,9 @@ Edna Romero – Small supermarket owner and supplier liaison
 
 To better understand the needs of a user interested in the data collected through InventarIA, including inventory events, system performance metrics, feature usage, and aggregated demand patterns, we designed the profile of an analytics-oriented persona. Diego Rincón is a small retail owner who relies on analytical insights to monitor inventory behavior, evaluate the effectiveness of application features, and support operational and business decisions related to restocking, waste reduction, and efficiency improvement.
 
+<img width="1545" height="2000" alt="analytics Persona Template pdf pptx" src="https://github.com/user-attachments/assets/0e40c396-6db1-4ce3-ba13-1cbfe1715a46" />
 
-<img width="1545" height="2000" alt="analytics Persona Template pdf pptx (1)" src="https://github.com/user-attachments/assets/d43e0b5d-487e-4d0a-9a7f-b998681db18e" />
+
 
 
 ## 4. Problems–Alternatives–Solutions (PAS) 
