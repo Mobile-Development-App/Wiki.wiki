@@ -20,21 +20,21 @@
 
 ---
 
-## 1. Problem Description {#1-problem-description}
+## 1. Problem Description 
 
 Small retail stores operate in highly dynamic environments where inventory decisions must be made under uncertainty, time pressure, and limited analytical support. Inventory levels are frequently tracked through manual processes or fragmented digital tools that fail to capture real-time conditions or historical demand patterns. This structural lack of reliable data leads to recurrent stockouts, excessive overstock, product expiration, inefficient purchasing cycles, and poor alignment between supply and demand. Collectively, these issues erode profit margins, reduce customer satisfaction, and constrain the long-term sustainability and scalability of small retail operations.
 
 ---
 
-## 2. Solution Description {#2-solution-description}
+## 2. Solution Description 
 
 NovaStock is a mobile inventory management solution designed specifically for the operational realities of small retail businesses. The application enables real-time inventory tracking, streamlined product registration through barcode scanning or manual input, systematic monitoring of expiration dates, and the generation of analytical insights to support restocking, pricing, and operational decisions. By consolidating dispersed inventory events into a unified data layer and transforming raw data into actionable intelligence, NovaStock reduces decision uncertainty, mitigates operational risk, and supports a transition toward data-informed inventory management.
 
 ---
 
-## 3. Personas {#3-personas}
+## 3. Personas 
 
-### 3.1 Existing Personas {#31-existing-personas}
+### 3.1 Existing Personas 
 
 Valentina Rodríguez – Owner of a neighborhood grocery store  
 Camila Rojas – Manager of a convenience store  
@@ -42,7 +42,7 @@ Edna Romero – Small supermarket owner and supplier liaison
 
 ---
 
-### 3.2 Analytics Persona {#32-analytics-persona}
+### 3.2 Analytics Persona 
 
 **Diego Rincón – Operations and Inventory Insights Supervisor**
 
@@ -50,7 +50,7 @@ Diego is responsible for transforming operational inventory data into insights t
 
 ---
 
-## 4. Problems–Alternatives–Solutions (PAS) {#4-problemsalternativessolutions-pas}
+## 4. Problems–Alternatives–Solutions (PAS) 
 
 | No. | Problem | Alternative | Solution |
 |----|--------|-------------|----------|
@@ -59,13 +59,13 @@ Diego is responsible for transforming operational inventory data into insights t
 
 ---
 
-## 5. Context Canvas {#5-context-canvas}
+## 5. Context Canvas 
 
 NovaStock operates within small retail environments characterized by limited staffing, high transaction frequency, constrained physical storage capacity, and volatile demand patterns. Inventory data is generated continuously through sales, restocking, and product aging events. The system consolidates this data to support operational efficiency, financial control, and medium- to long-term planning under significant resource constraints.
 
 ---
 
-## 6. Business Questions {#6-business-questions}
+## 6. Business Questions 
 
 ### 6.1 Type 1 Business Questions (Descriptive) {#61-type-1-business-questions-descriptive}
 
@@ -74,7 +74,7 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ---
 
-### 6.2 Type 2 Business Questions (Diagnostic) {#62-type-2-business-questions-diagnostic}
+### 6.2 Type 2 Business Questions (Diagnostic) 
 
 2. What operational factors most strongly contribute to stockouts in small retail environments?  
 **Reason:** Identifying root causes of stockouts allows targeted operational interventions rather than generic inventory increases.
@@ -90,7 +90,7 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ---
 
-### 6.3 Type 3 Business Questions (Predictive) {#63-type-3-business-questions-predictive}
+### 6.3 Type 3 Business Questions (Predictive) 
 
 6. Which products are most likely to experience stockouts within the next replenishment cycle?  
 **Reason:** Anticipating imminent stockouts enables proactive restocking decisions and prevents lost sales.
@@ -103,20 +103,20 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ---
 
-### 6.4 Type 4 Business Questions (Prescriptive) {#64-type-4-business-questions-prescriptive}
+### 6.4 Type 4 Business Questions (Prescriptive) 
 
 9. What inventory replenishment strategies minimize stockouts and expiration losses while respecting storage and budget constraints?  
 **Reason:** This directly informs actionable policies that balance service level, cost, and operational feasibility.
 
 ---
 
-### 6.5 Type 5 Business Questions (Strategic / Transformational) {#65-type-5-business-questions-strategic--transformational}
+### 6.5 Type 5 Business Questions (Strategic / Transformational) 
 
 10. How can inventory analytics be leveraged to transition small retail businesses from reactive stock management to data-driven operational and strategic decision-making?  
 **Reason:** This question frames analytics as a long-term capability that reshapes organizational decision culture and competitive positioning.
 
 ---
 
-## 7. Value–Data (VD) Map {#7-valuedata-vd-map}
+## 7. Value–Data (VD) Map 
 
 NovaStock creates value by converting raw inventory events—such as sales, restocking actions, and product aging—into structured data that supports descriptive, diagnostic, predictive, prescriptive, and strategic analytics. This alignment between business questions and data enables waste reduction, improved product availability, optimized cash flow, and increased long-term resilience and competitiveness for small retail businesses.
