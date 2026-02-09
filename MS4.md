@@ -45,9 +45,9 @@ Edna Romero – Small supermarket owner and supplier liaison
 
 ### 3.2 Analytics Persona 
 
-**Diego Rincón – Operations and Inventory Insights Supervisor**
 
-Diego is responsible for transforming operational inventory data into insights that guide tactical, operational, and strategic decisions. His role focuses on identifying demand patterns, minimizing waste, optimizing replenishment cycles, and improving capital allocation tied to inventory. He requires structured, reliable, and longitudinal data, as well as advanced analytical outputs, to evaluate performance, anticipate risks, and recommend evidence-based interventions that align operational efficiency with business objectives.
+To better understand the needs of a user interested in the data collected through InventarIA, including inventory events, system performance metrics, feature usage, and aggregated demand patterns, we designed the profile of an analytics-oriented persona. Diego Rincón is a small retail owner who relies on analytical insights to monitor inventory behavior, evaluate the effectiveness of application features, and support operational and business decisions related to restocking, waste reduction, and efficiency improvement.
+<img width="1545" height="2000" alt="analytics Persona Template pdf pptx" src="https://github.com/user-attachments/assets/bdc47c44-a91c-4f58-935c-004cbfae4857" />
 
 ---
 
