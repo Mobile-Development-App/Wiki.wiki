@@ -74,6 +74,7 @@ NovaStock operates within small retail environments characterized by limited sta
 ### 6.1 Type 1 – App’s Telemetry
 
 1. What is the average processing latency of the NovaStock application between receiving an inventory event and persisting the updated state in the local or backend database?
+
 **Reason:** This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information.
 
 ---
