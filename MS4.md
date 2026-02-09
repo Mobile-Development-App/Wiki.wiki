@@ -11,11 +11,12 @@
 - [4. Problems–Alternatives–Solutions (PAS)](#4-problemsalternativessolutions-pas)
 - [5. Context Canvas](#5-context-canvas)
 - [6. Business Questions](#6-business-questions)
-  - [6.1 Type 1 Business Questions (Descriptive)](#61-type-1-business-questions-descriptive)
-  - [6.2 Type 2 Business Questions (Diagnostic)](#62-type-2-business-questions-diagnostic)
-  - [6.3 Type 3 Business Questions (Predictive)](#63-type-3-business-questions-predictive)
-  - [6.4 Type 4 Business Questions (Prescriptive)](#64-type-4-business-questions-prescriptive)
-  - [6.5 Type 5 Business Questions (Strategic / Transformational)](#65-type-5-business-questions-strategic--transformational)
+  - [6.1 Type 1 – App’s Telemetry](#61-type-1--apps-telemetry)
+  - [6.2 Type 2 – Direct User Experience Improvement](#62-type-2--direct-user-experience-improvement)
+  - [6.3 Type 3 – Features Analysis](#63-type-3--features-analysis)
+  - [6.4 Type 4 – Benefits from Data](#64-type-4--benefits-from-data)
+  - [6.5 Type* – Mixed (UX + Features + Business Value)](#65-type--mixed-ux--features--business-value)
+
 - [7. Value–Data (VD) Map](#7-valuedata-vd-map)
 
 ---
@@ -65,12 +66,12 @@ NovaStock operates within small retail environments characterized by limited sta
 
 ---
 
+
+
+
 ## 6. Business Questions 
 
-
-## 6. Business Questions 
-
-### 6.1 Type 1 – App’s Telemetry {#61-type-1-app-telemetry}
+### 6.1 Type 1 – App’s Telemetry
 
 1. What is the average time required for an inventory event (sale, restock, adjustment) to be processed and reflected in the available stock within NovaStock?  
 **Reason:** This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information.
