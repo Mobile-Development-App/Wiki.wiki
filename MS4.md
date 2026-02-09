@@ -54,9 +54,12 @@ Diego is responsible for transforming operational inventory data into insights t
 ## 4. Problems–Alternatives–Solutions (PAS) 
 
 | No. | Problem | Alternative | Solution |
-|----|--------|-------------|----------|
+|---:|---|---|---|
 | 1 | Inventory decisions are predominantly reactive due to the absence of real-time visibility and historical demand analysis. | Store owners rely on intuition, manual counts, or periodically updated spreadsheets. | NovaStock continuously captures inventory events and structures them into analyzable data, enabling real-time visibility and historically grounded decision-making. |
 | 2 | Excessive product expiration and capital immobilization occur due to misaligned replenishment cycles. | Businesses accept waste as an unavoidable operational cost or reduce product variety. | NovaStock integrates expiration monitoring with demand-driven insights to optimize replenishment strategies and minimize waste. |
+| 3 | Stock records drift from reality because sales, returns, damaged items, and internal consumption are not logged consistently, causing frequent mismatches between the system and the shelf. | Teams do spot-checks, adjust “by memory,” or run full counts only when the problem becomes urgent. | NovaStock keeps an audit-friendly stock movement log (sale, return, damage, transfer) and enables fast adjustments with reason codes and user tracking to reconcile discrepancies quickly and improve accuracy over time. |
+| 4 | Replenishment is inefficient because ordering is not centralized and deliveries are not verified, leading to missing items, duplicates, and incorrect quantities. | Owners order through calls/WhatsApp and verify deliveries informally using paper notes and experience. | NovaStock generates restock lists based on minimum stock levels and demand signals, and adds a delivery checklist (scan/confirm quantities on arrival) to ensure orders match what is received. |
+
 
 ---
 
