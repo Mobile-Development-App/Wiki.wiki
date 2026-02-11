@@ -135,3 +135,5 @@ InventarIA operates within small retail environments characterized by limited st
 
 InventarIA creates value by converting raw inventory events—such as sales, restocking actions, and product aging—into structured data that supports descriptive, diagnostic, predictive, prescriptive, and strategic analytics. This alignment between business questions and data enables waste reduction, improved product availability, optimized cash flow, and increased long-term resilience and competitiveness for small retail businesses.
 
+<img alt="VDMAP" src="https://github.com/user-attachments/assets/c46d2d1d-ae7f-4f48-8138-52bba3d80248" />
+
