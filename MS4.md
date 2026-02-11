@@ -148,7 +148,7 @@ InventarIA creates value by converting raw inventory events—such as sales, res
 
 > **Note:** In the VD Map, the same database may appear more than once (sometimes with dotted outlines). These are **visual duplicates** added only to keep the diagram readable and reduce line crossings—**they still represent the same original database**.
 
-<img alt="VDMAP" src="https://github.com/user-attachments/assets/c46d2d1d-ae7f-4f48-8138-52bba3d80248" />
+![WhatsApp Image 2026-02-11 at 9 23 27 AM](https://github.com/user-attachments/assets/a7e3d5ee-c14e-448e-ac0c-a3373dd54473)
 
 ## Clarifications for Key VD Map Decisions
 
