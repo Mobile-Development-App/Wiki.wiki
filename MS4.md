@@ -135,5 +135,50 @@ InventarIA operates within small retail environments characterized by limited st
 
 InventarIA creates value by converting raw inventory events—such as sales, restocking actions, and product aging—into structured data that supports descriptive, diagnostic, predictive, prescriptive, and strategic analytics. This alignment between business questions and data enables waste reduction, improved product availability, optimized cash flow, and increased long-term resilience and competitiveness for small retail businesses.
 
+## Core Databases Used in the VD Map
+
+- **Inventory Operations DB**  
+  Stores the operational “source of truth”: product catalog (SKU/barcode), stock levels, stock movements (sales, restocks, adjustments), expiration dates (lot/batch when needed), minimum stock thresholds, delivery checklists/receiving events, supplier-related records, and alert events (e.g., low stock, out-of-stock, approaching expiration).
+
+- **Store & Roles DB**  
+  Stores store configuration and governance: store profile, locations (e.g., shelves vs storage room if applicable), team members, permissions/roles (e.g., who can edit prices, delete products, or confirm deliveries), and feature toggles (e.g., predictive restocking ON/OFF).
+
+- **App Usage & Reliability DB**  
+  Captures how the app is used in practice (screen visits, actions, time spent, feature usage, scan events, manual edits) and technical signals (processing latency, crashes, exceptions, failed sync attempts). This database supports both UX decisions and system monitoring.
+
+> **Note:** In the VD Map, the same database may appear more than once (sometimes with dotted outlines). These are **visual duplicates** added only to keep the diagram readable and reduce line crossings—**they still represent the same original database**.
+
 <img alt="VDMAP" src="https://github.com/user-attachments/assets/c46d2d1d-ae7f-4f48-8138-52bba3d80248" />
 
+## Clarifications for Key VD Map Decisions
+
+- **Inventory update latency (event → saved state)**  
+  This is mainly answered with the **App Usage & Reliability DB** by comparing timestamps for when an inventory event is received/processed vs when the updated state is confirmed as persisted (local and/or cloud). We summarize latency by day and by event type (sale, restock, adjustment) to identify slow moments.
+
+- **Time-to-restock after hitting a minimum threshold**  
+  Using the **Inventory Operations DB**, we detect when a product first crosses below its minimum stock level, then measure how long it takes until a restock movement is recorded. We can aggregate this metric overall and segment it by category or product.
+
+- **Effect of expiration alerts on reducing waste**  
+  With the **Inventory Operations DB**, we track products approaching expiration, log when an expiration alert is triggered, and then check outcomes: sold before expiration vs expired/wasted. The visualization compares “saved vs wasted” after notifications to evaluate alert effectiveness.
+
+- **Most-used screens/actions during peak business hours**  
+  This relies on the **App Usage & Reliability DB** to identify peak hours (highest activity volume) and count which screens/actions occur most during those periods. This helps prioritize faster flows for high-pressure moments (e.g., quick scan, restock list, delivery receiving).
+
+- **Manual corrections after automatic updates**  
+  We measure how often users manually correct stock after automatic changes (sales/restocks) using the **Inventory Operations DB** (the correction/adjustment record) and the **App Usage & Reliability DB** (the interaction context). We summarize correction frequency by product/category, and when possible by correction reason.
+
+- **Barcode/AI scanning vs manual entry accuracy over time**  
+  We split products by creation method (scan vs manual) using the **App Usage & Reliability DB**, then compare downstream “error signals” using both databases: later edits/merges/duplicate warnings (usage logs) and inventory adjustments or data corrections (operations). This supports the business question about accuracy over time.
+
+- **Which analytical features are truly used**  
+  To understand what users actually adopt (alerts, reports, recommendations), we use the **App Usage & Reliability DB** to count feature opens and interactions, then rank them to separate “frequent” vs “rarely accessed” analytics and guide prioritization.
+
+
+- **Impact of predictive restocking on stockouts**  
+  We compare stockout frequency before vs after enabling predictive restocking (or between stores with predictions ON vs OFF). This uses the **Inventory Operations DB** (stockout events) and the **Store & Roles DB** (feature toggle state by store).
+
+- **Aggregated trends shareable with suppliers (privacy-preserving)**  
+  We identify category-level demand and replenishment patterns by aggregating data from the **Inventory Operations DB** and removing store-identifying details. The **Store & Roles DB** helps define comparable groups (e.g., store type/size) so trends can be shared without exposing individual store performance.
+
+- **Where users spend the most time or drop off in the workflow (restocking decision funnel)**  
+  We model the restocking funnel (low stock detected → restock list opened → product details reviewed → quantities confirmed → restock recorded) using the **App Usage & Reliability DB** (time spent and drop-off points) and link it to outcomes in the **Inventory Operations DB** (whether restocking actually happened). This supports both UX optimization and identifying high-value decision points.
