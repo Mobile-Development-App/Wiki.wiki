@@ -67,7 +67,8 @@ To provide clearer context for the proposed solution and the surrounding problem
 
 InventarIA operates within small retail environments characterized by limited staffing, high transaction frequency, constrained physical storage capacity, and volatile demand patterns. Inventory data is generated continuously through sales, restocking, and product aging events. The system consolidates this data to support operational efficiency, financial control, and medium- to long-term planning under significant resource constraints.
 <img width="1426" height="1074" alt="image" src="https://github.com/user-attachments/assets/38010fae-ba3a-45d4-bf34-b9e2cfea64ae" />
-https://www.canva.com/design/DAHA2Zthx2I/nl0r5Qe_B365sEKG6XtHUA/edit?utm_content=DAHA2Zthx2I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton
+[Ver diseño en Canva](https://www.canva.com/design/DAHA2Zthx2I/nl0r5Qe_B365sEKG6XtHUA/view?utm_content=DAHA2Zthx2I&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
+
 ---
 
 
