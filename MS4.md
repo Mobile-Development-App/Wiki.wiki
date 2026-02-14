@@ -45,6 +45,7 @@ To better understand the needs of a user interested in the data collected throug
 
 
 ## 4. Problems–Alternatives–Solutions (PAS)
+To provide clearer context for the proposed solution and the surrounding problem space, we consolidated the identified issues, existing alternatives, and our corresponding solutions into the following artifact (the PAS list).
 
 | No. | Problem | Alternative | Solution |
 |---:|---|---|---|
