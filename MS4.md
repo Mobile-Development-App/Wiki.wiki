@@ -35,21 +35,13 @@ InventarIA is a mobile inventory management solution designed specifically for t
 
 ## 3. Personas 
 
-### 3.1 Existing Personas 
-
-Valentina Rodríguez – Owner of a neighborhood grocery store  
-Camila Rojas – Manager of a convenience store  
-Edna Romero – Small supermarket owner and supplier liaison  
-
----
-
-### 3.2 Analytics Persona 
+### 3.1 Analytics Persona 
 
 
 To better understand the needs of a user interested in the data collected through InventarIA, including inventory events, system performance metrics, feature usage, and aggregated demand patterns, we designed the profile of an analytics-oriented persona. Diego Rincón is a small retail owner who relies on analytical insights to monitor inventory behavior, evaluate the effectiveness of application features, and support operational and business decisions related to restocking, waste reduction, and efficiency improvement.
 
-<img width="1545" height="2000" alt="analytics Persona Template pdf pptx" src="https://github.com/user-attachments/assets/0e40c396-6db1-4ce3-ba13-1cbfe1715a46" />
 
+<img width="1545" height="2000" alt="analytics Persona Template pdf pptx" src="https://github.com/user-attachments/assets/b2903aac-be5b-47e2-be0e-306f8d45c93f" />
 
 
 ## 4. Problems–Alternatives–Solutions (PAS)
