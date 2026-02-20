@@ -237,7 +237,56 @@ Diego is a 29 year old operations supervisor managing inventory across two small
 
 ## 6. Business Questions
 
+
+### 6.1 Type 1 – App’s Telemetry
+
+1. What is the average processing latency between inventory event reception and database persistence in InventarIA?
+
+**Reason:** This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information.
+
 ---
+
+### 6.2 Type 2 – Direct User Experience Improvement
+
+2. How many days pass, on average, between a product reaching its minimum stock threshold and the user performing a restocking action?  
+**Reason:** This helps improve alert timing and supports users in preventing stockouts during daily operations.
+
+3. What percentage of products approaching their expiration date are sold before expiration after the user receives InventarIA notifications?  
+**Reason:** This measures whether expiration alerts effectively support user decision-making and reduce waste.
+
+4. Which InventarIA screens or actions are most frequently used during peak business hours?  
+**Reason:** Identifying high-usage interactions enables interface optimization for faster and smoother daily use.
+
+5. How often do users manually correct inventory levels after automatic updates from sales or restocking events?  
+**Reason:** Frequent corrections may indicate usability issues or unclear workflows affecting the user experience.
+
+---
+
+### 6.3 Type 3 – Features Analysis
+
+6. How does the use of barcode scanning compare to manual product entry in terms of inventory accuracy over time?  
+**Reason:** This informs decisions on improving, promoting, or simplifying product registration features.
+
+7. Which analytical features (alerts, reports, recommendations) are used regularly by active users, and which are rarely accessed?  
+**Reason:** Usage patterns guide feature prioritization, updates, or removal.
+
+8. How does enabling predictive restocking recommendations affect the frequency of stockouts?  
+**Reason:** This evaluates the impact of a key feature and supports decisions about further investment or refinement.
+
+---
+
+### 6.4 Type 4 – Benefits from Data
+
+9. What aggregated inventory and demand trends can be identified across similar small retail stores that could be shared with suppliers without exposing individual store data?  
+**Reason:** These insights can generate value through partnerships while preserving user privacy.
+
+---
+
+### 6.5 Type* – Mixed (UX + Features + Business Value)
+
+10. At which points in the inventory management workflow do users spend the most time before making restocking decisions, and how can these points be optimized or monetized?  
+**Reason:** This question improves user experience, guides feature optimization, and identifies potential high-value interaction points.
+
 
 ## 7. VD Map
 
