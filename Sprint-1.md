@@ -58,7 +58,14 @@ InventarIA operates within small retail environments characterized by limited st
 
 ## 4. Persona Profiles
 
----
+
+### 3.1 Analytics Persona 
+
+
+To better understand the needs of a user interested in the data collected through InventarIA, including inventory events, system performance metrics, feature usage, and aggregated demand patterns, we designed the profile of an analytics-oriented persona. Diego Rincón is a small retail owner who relies on analytical insights to monitor inventory behavior, evaluate the effectiveness of application features, and support operational and business decisions related to restocking, waste reduction, and efficiency improvement.
+
+
+<img width="1545" height="2000" alt="analytics Persona Template pdf pptx" src="https://github.com/user-attachments/assets/b2903aac-be5b-47e2-be0e-306f8d45c93f" />
 
 ## 5. Empathy Maps
 
