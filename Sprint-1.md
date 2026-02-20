@@ -58,7 +58,7 @@ This diversification reduces risk and increases scalability.
 **Justification:**  
 Lowers adoption barriers for small retailers and accelerates user acquisition.
 
-### Pro Plan (Monthly Subscription – $8–15 USD)
+### Pro Plan (Monthly Subscription – $5 USD)
 - Barcode scanning  
 - Smart expiration alerts  
 - Advanced reports  
@@ -79,8 +79,6 @@ Optional paid features:
 
 **Justification:**  
 Increases Average Revenue Per User (ARPU) by segmenting users based on needs and digital maturity.
-
----
 
 ## 4. Marketplace Commission
 
