@@ -96,7 +96,30 @@ Monetizes high-intent purchase moments without disrupting user workflow. Highly 
 
 ### 1.4 Value Proposal
 
----
+### 1.4 Value Proposal
+
+InventarIA delivers measurable value to small retail businesses by transforming fragmented and manual inventory processes into a unified, data-driven system. The value proposition focuses on four key dimensions:
+
+1. **Operational Efficiency**
+   * Streamlines inventory tracking and product registration.
+   * Reduces time spent on manual counts and stock adjustments.
+   * Optimizes restocking workflows to prevent stockouts and overstock.
+
+2. **Financial Optimization**
+   * Provides predictive analytics for restocking decisions.
+   * Tracks SKU-level profitability including supplier costs and discounts.
+   * Minimizes waste due to expired or dead stock.
+
+3. **Decision Support**
+   * Offers actionable insights through dashboards and reports.
+   * Enables faster and more informed decisions regarding pricing, assortment, and procurement.
+   * Improves alignment between supply and demand.
+
+4. **User Empowerment and Reliability**
+   * Ensures audit-friendly tracking of all inventory movements.
+   * Enhances trust in inventory data through real-time updates and role-based access.
+   * Reduces operational risk and supports sustainable business growth.
+
 
 ## 2. PAS (Problems, Alternatives, Solutions)
 
@@ -127,7 +150,21 @@ InventarIA operates within small retail environments characterized by limited st
 ## 4. Persona Profiles
 
 
-### 3.1 Analytics Persona 
+
+## 4. Personas (YX)
+Persona Description
+
+Following the class guidelines, we developed a set of personas representing the main users of our solution. These personas were created using the course-provided template and were directly derived from the empathy maps developed in earlier stages of the process. Each persona reflects distinct goals, motivations, behaviors, and pain points related to inventory management in small retail stores.
+
+
+
+### Persona — Brayan Estiven Salcedo
+
+Valentina Rodríguez is a 28-year-old shopkeeper who owns and manages a small neighborhood store in Nobsa, Boyacá. Focused and productive, she handles multiple responsibilities throughout the day, including sales, customer service, and inventory control. Valentina wants to know exactly how much stock she has at any given moment and reduce the time spent counting products manually. She feels frustrated with traditional inventory methods, such as notebooks or spreadsheets, which are slow, error-prone, and difficult to maintain while the store is open. Her main motivation is to simplify inventory management so she can focus more on selling, helping customers, and growing her business.
+<img width="1545" height="2000" alt="Persona Template pdf pptx (2)" src="https://github.com/user-attachments/assets/c52564a8-500c-41ac-bd0d-d19b1690f65e" />
+
+
+### 4.1 Analytics Persona 
 
 
 To better understand the needs of a user interested in the data collected through InventarIA, including inventory events, system performance metrics, feature usage, and aggregated demand patterns, we designed the profile of an analytics-oriented persona. Diego Rincón is a small retail owner who relies on analytical insights to monitor inventory behavior, evaluate the effectiveness of application features, and support operational and business decisions related to restocking, waste reduction, and efficiency improvement.
@@ -137,7 +174,66 @@ To better understand the needs of a user interested in the data collected throug
 
 ## 5. Empathy Maps
 
----
+
+Each empathy map corresponds to a different prospective user and follows the course template.
+
+### Empathy Map — Brayan Estiven Salcedo
+
+
+
+Based on Valentina Rodríguez – a 28-year-old shopkeeper who manages a small local store with a wide variety of products and suppliers. Valentina is responsible for daily sales, customer service, and inventory control, all while the store is open. She wants to keep her business organized and profitable, but struggles with manual inventory management, lack of real-time stock visibility, and product expiration losses. With this in mind, the following empathy map reflects Valentina’s thoughts, feelings, actions, and observations within the context of an inventory management application for small stores.
+
+![Empathy_page-0001](https://github.com/user-attachments/assets/683e0fd5-7538-427a-a93e-a6414b0a9860)
+
+
+
+
+[Empathy.pdf](https://github.com/user-attachments/files/25110039/Empathy.pdf)
+
+
+### Empathy Map — Angel Peñaranda
+Based on **Andrés Villa** a **52-year-old** mini-supermarket owner who manages a small store with many product types and constant daily demand. Andrés is in charge of purchasing, stock control, and solving customer requests while the store is open. He wants the business to run smoothly and avoid losing money, but he frequently struggles with **incorrect counts**, **missing products on shelves**, and **unclear stock levels** that lead to rushed restocking and avoidable losses. With this in mind, the following empathy map reflects Andrés’s thoughts, feelings, actions, and observations within the context of an inventory management application for small stores.
+
+<img alt="empathy_map_angel_penaranda" src="https://github.com/user-attachments/assets/98e2bbc2-5aef-460f-b5df-e7e38df26298" />
+
+[[Empathy Angel Peñaranda.pdf](https://github.com/user-attachments/files/25102806/Empathy.pdf)
+](https://github.com/user-attachments/files/25102806/Empathy.pdf
+)
+
+### Empathy Map — Camila Rojas (Juan Felipe Ledesma)
+This empathy map is based on Camila Rojas, a 35-year-old owner and day-to-day manager of a small hype clothing store in Bogotá. Camila is responsible for purchasing, sales, and inventory control, often while serving customers and handling multiple tasks at once. She wants a clear, reliable view of what is in stock, what is running out, and what is not moving, but she frequently deals with inconsistent manual records, rushed counting, and uncertainty about real stock levels. These gaps lead to overordering, stockouts, not selled items, and constant “catch-up” work. With this context, the empathy map captures what Camila thinks, sees, feels, and does when trying to manage inventory, and it highlights the opportunities for an app that scans items, auto-classifies products, and provides rotation insights and smart alerts.
+<img width="1587" height="2245" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/1d6fba5b-6218-4bfa-87ca-8d246e920580" />
+
+
+https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit
+
+### Empathy Map — Edna Romero (Daniel Torres)
+
+Based on Edna Romero – This empathy map is based on a small grocery store supplier who works with multiple local stores. Luis is responsible for delivering products and managing orders, often relying on manual information provided by store owners. Due to poor inventory control, unclear stock data, and last-minute changes, he faces frequent mistakes, wasted products, and time losses.
+
+<img width="762" height="1005" alt="image" src="https://github.com/user-attachments/assets/fee2ebfb-1cec-4b69-addb-75f2187bd3ad" />
+
+[[Empathy map Daniel Torres canva](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit)
+](https://www.canva.com/design/DAHAWkvzAA4/a2-otL4NgECAT2ZbNrGSuw/edit
+)
+
+### Empathy Map — Martha Gómez (Santiago Orduz)
+
+Martha is a 42-year-old owner of a neighborhood minimarket in Bogotá. She is responsible for purchasing, pricing, and daily operations, with help from two employees who rotate between cashier and restocking. The store carries around 900 units of total inventory, including many product variants (different sizes, flavors, and brands), which makes tracking stock more complex.
+
+Her inventory process is mostly manual, she writes down missing items during the day and later updates an Excel sheet at night or on weekends. Because the store stays open, counting is frequently interrupted by customers, deliveries, and staff questions, which increases mistakes. Martha’s biggest risks are stockouts (lost sales and unhappy customers) and overstock (cash tied up and products expiring). She wants a simple, fast way to keep inventory accurate without adding extra work.
+
+<img width="720" height="1080" alt="Martha Gómez_2026-02-07_00-38-27" src="https://github.com/user-attachments/assets/d39cde52-a989-4ef1-94ce-c6c667f365f0" />
+
+### Empathy Map — On Process (Santiago Orduz)
+
+Diego is a 29 year old operations supervisor managing inventory across two small retail stores. He coordinates purchase decisions, monitors product availability, and supports store staff with basic operational processes. The stores use spreadsheets and WhatsApp messages to report what’s running low, but each location records information differently, which creates inconsistencies.
+
+<img width="720" height="1080" alt="Diego Rincón_2026-02-07_00-44-47" src="https://github.com/user-attachments/assets/8d6c1463-9450-4898-b9ad-2897e00798ea" />
+
+
+
+
 
 ## 6. Business Questions
 
