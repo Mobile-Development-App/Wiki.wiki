@@ -20,9 +20,16 @@
 
 ## 1. Problem details
 
+
 ### 1.1 Problem
 
+Small retail stores operate in highly dynamic environments where inventory decisions must be made under uncertainty, time pressure, and limited analytical support. Inventory levels are frequently tracked through manual processes or fragmented digital tools that fail to capture real-time conditions or historical demand patterns. This structural lack of reliable data leads to recurrent stockouts, excessive overstock, product expiration, inefficient purchasing cycles, and poor alignment between supply and demand. Collectively, these issues erode profit margins, reduce customer satisfaction, and constrain the long-term sustainability and scalability of small retail operations.
+
+
 ### 1.2 Proposed Solution
+
+InventarIA is a mobile inventory management solution designed specifically for the operational realities of small retail businesses. The application enables real-time inventory tracking, streamlined product registration through barcode scanning or manual input, systematic monitoring of expiration dates, and the generation of analytical insights to support restocking, pricing, and operational decisions. By consolidating dispersed inventory events into a unified data layer and transforming raw data into actionable intelligence, InventarIA reduces decision uncertainty, mitigates operational risk, and supports a transition toward data-informed inventory management.
+
 
 ### 1.3 Revenue Model
 
