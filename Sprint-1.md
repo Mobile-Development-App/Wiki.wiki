@@ -33,6 +33,69 @@ InventarIA is a mobile inventory management solution designed specifically for t
 
 ### 1.3 Revenue Model
 
+# Revenue Model – InventarIA
+
+## 1. Core Strategy
+
+InventarIA follows a hybrid revenue model combining:
+- SaaS subscription
+- Feature-based upselling
+- Transaction commissions
+- Aggregated data monetization
+
+This diversification reduces risk and increases scalability.
+
+---
+
+## 2. Freemium Model
+
+### Free Plan
+- Manual product registration  
+- Basic low-stock alerts  
+- Limited history (30 days)  
+- Limited number of products  
+
+**Justification:**  
+Lowers adoption barriers for small retailers and accelerates user acquisition.
+
+### Pro Plan (Monthly Subscription – $8–15 USD)
+- Barcode scanning  
+- Smart expiration alerts  
+- Advanced reports  
+- Predictive restocking recommendations  
+- Unlimited history  
+
+**Justification:**  
+Delivers measurable value by reducing stockouts, waste, and operational inefficiencies. The savings typically exceed the subscription cost.
+
+---
+
+## 3. Add-ons & Upselling
+
+Optional paid features:
+- Advanced analytics dashboards  
+- Industry benchmarking reports  
+- Supplier integrations  
+
+**Justification:**  
+Increases Average Revenue Per User (ARPU) by segmenting users based on needs and digital maturity.
+
+---
+
+## 4. Marketplace Commission
+
+When restocking is recommended, users can purchase directly from partner suppliers.
+
+Revenue model:
+- 2–5% transaction fee  
+or  
+- Fixed fee per generated order  
+
+**Justification:**  
+Monetizes high-intent purchase moments without disrupting user workflow. Highly scalable.
+
+
+
 ### 1.4 Value Proposal
 
 ---
