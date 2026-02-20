@@ -94,7 +94,7 @@ Monetizes high-intent purchase moments without disrupting user workflow. Highly 
 
 
 
-### 1.4 Value Proposal
+
 
 ### 1.4 Value Proposal
 
