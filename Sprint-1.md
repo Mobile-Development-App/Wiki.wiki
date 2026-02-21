@@ -308,6 +308,10 @@ In this version of the Business Questions, some of the Type 2 questions have bee
 **Reason:** Mixes UX improvement with feature analysis to increase both user satisfaction and app value.
 ## 7. VD Map
 
+
+<img width="1000" height="3028" alt="vdmap_sprint1 drawio" src="https://github.com/user-attachments/assets/85bedfd4-691c-4211-b1e9-6bdc21534491" />
+
+
 ---
 
 ## 8. FS (Functional Scenarios)
