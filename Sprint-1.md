@@ -1,5 +1,4 @@
 # Sprint 1 – Solution context and design (InventarIA)
-
 ## Index
 - [1. Problem details](#1-problem-details)
   - [1.1 Problem](#11-problem)
