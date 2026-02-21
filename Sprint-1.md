@@ -241,8 +241,6 @@ Diego is a 29 year old operations supervisor managing inventory across two small
 
 
 
-
-## 6. Business Questions
 ## 6. Business Questions
 
 ### 6.1 Type 1 – App’s Telemetry
