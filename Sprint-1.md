@@ -242,6 +242,7 @@ Diego is a 29 year old operations supervisor managing inventory across two small
 
 
 ## 6. Business Questions
+In this version of the Business Questions, some of the Type 2 questions have been revised based on feedback from the previous submission. The revisions ensure that all Type 2 questions now directly reflect user-specific contexts and provide information that can be presented within the app to improve the daily experience of the user. All other question types have been reviewed and remain consistent with the definitions provided in the textbook.
 
 ### 6.1 Type 1 – App’s Telemetry
 
