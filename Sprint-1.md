@@ -154,7 +154,7 @@ A Persona Profile is a brief, research-based representation of a typical user of
 Personas help the team stay user-centered, justify feature choices, and ensure that the solution addresses real needs identified during the analysis process.
 
 ## 4. Personas (YX)
-Persona Description
+
 
 Following the class guidelines, we developed a set of personas representing the main users of our solution. These personas were created using the course-provided template and were directly derived from the empathy maps developed in earlier stages of the process. Each persona reflects distinct goals, motivations, behaviors, and pain points related to inventory management in small retail stores.
 
