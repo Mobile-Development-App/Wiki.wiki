@@ -172,10 +172,17 @@ To better understand the needs of a user interested in the data collected throug
 
 <img width="1545" height="2000" alt="analytics Persona Template pdf pptx" src="https://github.com/user-attachments/assets/b2903aac-be5b-47e2-be0e-306f8d45c93f" />
 
+### 4.2 Analytics Persona 
+
+Carlos Romero is a tire and rim store owner who operates in a highly dynamic and variation-heavy retail environment. Managing inventory in his business is particularly complex due to the wide range of tire sizes, rim dimensions, brands, and vehicle compatibility requirements. His main goal is to maintain accurate and real-time stock visibility while protecting profit margins and avoiding overstocking slow-moving products. Because tires and rims represent a significant capital investment, incorrect stock decisions directly impact cash flow and customer satisfaction. Carlos needs a reliable, easy-to-use inventory system that supports fast product lookup, margin calculation, and demand tracking, especially during busy installation hours. His motivation is to streamline operations, reduce manual errors, and use technology to make smarter purchasing and pricing decisions while ensuring efficient warehouse organization.
+<img width="1521" height="1636" alt="ok (1)" src="https://github.com/user-attachments/assets/2f0a04a7-11f6-4a5a-8776-d64569a960ff" />
+
+
 ## 5. Empathy Maps
 
 
 Each empathy map corresponds to a different prospective user and follows the course template.
+<img width="1521" height="1636" alt="ok (1)" src="https://github.com/user-attachments/assets/2f0a04a7-11f6-4a5a-8776-d64569a960ff" />
 
 ### Empathy Map — Brayan Estiven Salcedo
 
