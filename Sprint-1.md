@@ -243,58 +243,67 @@ Diego is a 29 year old operations supervisor managing inventory across two small
 
 
 ## 6. Business Questions
-
+## 6. Business Questions
 
 ### 6.1 Type 1 – App’s Telemetry
 
-1. What is the average processing latency between inventory event reception and database persistence in InventarIA?
-
+1. What is the average processing latency between inventory event reception and database persistence in InventarIA?  
 **Reason:** This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information.
+
+2. Which app screens generate the most frequent crashes for a user during inventory updates?  
+**Reason:** Identifying crash-prone screens allows developers to fix issues that affect stability and user satisfaction.
 
 ---
 
 ### 6.2 Type 2 – Direct User Experience Improvement
 
-2. How many days pass, on average, between a product reaching its minimum stock threshold and the user performing a restocking action?  
-**Reason:** This helps improve alert timing and supports users in preventing stockouts during daily operations.
+3. For a user receiving a low-stock alert, how many days pass before they restock the specific product?  
+**Reason:** Provides actionable insight for each user to improve alert timing and prevent stockouts.
 
-3. What percentage of products approaching their expiration date are sold before expiration after the user receives InventarIA notifications?  
-**Reason:** This measures whether expiration alerts effectively support user decision-making and reduce waste.
+4. For a user notified of a product nearing expiration, which items do they mark as prioritized for sale or removal in the app?  
+**Reason:** The user can take immediate action to reduce waste; the app directly supports this daily decision.
 
-4. Which InventarIA screens or actions are most frequently used during peak business hours?  
-**Reason:** Identifying high-usage interactions enables interface optimization for faster and smoother daily use.
+5. Which screens or actions does a user engage with most during their peak business hours?  
+**Reason:** Shows the user which features are most efficient for them in daily operations and can guide shortcuts or tips.
 
-5. How often do users manually correct inventory levels after automatic updates from sales or restocking events?  
-**Reason:** Frequent corrections may indicate usability issues or unclear workflows affecting the user experience.
+6. When a user manually corrects inventory after an automatic update, which specific products are adjusted and by how much?  
+**Reason:** Directly helps the user verify and fix discrepancies, improving daily workflow and confidence in the system.
 
 ---
 
 ### 6.3 Type 3 – Features Analysis
 
-6. How does the use of barcode scanning compare to manual product entry in terms of inventory accuracy over time?  
-**Reason:** This informs decisions on improving, promoting, or simplifying product registration features.
+7. How does the use of barcode scanning versus manual entry affect a user’s inventory accuracy over the last 30 days?  
+**Reason:** Informs feature improvements and recommendations to enhance accuracy for users.
 
-7. Which analytical features (alerts, reports, recommendations) are used regularly by active users, and which are rarely accessed?  
-**Reason:** Usage patterns guide feature prioritization, updates, or removal.
+8. Which analytical features (alerts, reports, recommendations) does a user access most in a week, and which do they rarely use?  
+**Reason:** Guides targeted improvements and simplifies user workflow based on actual usage.
 
-8. How does enabling predictive restocking recommendations affect the frequency of stockouts?  
-**Reason:** This evaluates the impact of a key feature and supports decisions about further investment or refinement.
+9. If a user enables predictive restocking recommendations, how does it change the number of stockouts for their store?  
+**Reason:** Evaluates feature impact on the user’s operations, supporting further refinement.
+
+10. Which new feature requests submitted by users in the past month are most commonly repeated across accounts?  
+**Reason:** Identifies features that would benefit multiple users if implemented.
 
 ---
 
 ### 6.4 Type 4 – Benefits from Data
 
-9. What aggregated inventory and demand trends can be identified across similar small retail stores that could be shared with suppliers without exposing individual store data?  
-**Reason:** These insights can generate value through partnerships while preserving user privacy.
+11. What aggregated inventory and demand trends can be identified across similar stores that can be safely shared with suppliers?  
+**Reason:** Enables partnerships and monetization without exposing individual store data.
+
+12. Which product categories are consistently restocked fastest across multiple stores, and how can suppliers use this information?  
+**Reason:** Provides business insights that create value externally while protecting user data.
 
 ---
 
 ### 6.5 Type* – Mixed (UX + Features + Business Value)
 
-10. At which points in the inventory management workflow do users spend the most time before making restocking decisions, and how can these points be optimized or monetized?  
-**Reason:** This question improves user experience, guides feature optimization, and identifies potential high-value interaction points.
+13. At which points in the inventory workflow does a user spend the most time making restocking decisions, and how can these points be optimized or monetized?  
+**Reason:** Improves user experience, guides feature optimization, and identifies potential high-value interactions.
 
-
+14. For users with frequent stock adjustments, which automated recommendations could reduce their manual corrections and increase workflow efficiency?  
+**Reason:** Mixes UX improvement with feature analysis to increase both user satisfaction and app value.
 ## 7. VD Map
 
 ---
