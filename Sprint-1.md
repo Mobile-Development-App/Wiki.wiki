@@ -149,6 +149,9 @@ InventarIA operates within small retail environments characterized by limited st
 ## 4. Persona Profiles
 
 
+A Persona Profile is a brief, research-based representation of a typical user of the system. It summarizes key characteristics such as goals, motivations, behaviors, and pain points in order to guide design decisions.  
+
+Personas help the team stay user-centered, justify feature choices, and ensure that the solution addresses real needs identified during the analysis process.
 
 ## 4. Personas (YX)
 Persona Description
