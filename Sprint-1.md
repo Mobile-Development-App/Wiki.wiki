@@ -351,7 +351,22 @@ In this version of the Business Questions, some of the Type 2 questions have bee
 
 
 
+Below you will find the **Ethics Video – Sprint 1**, where the team presents the ethical analysis developed during the sprint, structured around responsibility, social impact, environmental sustainability, and product-level ethical implications.
 
+In this video:
+
+- The ethical framework of the project is introduced.
+- Teamwork ethics and academic integrity are discussed.
+- Social risks such as digital exclusion, bias, and accessibility are analyzed.
+- Environmental impact and sustainable design decisions are evaluated.
+- Product-level ethics including privacy, security, and responsible architecture are examined.
+- The team closes with a reflective conclusion connecting ethics with quality and future modules.
+
+Each team member presents and supports the section they were responsible for, following the structured order defined for Sprint 1.
+
+[![Ethics Video – Sprint 1](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/jhsk2PdflPQ)
+
+https://youtu.be/jhsk2PdflPQ?si=7pPa9hGud7FcTT8v
 
 
 
