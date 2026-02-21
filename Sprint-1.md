@@ -364,5 +364,7 @@ In this video:
 
 Each team member presents and supports the section they were responsible for, following the structured order defined for Sprint 1.
 
+
+
 [![Ethics Video – Sprint 1](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/jhsk2PdflPQ)
 
