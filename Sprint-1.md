@@ -184,7 +184,7 @@ Carlos Romero is a tire and rim store owner who operates in a highly dynamic and
 
 
 Each empathy map corresponds to a different prospective user and follows the course template.
-<img width="1521" height="1636" alt="ok (1)" src="https://github.com/user-attachments/assets/2f0a04a7-11f6-4a5a-8776-d64569a960ff" />
+<img width="720" height="1080" alt="ok (1)" src="https://github.com/user-attachments/assets/2f0a04a7-11f6-4a5a-8776-d64569a960ff" />
 
 ### Empathy Map — Brayan Estiven Salcedo
 
@@ -211,7 +211,7 @@ Based on **Andrés Villa** a **52-year-old** mini-supermarket owner who manages 
 
 ### Empathy Map — Camila Rojas (Juan Felipe Ledesma)
 This empathy map is based on Camila Rojas, a 35-year-old owner and day-to-day manager of a small hype clothing store in Bogotá. Camila is responsible for purchasing, sales, and inventory control, often while serving customers and handling multiple tasks at once. She wants a clear, reliable view of what is in stock, what is running out, and what is not moving, but she frequently deals with inconsistent manual records, rushed counting, and uncertainty about real stock levels. These gaps lead to overordering, stockouts, not selled items, and constant “catch-up” work. With this context, the empathy map captures what Camila thinks, sees, feels, and does when trying to manage inventory, and it highlights the opportunities for an app that scans items, auto-classifies products, and provides rotation insights and smart alerts.
-<img width="1587" height="2245" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/1d6fba5b-6218-4bfa-87ca-8d246e920580" />
+<img width="720" height="1080" alt="Copia de El texto del párrafo" src="https://github.com/user-attachments/assets/1d6fba5b-6218-4bfa-87ca-8d246e920580" />
 
 
 https://www.canva.com/design/DAHAXqognLI/mepXN-Ky3ihMZ7QR_tllKA/edit
