@@ -1,7 +1,6 @@
 # MS6 – Detailed Description  
 ## InventarIA  
 
-
 # 1. Value Proposition (Deep Analysis)
 
 ## 1.1 Core Value Proposition
@@ -133,44 +132,115 @@ InventarIA provides:
 
 ---
 
+## Color System Overview
+
+InventarIA uses a **balanced complementary scheme** derived from the color wheel.  
+The palette combines deep structured tones with warm action accents to create:
+
+- Strong hierarchy  
+- Clear semantic meaning  
+- Visual contrast without saturation overload  
+- Professional yet energetic identity  
+
+---
+
 ## Primary Color
 
-Deep Indigo Blue  
+Jet Black  
 `#1E2A38`
 
 Rationale:
-- Conveys stability and trust  
-- Associated with professionalism  
-- Reduces visual fatigue  
-- Works well in dashboards  
+- Dark structured base tone
+- Provides visual authority
+- Ideal for headers, navigation bars, and typography
+- Reduces eye fatigue in data-heavy screens
+- Creates strong contrast against light backgrounds
+
+Usage:
+- Top navigation bar
+- Icons in inactive state
+- Primary text
+- Footer / bottom navigation background
 
 ---
 
 ## Secondary Color
 
-Intelligent Teal  
-`#1ABC9C`
+Vintage Berry  
+`#92374D`
 
 Rationale:
-- Represents growth and optimization  
-- Used for positive actions and confirmations  
-- Reinforces idea of smart decisions  
+- Derived from complementary warm spectrum
+- Adds personality without being overly aggressive
+- Communicates strategic importance
+- Used for emphasis and highlighted metrics
+
+Usage:
+- Selected tab indicators
+- Highlighted KPI values
+- Accent elements
+- Important interactive components
 
 ---
 
-## Alert Colors
+## Accent / Action Color
 
-- Red `#E74C3C` → Critical (Out of stock, margin drop)  
-- Orange `#F39C12` → Warning (Low stock, expiring soon)  
-- Green `#2ECC71` → Healthy stock  
-- Gray `#95A5A6` → Neutral/inactive  
+Amber Flame  
+`#FCBA04`
+
+Rationale:
+- Warm complementary contrast to dark base
+- Highly visible and energetic
+- Draws attention immediately
+- Ideal for call-to-action elements
+
+Usage:
+- Primary buttons
+- Floating action button (Scan)
+- Restock confirmation
+- Key AI suggestions
 
 ---
 
-## Background System
+## Neutral System
 
-- Light mode default: `#F8F9FB`  
-- Cards: White `#FFFFFF`  
+White Smoke  
+`#F3F3F3`
+
+Rationale:
+- Clean background
+- Reduces visual noise
+- Allows data to stand out
+
+Usage:
+- Main background
+- Screen containers
+
+---
+
+Pale Slate  
+`#AAABBC`
+
+Rationale:
+- Soft neutral gray
+- Maintains readability
+- Supports secondary text without overwhelming hierarchy
+
+Usage:
+- Secondary text
+- Dividers
+- Inactive states
+- Placeholder text
+
+---
+
+## Alert System (Maintained for Semantic Clarity)
+
+- Critical → Red `#E74C3C`
+- Warning → Orange `#F39C12`
+- Healthy → Green `#2ECC71`
+
+These colors remain because they follow universal UX semantic conventions.
 
 ---
 
@@ -179,10 +249,10 @@ Rationale:
 ## Primary Font: Inter
 
 Why:
-- Highly readable on small screens  
-- Optimized for digital interfaces  
-- Neutral and professional  
-- Great numeric readability  
+- High readability on mobile
+- Excellent numeric clarity (important for stock and margin)
+- Neutral and modern
+- Designed for UI environments
 
 ---
 
@@ -194,7 +264,7 @@ Why:
 | Section Header | SemiBold | 18 pt |
 | Body | Regular | 14–16 pt |
 | Caption | Medium | 12–13 pt |
-| Numbers (Stock/Margin) | SemiBold | 16–18 pt |
+| KPI / Numbers | SemiBold | 16–18 pt |
 
 ---
 
@@ -203,19 +273,16 @@ Why:
 ## Icon System
 
 Style:
-- Outline icons  
-- Rounded corners  
-- Minimalist  
-- Consistent stroke width  
+- Outline icons
+- Rounded corners
+- Consistent stroke width
+- Minimalist style
 
-Categories:
-- Inventory  
-- Scan/Search  
-- Analytics  
-- Alerts  
-- Roles  
-- Reports  
-- Restock  
+Color usage:
+- Default → Jet Black
+- Active → Amber Flame
+- Highlighted → Vintage Berry
+- Disabled → Pale Slate
 
 ---
 
@@ -223,13 +290,13 @@ Categories:
 
 Very limited use of decorative images.
 
-Used for:
-- Empty states  
-- Onboarding screens  
-- Success states  
+Used only for:
+- Empty states
+- Onboarding
+- Success feedback
 
 Reason:
-The app is data-focused. Images should not distract from metrics.
+The app is data-driven and performance-oriented.
 
 ---
 
@@ -237,122 +304,111 @@ The app is data-focused. Images should not distract from metrics.
 
 ## 1. Login Screen
 
-Elements:
-- Logo centered  
-- Email field  
-- Password field  
-- “Login” primary button (teal)  
-- “Forgot password” link  
-- Light neutral background  
+- Logo centered
+- Email field
+- Password field
+- Primary CTA button (Amber Flame)
+- Background White Smoke
 
 ---
 
 ## 2. Dashboard (Home Screen)
 
 Top:
-- Store name  
-- Notification bell  
+- Navigation bar in Jet Black
+- Notification icon
 
-Main body:
-- 4 KPI cards:
-  - Total Stock Value  
-  - Low Stock Items  
-  - Expiring Soon  
-  - Margin Alerts  
+Main:
+- 4 KPI cards
+- KPI value highlighted in Vintage Berry
+- Critical alerts in Red
+- Healthy indicators in Green
 
-Below:
-- Sales trend mini chart  
-- Quick actions:
-  - Scan Product  
-  - Restock List  
-  - Smart Count  
+Quick Actions:
+- Scan (Floating button in Amber Flame)
+- Restock
+- Smart Count
 
-Design principles:
-- Card-based layout  
-- Immediate overview in <5 seconds  
+Design goal:
+Immediate operational overview in <5 seconds.
 
 ---
 
 ## 3. Inventory Screen
 
-Features:
-- Search bar  
-- Filter by category  
-- Stock status indicator color  
-- Tap to open product detail  
+- Search bar
+- Category filters
+- Stock status color indicators
+- Product detail modal
 
-Product Detail View:
-- Current stock  
-- Minimum stock  
-- Cost  
-- Selling price  
-- Margin %  
-- Expiration batches  
-- Adjust stock button  
+Product Detail:
+- Current stock
+- Minimum stock
+- Cost
+- Selling price
+- Margin %
+- Expiration batches
+- Adjust stock button (Amber Flame)
 
 ---
 
 ## 4. Restock Screen
 
 Sections:
-- AI Suggested Restock  
-- Manually Added  
-- Purchase List Summary  
-
-Each item shows:
-- Current stock  
-- Suggested quantity  
-- Estimated cost  
-- Margin after restock  
+- AI Suggested Restock
+- Manual Additions
+- Purchase Summary
 
 Primary CTA:
-“Generate Purchase Order”
+“Generate Purchase Order” (Amber Flame)
 
 ---
 
 ## 5. Analytics Screen
 
 Tabs:
-- Sales  
-- Rotation  
-- Margins  
-- Waste  
+- Sales
+- Rotation
+- Margins
+- Waste
 
 Charts:
-- Bar charts  
-- Line charts  
-- Limited pie charts  
+- Bar charts
+- Line charts
+- Minimal pie usage
+
+Highlight important values with Vintage Berry.
 
 ---
 
 # 2.5 Navigational Patterns
 
-## Navigation Type: Bottom Navigation Bar
+## Bottom Navigation Bar
 
 5 Tabs:
-1. Home  
-2. Inventory  
-3. Scan (center primary action)  
-4. Restock  
-5. Analytics  
+1. Home
+2. Inventory
+3. Scan (center action – Amber Flame)
+4. Restock
+5. Analytics
 
 ---
 
 ## Interaction Patterns
 
 Primary Actions:
-- Teal filled buttons  
+- Amber Flame filled buttons
 
 Secondary Actions:
-- Outline buttons  
+- Outline buttons in Vintage Berry
 
 Destructive Actions:
-- Red confirmation dialog  
+- Red confirmation dialog
 
-Feedback Patterns:
-- Instant confirmation after scan  
-- Snackbar for small updates  
-- Modal only for critical actions  
+Feedback:
+- Snackbar for quick updates
+- Modal for critical actions
+- Instant confirmation after scan
 
 ---
 
@@ -360,17 +416,17 @@ Feedback Patterns:
 
 InventarIA UI is designed under:
 
-1. Clarity over decoration  
-2. Data-first visualization  
-3. Speed under pressure  
-4. Predictive guidance, not passive data  
-5. Reduced cognitive overload  
-6. Actionable dashboards  
+1. Clarity over decoration
+2. Strong visual hierarchy
+3. Complementary color contrast for action emphasis
+4. Data-first visualization
+5. Speed under operational pressure
+6. Predictive guidance instead of passive tracking
 
 ---
 
 # Final Statement
 
-InventarIA is positioned as an intelligent operational assistant for small retailers, combining predictive analytics, margin control, expiration optimization, and intuitive mobile design.
+InventarIA is positioned as an intelligent operational assistant for small retailers, combining predictive analytics, margin control, expiration optimization, and a structured complementary visual system.
 
-This MS6 establishes the conceptual and visual foundation required for MS7 and the complete GUI development of the application.
+This MS6 establishes both the conceptual and chromatic foundation required for MS7 and the complete GUI development of the application.
