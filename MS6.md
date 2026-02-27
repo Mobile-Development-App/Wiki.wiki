@@ -143,6 +143,7 @@ The palette combines deep structured tones with warm action accents to create:
 - Professional yet energetic identity  
 
 ---
+![test](https://github.com/user-attachments/assets/9dff310c-7da3-40d5-acc0-0ad8d188246d)
 
 ## Primary Color
 
