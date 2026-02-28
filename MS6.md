@@ -167,8 +167,8 @@ Usage:
 
 ## Secondary Color
 
-Vintage Berry  
-`#92374D`
+Dust Gray
+`#DBD3D8`
 
 Rationale:
 - Derived from complementary warm spectrum
@@ -186,8 +186,8 @@ Usage:
 
 ## Accent / Action Color
 
-Amber Flame  
-`#FCBA04`
+Tea Green 
+`#D6FFB7`
 
 Rationale:
 - Warm complementary contrast to dark base
@@ -205,8 +205,8 @@ Usage:
 
 ## Neutral System
 
-White Smoke  
-`#F3F3F3`
+Deep Space Blue
+`#003459`
 
 Rationale:
 - Clean background
@@ -219,11 +219,11 @@ Usage:
 
 ---
 
-Pale Slate  
-`#AAABBC`
+Fresh Sky
+`#00A8E8`
 
 Rationale:
-- Soft neutral gray
+- Soft blue
 - Maintains readability
 - Supports secondary text without overwhelming hierarchy
 
