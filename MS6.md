@@ -143,12 +143,12 @@ The palette combines deep structured tones with warm action accents to create:
 - Professional yet energetic identity  
 
 ---
-![test](https://github.com/user-attachments/assets/9dff310c-7da3-40d5-acc0-0ad8d188246d)
+<img width="1388" height="549" alt="image" src="https://github.com/user-attachments/assets/fe20022f-9fc6-4391-8566-346d3dcab19a" />
 
 ## Primary Color
 
-Jet Black  
-`#1E2A38`
+Ink black 
+`#00171F`
 
 Rationale:
 - Dark structured base tone
