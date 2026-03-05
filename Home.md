@@ -18,6 +18,7 @@
 | [[MS4]] | February 14th, 5:00 AM |
 | [[Sprint 1]] | February 21st, 5:00 AM |
 | [[MS6]] | February 28th, 5:00 AM |
+| [[MS7]] | March 7th, 5:00 AM |
 
 
 ## Sprint 2
