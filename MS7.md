@@ -57,7 +57,8 @@ and navigational patterns established in previous milestones.
 ---
 
 ### View 1 – Create Account (Onboarding)
-<img width="755" height="1600" alt="image" src="https://github.com/user-attachments/assets/bccdb16c-bfcd-4422-9399-3ebf36b1b04a" />
+<img width="377" height="800" alt="image" src="https://github.com/user-attachments/assets/bccdb16c-bfcd-4422-9399-3ebf36b1b04a" />
+
 Entry point of the application. The registration screen follows a dark-themed onboarding 
 pattern, collecting the store name as part of the initial setup. This ties the user identity 
 directly to a store context from the first interaction, supporting role-based access control 
