@@ -180,7 +180,7 @@ intelligence needed for strategic assortment decisions (BQ11, BQ12, QS4).
 ---
 
 ### View 13 – Exportar Reporte
-<img width="401" height="452" alt="image" src="https://github.com/user-attachments/assets/2824fb5a-2767-47c1-931a-d30d531112f5" />
+<img width="200" height="226" alt="image" src="https://github.com/user-attachments/assets/2824fb5a-2767-47c1-931a-d30d531112f5" />
 
 A bottom sheet modal allows the user to export the current analytics period as a full PDF report 
 (with charts) or as an Excel/CSV file for accounting and external sharing. This directly 
