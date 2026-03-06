@@ -58,6 +58,7 @@ and navigational patterns established in previous milestones.
 
 ### View 1 – Create Account (Onboarding)
 <img width="377" height="800" alt="image" src="https://github.com/user-attachments/assets/bccdb16c-bfcd-4422-9399-3ebf36b1b04a" />
+<img width="377" height="800" alt="image" src="https://github.com/user-attachments/assets/317caef1-4b6d-4df9-8259-05509908a338" />
 
 Entry point of the application. The registration screen follows a dark-themed onboarding 
 pattern, collecting the store name as part of the initial setup. This ties the user identity 
@@ -67,7 +68,8 @@ directly to a store context from the first interaction, supporting role-based ac
 ---
 
 ### View 2 – Inicio (Dark Mode)
-![Inicio Dark](IMAGE_URL)
+<img width="391" height="800" alt="image" src="https://github.com/user-attachments/assets/3d0f1148-282b-4d04-8c5d-77d3f4be5137" />
+
 The home dashboard in dark mode displays a personalized greeting and four KPI summary cards: 
 total products, low-stock count, out-of-stock count, and total stock value with a trend 
 indicator. A weekly sales area chart provides immediate operational situational awareness. 
@@ -76,7 +78,8 @@ The bottom tab bar enables primary navigation (FS1, QS1).
 ---
 
 ### View 3 – Inicio (Light Mode)
-![Inicio Light](IMAGE_URL)
+<img width="395" height="800" alt="image" src="https://github.com/user-attachments/assets/0763a3e8-e473-4135-9863-4bbc9402f118" />
+
 Same home dashboard rendered in light mode, demonstrating the dual-theme support defined in 
 the UI system (QS12). The layout and information hierarchy remain consistent across themes, 
 validating the color palette's adaptability.
