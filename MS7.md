@@ -87,7 +87,8 @@ validating the color palette's adaptability.
 ---
 
 ### View 4 – Productos (Inventory List)
-![Productos](IMAGE_URL)
+<img width="394" height="800" alt="image" src="https://github.com/user-attachments/assets/e76f69b4-7764-40c3-ae67-90da194405fe" />
+
 The inventory list presents all SKUs with their category icon, price, stock status badge 
 (En Stock / Stock Bajo / Agotado), and quantity. A segmented filter bar allows rapid switching 
 between stock states. The floating "+" button provides direct access to product creation (FS2, 
@@ -96,7 +97,9 @@ FS5, PAS5).
 ---
 
 ### View 5 – Detalle del Producto
-![Detalle del Producto](IMAGE_URL)
+<img width="393" height="800" alt="image" src="https://github.com/user-attachments/assets/a67504c0-3e95-42f7-98b9-e8c6d129ddec" />
+
+
 The product detail view consolidates all critical SKU-level information: selling price, cost 
 price, gross margin, physical location, minimum stock threshold, and expiration date (highlighted 
 in orange when near). This view directly enables margin protection monitoring and expiration 
@@ -105,7 +108,9 @@ tracking decisions (FS3, FS9, QS8).
 ---
 
 ### View 6 – Agregar Producto
-![Agregar Producto](IMAGE_URL)
+<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/a239bb60-ced3-40f2-b36a-1dfa106ab883" />
+
+
 The product creation form captures basic information (name, SKU, barcode, category, supplier) 
 and pricing fields. The margin is calculated and displayed in real time as the user inputs cost 
 and selling price, reinforcing financial awareness at the moment of catalog entry (FS9, PAS7).
@@ -113,7 +118,8 @@ and selling price, reinforcing financial awareness at the moment of catalog entr
 ---
 
 ### View 7 – Escaneo IA
-![Escaneo IA](IMAGE_URL)
+<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/53e757c2-37ea-4aad-aee8-180faf777ebb" />
+
 The AI scan screen leverages the device camera as a CAS feature, offering two scanning modes: 
 standard barcode recognition and visual product identification by appearance. This screen 
 materializes the context-aware value of InventarIA, enabling fast, error-free product 
@@ -122,7 +128,9 @@ registration without manual input (FS2, FS7).
 ---
 
 ### View 8 – Notificaciones
-![Notificaciones](IMAGE_URL)
+<img width="391" height="800" alt="image" src="https://github.com/user-attachments/assets/23ca1ef6-8d6b-4954-a53b-88b6627971c7" />
+
+
 The notifications center aggregates all system-generated alerts in a unified feed, classified 
 by type: Stock Bajo, Producto Agotado, Por Vencer, and Reabastecimiento. Each entry includes 
 the affected product, the specific threshold breach, and a timestamp. This view implements the 
@@ -131,7 +139,8 @@ alert prioritization strategy defined in QS10 and directly supports FS3.
 ---
 
 ### View 9 – Reabastecimiento (AI Suggestions)
-![Reabastecimiento](IMAGE_URL)
+<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/bcb84659-b493-485e-b083-b47bbfefeb2d" />
+
 The restocking screen leads with an AI-powered summary card (Sugerencias IA) that classifies 
 products into three urgency buckets: to restock, expiring soon, and out of stock. Below, each 
 product is ranked by priority with its current/minimum stock ratio and a pre-calculated 
@@ -140,7 +149,8 @@ suggested order quantity, enabling one-tap restocking actions (FS1, FS10, Smart 
 ---
 
 ### View 10 – Lista de Compra
-![Lista de Compra](IMAGE_URL)
+<img width="393" height="800" alt="image" src="https://github.com/user-attachments/assets/959d0a43-f7d7-43b5-92ed-5003b8b89ffc" />
+
 Generated directly from the restocking suggestions, the purchase list consolidates all pending 
 orders with supplier attribution, unit quantities, and individual costs, presenting an estimated 
 total for the full order. This view closes the restock decision loop and supports the marketplace 
@@ -149,7 +159,9 @@ commission revenue model (FS1, Revenue Model §4).
 ---
 
 ### View 11 – Analítica (Sales & Stock Overview)
-![Analítica Overview](IMAGE_URL)
+<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/b23ef0db-e3f0-42c8-841f-3fe0a36277b0" />
+
+
 The analytics screen opens with three summary KPI cards (total sales, daily average, orders) and 
 a sales trend area chart with a configurable time range (7d / 30d / 90d / 1a). Scrolling reveals 
 the stock levels chart. This view satisfies the decision support dimension of the value proposition 
@@ -158,7 +170,8 @@ and the analytical persona's needs (BQ6, BQ8, VD Map).
 ---
 
 ### View 12 – Analítica (Stock Levels & Category Distribution)
-![Analítica Detail](IMAGE_URL)
+<img width="390" height="800" alt="image" src="https://github.com/user-attachments/assets/a10d6771-66b4-4702-92ea-e63d390e184a" />
+
 Continuing the analytics scroll, this view shows the stacked bar chart for stock levels by 
 category (En Stock / Stock Bajo / Agotado) and a donut chart for inventory distribution by 
 category with percentage breakdowns. Together these charts provide the rotation and composition 
@@ -167,7 +180,8 @@ intelligence needed for strategic assortment decisions (BQ11, BQ12, QS4).
 ---
 
 ### View 13 – Exportar Reporte
-![Exportar Reporte](IMAGE_URL)
+<img width="802" height="904" alt="image" src="https://github.com/user-attachments/assets/2824fb5a-2767-47c1-931a-d30d531112f5" />
+
 A bottom sheet modal allows the user to export the current analytics period as a full PDF report 
 (with charts) or as an Excel/CSV file for accounting and external sharing. This directly 
 implements FS12 and supports tax compliance needs identified in PAS11.
@@ -175,7 +189,8 @@ implements FS12 and supports tax compliance needs identified in PAS11.
 ---
 
 ### View 14 – Ajustes
-![Ajustes](IMAGE_URL)
+<img width="383" height="800" alt="image" src="https://github.com/user-attachments/assets/b4a05f36-5bb6-4db6-b6e6-8e3039b306c7" />
+
 The settings screen exposes store management, team member administration, and security controls 
 under a clear grouped list pattern. Preference toggles for dark mode, notifications, and language 
 are immediately accessible. This screen anchors the governance and multi-role configuration 
