@@ -56,8 +56,8 @@ and navigational patterns established in previous milestones.
 
 ---
 
-### View 1 – Crear Cuenta (Onboarding)
-![WhatsApp Image 2026-03-05 at 20 16 29](https://github.com/user-attachments/assets/037db975-3fbc-4901-b495-fab28fb55275)
+### View 1 – Create Account (Onboarding)
+<img width="755" height="1600" alt="image" src="https://github.com/user-attachments/assets/bccdb16c-bfcd-4422-9399-3ebf36b1b04a" />
 Entry point of the application. The registration screen follows a dark-themed onboarding 
 pattern, collecting the store name as part of the initial setup. This ties the user identity 
 directly to a store context from the first interaction, supporting role-based access control 
