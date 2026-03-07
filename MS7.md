@@ -1,4 +1,3 @@
-# MS7
 
 ## 1. Enhanced Value Proposition
 
