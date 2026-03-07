@@ -1,4 +1,3 @@
-
 ## 1. Enhanced Value Proposition
 
 ### Base Value Proposition (recap)
@@ -13,6 +12,75 @@ The platform delivers value across four primary dimensions:
 - **User empowerment** by providing intuitive tools that reduce the need for technical expertise  
 
 By combining intelligent automation with a mobile-first design, InventarIA acts not only as an inventory tracking tool but as a **decision-support assistant for small retailers**.
+
+---
+
+## 2. Smart Features
+
+InventarIA integrates several **smart features** that transform traditional inventory tracking into an intelligent operational assistant. These capabilities analyze inventory data, sales patterns, and product lifecycle information in order to generate proactive recommendations and alerts for store managers.
+
+Unlike conventional inventory systems that only store information, InventarIA actively processes operational data to provide **actionable insights that improve inventory control, financial awareness, and purchasing decisions**.
+
+### Predictive Restocking
+
+The system analyzes historical sales trends together with current stock levels to estimate when products are likely to run out. Based on this analysis, InventarIA generates **predictive restocking recommendations** that help store owners replenish inventory before shortages occur.
+
+This feature reduces the risk of lost sales due to stockouts while preventing excessive overstocking.
+
+### Dead Stock Detection
+
+Products that remain unsold for extended periods are automatically identified as potential **dead stock**. The system highlights these items so store managers can take corrective actions such as discounts, promotions, or supplier returns.
+
+This improves inventory turnover and reduces capital locked in stagnant products.
+
+### Smart Cycle Counting
+
+Instead of requiring full inventory audits, the system recommends **priority products for cycle counting** based on indicators such as sales velocity, stock discrepancies, or expiration risk. This targeted approach reduces operational workload while improving inventory accuracy.
+
+### Margin Monitoring
+
+During product registration and price updates, the system automatically calculates the **gross margin** based on cost price and selling price. This real-time feedback helps retailers ensure that newly added products meet profitability expectations.
+
+---
+
+## 3. Context Aware Services (CAS Features)
+
+InventarIA also incorporates **Context Aware Services (CAS)** that adapt system behavior according to the operational context, device capabilities, and real-time inventory conditions.
+
+These services allow the application to respond dynamically to the user's environment, improving usability and operational efficiency.
+
+### Camera-Based Product Scanning
+
+The application uses the **mobile device camera** to scan product barcodes or recognize items through AI-based image detection. This allows employees to register products or update stock levels quickly without manually entering SKU codes.
+
+This significantly accelerates product registration and reduces data entry errors.
+
+### Contextual Inventory Alerts
+
+The system continuously monitors inventory conditions and generates **contextual notifications** when specific thresholds are reached.
+
+Examples include:
+
+- Low stock warnings  
+- Out-of-stock alerts  
+- Products approaching expiration  
+
+These alerts allow store managers to take corrective action before operational issues arise.
+
+### Role-Based Interface Adaptation
+
+The system supports **role-aware interaction**, meaning that the interface adapts depending on the user profile within the store.
+
+For example:
+
+- Store owners may access analytics and financial reports  
+- Employees may focus primarily on scanning products and updating inventory  
+
+This reduces cognitive load and ensures that each user sees only the tools relevant to their responsibilities.
+
+### Offline-Aware Operation
+
+Because small retail environments may experience unstable connectivity, the application supports **offline-aware operation**. Inventory updates and product scans can still be performed without internet access, and the system synchronizes data automatically once connectivity is restored.
 
 ---
 
