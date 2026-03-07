@@ -1,197 +1,242 @@
-MS7 
+# MS7
+
 ## 1. Enhanced Value Proposition
 
 ### Base Value Proposition (recap)
 
-InventarIA transforms fragmented, manual inventory processes of small retail stores into a unified, data-driven system. Its core value dimensions are: **operational efficiency**, **financial optimization**, **decision support**, and **user empowerment**. This is achieved by centralizing inventory events, tracking expiration dates, enabling barcode-based registration, and generating actionable analytics.
+InventarIA transforms fragmented and manual inventory management processes of small retail stores into a **unified, intelligent, and data-driven operational system**. Traditional inventory practices in small businesses rely heavily on manual tracking, spreadsheets, or fragmented POS tools that lack predictive capabilities and operational visibility. InventarIA addresses these limitations by centralizing inventory events, tracking expiration dates, enabling barcode-based product registration, and generating actionable analytics.
+
+The platform delivers value across four primary dimensions:
+
+- **Operational efficiency** through automation and real-time synchronization  
+- **Financial optimization** through margin monitoring and intelligent restocking  
+- **Decision support** through predictive analytics and data visualization  
+- **User empowerment** by providing intuitive tools that reduce the need for technical expertise  
+
+By combining intelligent automation with a mobile-first design, InventarIA acts not only as an inventory tracking tool but as a **decision-support assistant for small retailers**.
 
 ---
 
 ### How do Smart Features generate value?
 
-Smart features in InventarIA refer to capabilities powered by AI, machine learning, and predictive analytics that go beyond simple data storage to actively anticipate needs and recommend actions.
+Smart features in InventarIA refer to capabilities powered by **artificial intelligence, machine learning, and predictive analytics** that move beyond passive data storage and actively generate operational insights.
+
+These features transform raw inventory data into **predictive recommendations and proactive alerts**, allowing store owners to make informed decisions without needing advanced analytical skills.
+
+---
 
 **1. Predictive Restocking (FS1 – AI Restock Suggestions)**
-The system analyzes historical sales velocity and current stock levels to generate demand-based reorder recommendations. This directly reduces stockouts and prevents overbuying, protecting the store's cash flow and ensuring product availability without requiring the owner to interpret raw data manually.
+
+The system analyzes historical sales velocity, seasonal trends, and current stock levels to generate demand-based reorder recommendations. Instead of simply notifying users when stock is low, InventarIA estimates the **optimal purchase quantity** required to maintain availability while minimizing excess inventory. This reduces stockouts, prevents overbuying, and protects the store's cash flow.
+
+---
 
 **2. Dead Stock Detection (FS10)**
-By analyzing product rotation patterns over time, InventarIA automatically flags slow-moving items and suggests corrective actions (discounting, bundling, pausing restock). This converts passive data into proactive revenue-recovery decisions, reducing capital immobilization and shelf-space waste.
+
+By analyzing long-term product rotation patterns, InventarIA identifies slow-moving or stagnant items. These products are flagged automatically, and the system suggests corrective actions such as discounts, bundling strategies, or pausing future restocking. This transforms inventory monitoring into a **revenue-recovery mechanism**, reducing capital immobilization and shelf-space waste.
+
+---
 
 **3. Anomaly Detection for Shrinkage (PAS8 – Inventory Adjustment Intelligence)**
-The system identifies unusual inventory adjustment patterns that may indicate theft, undocumented consumption, or data entry errors. By surfacing exceptions in real time, it enables managers to investigate and act before losses accumulate, adding a layer of intelligent governance to inventory control.
+
+The platform monitors inventory adjustment patterns to detect unusual behavior that may indicate theft, undocumented consumption, or operational errors. When anomalies are detected, the system generates alerts and highlights suspicious adjustments for review. This feature introduces **intelligent governance and auditability** into inventory management processes.
+
+---
 
 **4. Smart Cycle Counting (FS6 – Guided Inventory Mode)**
-AI-powered counting generates optimized product sequences based on location, priority, and risk level. This dramatically reduces counting time, minimizes human fatigue errors, and enables inventory to be completed during operational hours without disrupting sales, a direct efficiency gain for under-staffed small stores.
+
+Traditional inventory counting is time-consuming and often disruptive to daily operations. InventarIA optimizes this process by generating **AI-driven counting sequences** based on product priority, location, and historical discrepancy rates. This allows employees to complete inventory verification faster while minimizing human errors and operational interruptions.
+
+---
 
 **5. Margin Protection Alerts (QS8 – Automatic Margin Recalculation)**
-When a new supplier cost is registered, the system instantly recalculates gross margin per SKU and surfaces alerts when margins fall below configured thresholds. This transforms a reactive pricing process into a proactive profitability management system, directly protecting revenue without requiring financial expertise from the store owner.
+
+Supplier price changes frequently impact product margins without store owners noticing. InventarIA automatically recalculates gross margin whenever new cost information is registered and generates alerts when profitability falls below predefined thresholds. This allows retailers to react quickly by adjusting prices or suppliers, protecting long-term profitability.
 
 ---
 
 ### How do CAS (Context-Aware Services) Features generate value?
 
-CAS features leverage the mobile device's hardware capabilities—camera, connectivity, geolocation, and sensor data—to adapt the app's behavior to the immediate physical and operational context of the user.
+Context-Aware Services (CAS) leverage the **hardware and environmental context of mobile devices**, including camera input, network connectivity, and user identity, to dynamically adapt application behavior.
+
+These capabilities allow InventarIA to operate effectively within the **real operational environments of small retail stores**, where connectivity may be unstable and employees require rapid interactions.
+
+---
 
 **1. Barcode Scanning via Camera (FS2 – Sale Registration / FS7 – Catalog Lookup)**
-Using the device camera as a barcode reader, employees can register sales and incoming stock in seconds without manual input. When an unknown barcode is scanned, the system queries a shared national product database and auto-suggests product details. This eliminates transcription errors, accelerates product registration, and lowers the barrier for staff with limited digital literacy.
+
+The mobile device camera functions as a barcode scanner, allowing employees to register sales and incoming stock within seconds. When an unknown barcode is detected, the system queries a shared product database and automatically suggests product information. This eliminates transcription errors and significantly accelerates product registration.
+
+---
 
 **2. Real-Time Multi-Device Synchronization (FS5)**
-Inventory changes recorded on any device are instantly propagated across all active sessions within the same store account. This context-awareness—knowing *who* is updating *what* and *when*—prevents double-counting, eliminates version conflicts between staff, and ensures every team member operates on the same ground truth regardless of physical location within the store.
+
+Inventory updates performed on any device are immediately synchronized across all active sessions within the same store account. This ensures that employees always operate with **consistent, real-time information**, preventing double counting and data conflicts during busy operational hours.
+
+---
 
 **3. Offline-First Resilience with Context-Aware Sync (QS2)**
-The app detects network connectivity status and automatically switches to local persistence when offline, queuing operations for later sync. This adapts to the real infrastructure context of small Colombian retail stores—where connectivity is often unstable—ensuring uninterrupted operations and data integrity regardless of network conditions.
+
+Recognizing that small retail stores often experience unstable connectivity, InventarIA implements an offline-first architecture. When network interruptions occur, operations are temporarily stored locally and synchronized automatically once connectivity is restored. This ensures uninterrupted inventory operations and protects data integrity.
+
+---
 
 **4. Role and Session Context Awareness (FS4 – Role-Based Adjustments)**
-The system is aware of *who* is performing each action and applies corresponding permissions and workflows. An employee's adjustment triggers a mandatory reason code and manager notification; a manager's adjustment follows a different flow. This context-sensitive behavior enforces governance without burdening users with unnecessary friction.
+
+The system is aware of the user performing each action and dynamically adapts workflows based on their role. For example, inventory adjustments made by employees require reason codes and trigger manager notifications, while managers can perform direct adjustments. This contextual behavior reinforces governance without increasing user friction.
+
+---
 
 **5. Expiration and Alert Context Awareness (FS3 – Proactive Expiration Alerts)**
-The system uses temporal context (proximity to expiration dates) to trigger prioritized alerts and surface actionable items at the right moment. By delivering timely, context-specific notifications rather than overwhelming the user with raw data, InventarIA ensures critical decisions—like discounting expiring products—happen before losses are incurred.
 
-
-## 2. Native UI Prototype – Implemented Views
-
-The following screens represent the implemented native prototype of InventarIA for iOS. 
-Each view applies the defined UI/UX design system: color palette, typography, iconography, 
-and navigational patterns established in previous milestones.
+InventarIA continuously monitors expiration dates and automatically prioritizes products nearing their expiration window. The system generates context-aware alerts that encourage proactive actions such as discounts or promotions. This helps retailers reduce waste and improve inventory rotation.
 
 ---
 
-### View 1 – Create Account (Onboarding)
-<img width="377" height="800" alt="image" src="https://github.com/user-attachments/assets/bccdb16c-bfcd-4422-9399-3ebf36b1b04a" />
-<img width="377" height="800" alt="image" src="https://github.com/user-attachments/assets/317caef1-4b6d-4df9-8259-05509908a338" />
+# 2. UI/UX Design System
 
-Entry point of the application. The registration screen follows a dark-themed onboarding 
-pattern, collecting the store name as part of the initial setup. This ties the user identity 
-directly to a store context from the first interaction, supporting role-based access control 
-(FS4, QS3).
+The native prototype presented in this milestone follows a **structured design system defined in previous milestones**, ensuring visual consistency and operational clarity throughout the application.
 
----
+The interface was designed under three primary objectives:
 
-### View 2 – Inicio (Dark Mode)
-<img width="391" height="800" alt="image" src="https://github.com/user-attachments/assets/3d0f1148-282b-4d04-8c5d-77d3f4be5137" />
+- **Operational clarity**
+- **Low cognitive load**
+- **Fast interaction during real retail workflows**
 
-The home dashboard in dark mode displays a personalized greeting and four KPI summary cards: 
-total products, low-stock count, out-of-stock count, and total stock value with a trend 
-indicator. A weekly sales area chart provides immediate operational situational awareness. 
-The bottom tab bar enables primary navigation (FS1, QS1).
+Because employees interact with the system during busy operational periods, the UI prioritizes **readability, minimal interaction steps, and clear visual hierarchy**.
 
 ---
 
-### View 3 – Inicio (Light Mode)
-<img width="395" height="800" alt="image" src="https://github.com/user-attachments/assets/0763a3e8-e473-4135-9863-4bbc9402f118" />
+## 2.1 Colour Palette and Rationale
 
-Same home dashboard rendered in light mode, demonstrating the dual-theme support defined in 
-the UI system (QS12). The layout and information hierarchy remain consistent across themes, 
-validating the color palette's adaptability.
+InventarIA uses a **balanced complementary color scheme** designed to provide strong contrast while maintaining a professional identity appropriate for data-driven business applications.
 
----
+<img width="1388" height="549" alt="Color Palette" src="https://github.com/user-attachments/assets/fe20022f-9fc6-4391-8566-346d3dcab19a" />
 
-### View 4 – Productos (Inventory List)
-<img width="394" height="800" alt="image" src="https://github.com/user-attachments/assets/e76f69b4-7764-40c3-ae67-90da194405fe" />
+### Primary Color – Ink Black  
+`#00171F`
 
-The inventory list presents all SKUs with their category icon, price, stock status badge 
-(En Stock / Stock Bajo / Agotado), and quantity. A segmented filter bar allows rapid switching 
-between stock states. The floating "+" button provides direct access to product creation (FS2, 
-FS5, PAS5).
+Used as the structural base of the interface.
 
----
+Rationale:
 
-### View 5 – Detalle del Producto
-<img width="393" height="800" alt="image" src="https://github.com/user-attachments/assets/a67504c0-3e95-42f7-98b9-e8c6d129ddec" />
+- Provides visual authority and structure  
+- Improves contrast for text readability  
+- Reduces eye fatigue on data-heavy screens  
 
+Usage:
 
-The product detail view consolidates all critical SKU-level information: selling price, cost 
-price, gross margin, physical location, minimum stock threshold, and expiration date (highlighted 
-in orange when near). This view directly enables margin protection monitoring and expiration 
-tracking decisions (FS3, FS9, QS8).
+- Navigation bars  
+- Primary text  
+- Icons in inactive state  
 
 ---
 
-### View 6 – Agregar Producto
-<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/a239bb60-ced3-40f2-b36a-1dfa106ab883" />
+### Secondary Color – Dust Gray  
+`#DBD3D8`
 
+Used for emphasis and informational hierarchy.
 
-The product creation form captures basic information (name, SKU, barcode, category, supplier) 
-and pricing fields. The margin is calculated and displayed in real time as the user inputs cost 
-and selling price, reinforcing financial awareness at the moment of catalog entry (FS9, PAS7).
+Usage:
 
----
-
-### View 7 – Escaneo IA
-<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/53e757c2-37ea-4aad-aee8-180faf777ebb" />
-
-The AI scan screen leverages the device camera as a CAS feature, offering two scanning modes: 
-standard barcode recognition and visual product identification by appearance. This screen 
-materializes the context-aware value of InventarIA, enabling fast, error-free product 
-registration without manual input (FS2, FS7).
+- KPI highlights  
+- Selected navigation elements  
+- Supporting UI components  
 
 ---
 
-### View 8 – Notificaciones
-<img width="391" height="800" alt="image" src="https://github.com/user-attachments/assets/23ca1ef6-8d6b-4954-a53b-88b6627971c7" />
+### Accent Color – Tea Green  
+`#D6FFB7`
 
+Primary action color used to guide user interactions.
 
-The notifications center aggregates all system-generated alerts in a unified feed, classified 
-by type: Stock Bajo, Producto Agotado, Por Vencer, and Reabastecimiento. Each entry includes 
-the affected product, the specific threshold breach, and a timestamp. This view implements the 
-alert prioritization strategy defined in QS10 and directly supports FS3.
+Usage:
 
----
-
-### View 9 – Reabastecimiento (AI Suggestions)
-<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/bcb84659-b493-485e-b083-b47bbfefeb2d" />
-
-The restocking screen leads with an AI-powered summary card (Sugerencias IA) that classifies 
-products into three urgency buckets: to restock, expiring soon, and out of stock. Below, each 
-product is ranked by priority with its current/minimum stock ratio and a pre-calculated 
-suggested order quantity, enabling one-tap restocking actions (FS1, FS10, Smart Features).
+- Primary buttons  
+- Floating scan action  
+- Confirmation actions  
+- AI suggestions  
 
 ---
 
-### View 10 – Lista de Compra
-<img width="393" height="800" alt="image" src="https://github.com/user-attachments/assets/959d0a43-f7d7-43b5-92ed-5003b8b89ffc" />
+### Neutral System
 
-Generated directly from the restocking suggestions, the purchase list consolidates all pending 
-orders with supplier attribution, unit quantities, and individual costs, presenting an estimated 
-total for the full order. This view closes the restock decision loop and supports the marketplace 
-commission revenue model (FS1, Revenue Model §4).
+Deep Space Blue `#003459`  
+Used as background containers and structural UI surfaces.
 
----
-
-### View 11 – Analítica (Sales & Stock Overview)
-<img width="392" height="800" alt="image" src="https://github.com/user-attachments/assets/b23ef0db-e3f0-42c8-841f-3fe0a36277b0" />
-
-
-The analytics screen opens with three summary KPI cards (total sales, daily average, orders) and 
-a sales trend area chart with a configurable time range (7d / 30d / 90d / 1a). Scrolling reveals 
-the stock levels chart. This view satisfies the decision support dimension of the value proposition 
-and the analytical persona's needs (BQ6, BQ8, VD Map).
+Fresh Sky `#00A8E8`  
+Used for secondary text, placeholders, and dividers.
 
 ---
 
-### View 12 – Analítica (Stock Levels & Category Distribution)
-<img width="390" height="800" alt="image" src="https://github.com/user-attachments/assets/a10d6771-66b4-4702-92ea-e63d390e184a" />
+### Alert Semantic Colors
 
-Continuing the analytics scroll, this view shows the stacked bar chart for stock levels by 
-category (En Stock / Stock Bajo / Agotado) and a donut chart for inventory distribution by 
-category with percentage breakdowns. Together these charts provide the rotation and composition 
-intelligence needed for strategic assortment decisions (BQ11, BQ12, QS4).
+To maintain standard UX conventions:
 
----
+- Critical → `#E74C3C`  
+- Warning → `#F39C12`  
+- Healthy → `#2ECC71`  
 
-### View 13 – Exportar Reporte
-<img width="401" height="452" alt="image" src="https://github.com/user-attachments/assets/2824fb5a-2767-47c1-931a-d30d531112f5" />
-
-A bottom sheet modal allows the user to export the current analytics period as a full PDF report 
-(with charts) or as an Excel/CSV file for accounting and external sharing. This directly 
-implements FS12 and supports tax compliance needs identified in PAS11.
+These colors allow users to quickly recognize inventory health states.
 
 ---
 
-### View 14 – Ajustes
-<img width="383" height="800" alt="image" src="https://github.com/user-attachments/assets/b4a05f36-5bb6-4db6-b6e6-8e3039b306c7" />
+## 2.2 Typography
 
-The settings screen exposes store management, team member administration, and security controls 
-under a clear grouped list pattern. Preference toggles for dark mode, notifications, and language 
-are immediately accessible. This screen anchors the governance and multi-role configuration 
-capabilities defined in FS4 and QS3.
+InventarIA uses **Inter** as its primary font due to its excellent readability and suitability for digital interfaces.
+
+| Usage | Weight | Size |
+|------|------|------|
+| Screen titles | Bold | 22–24 pt |
+| Section headers | SemiBold | 18 pt |
+| Body text | Regular | 14–16 pt |
+| Caption text | Medium | 12–13 pt |
+| KPI numbers | SemiBold | 16–18 pt |
+
+This hierarchy ensures that **key operational metrics remain visually dominant**.
+
+---
+
+## 2.3 Iconography and Visual Language
+
+The interface uses a **minimalist outline icon system** designed to maintain clarity and reduce cognitive overload.
+
+Design characteristics:
+
+- Rounded edges  
+- Consistent stroke width  
+- Simple geometric shapes  
+
+Icons are used to represent:
+
+- Inventory categories  
+- Notifications  
+- Analytics  
+- System actions  
+
+Decorative images are intentionally minimized to maintain a **data-first interface philosophy**.
+
+---
+
+## 2.4 Navigation Patterns
+
+InventarIA follows a **bottom tab navigation pattern**, enabling quick thumb-based interaction.
+
+Primary tabs include:
+
+1. Home  
+2. Inventory  
+3. Scan  
+4. Restock  
+5. Analytics  
+
+The **Scan feature is placed at the center** as a floating action button because barcode scanning is one of the most frequent operational actions.
+
+This structure allows users to access critical features within **one or two interactions**.
+
+---
+
+## 3. Native UI Prototype – Implemented Views
+
+The following screens represent the implemented native prototype of InventarIA for iOS.  
+Each view applies the design system described above, ensuring consistency in color usage, typography, and navigation behavior.
