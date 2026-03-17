@@ -540,3 +540,8 @@ Connection: `wss://api.inventaria.app/v1/ws?token=<jwt>`
 | Barcode lookup | Open Food Facts API / national DB | FS7 external catalog |
 | Cache | Redis | Session management, rate limiting |
 | Deployment | Docker + AWS ECS (or Railway) | Scalable containers (QS5) |
+
+## 21. Layered architecture diagram
+<img width="2125" height="2563" alt="inventaria_backend_architecture" src="https://github.com/user-attachments/assets/002daacc-b5fe-49b7-bc67-d06f62f2c3a5" />
+
+
