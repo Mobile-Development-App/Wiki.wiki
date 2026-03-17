@@ -2,8 +2,7 @@
  
 > Derived from UML Class Diagram + 12 Functional Scenarios + 12 Quality Scenarios  
 > Architecture: RESTful API · JWT Bearer Auth · Role-Based Access Control  
-> Base URL: `https://api.inventaria.app/v1`
- 
+
 ---
  
 ## Authentication headers
