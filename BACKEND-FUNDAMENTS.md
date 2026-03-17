@@ -542,6 +542,6 @@ Connection: `wss://api.inventaria.app/v1/ws?token=<jwt>`
 | Deployment | Docker + AWS ECS (or Railway) | Scalable containers (QS5) |
 
 ## 21. Layered architecture diagram
-<img width="2125" height="2563" alt="inventaria_backend_architecture" src="https://github.com/user-attachments/assets/002daacc-b5fe-49b7-bc67-d06f62f2c3a5" />
+<img width="1062" height="1281" alt="inventaria_backend_architecture" src="https://github.com/user-attachments/assets/002daacc-b5fe-49b7-bc67-d06f62f2c3a5" />
 
 
