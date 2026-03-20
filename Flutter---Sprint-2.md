@@ -93,8 +93,6 @@ InventarIA implements a **hybrid analytics pipeline** that combines server-side 
 
 ### 2.1 End-to-End Pipeline Diagram
 
-### 2.1 End-to-End Pipeline Diagram
-
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '18px',
