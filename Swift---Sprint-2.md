@@ -1,5 +1,3 @@
-# Business Questions
-
 # Business Questions (BQs) - Sprint 2
 
 ## Listado de Business Questions implementadas
