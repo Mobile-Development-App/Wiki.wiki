@@ -26,3 +26,4 @@
 | [[MS7]] | March 7th, 5:00 AM |
 | [[Back]] | |
 | [[Swift - Sprint 2]] | March 21th, 5:00 AM |
+| [[Flutter - Sprint 2]] | March 21th, 5:00 AM |
