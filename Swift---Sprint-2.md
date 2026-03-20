@@ -691,13 +691,11 @@ graph TD
     subgraph CLIENT["iOS Client"]
         AC["APIClient\nURLSession\nBearer + X-Store-Id"]
     end
-
     subgraph GATEWAY["Cloud Functions Entry"]
         EXPRESS["Express.js Router\nCORS, JSON parsing"]
         AUTH_MW["Auth Middleware\nverifyIdToken()"]
         ROLE_MW["Role Guard\ncheck OWNER/MANAGER/EMPLOYEE"]
     end
-
     subgraph ROUTES["Route Handlers"]
         R_AUTH["/auth"]
         R_PRODUCTS["/products"]
@@ -708,15 +706,13 @@ graph TD
         R_EXPORTS["/exports"]
         R_RESTOCK["/restock"]
     end
-
-    subgraph FIRESTORE_DB[("Firestore")]
-        C_PRODUCTS["products"]
-        C_SALES["saleRecords"]
-        C_MOVEMENTS["stockMovements"]
-        C_ALERTS["alerts"]
-        C_BATCHES["batches"]
+    subgraph FIRESTORE_DB["Firestore"]
+        C_PRODUCTS[("products")]
+        C_SALES[("saleRecords")]
+        C_MOVEMENTS[("stockMovements")]
+        C_ALERTS[("alerts")]
+        C_BATCHES[("batches")]
     end
-
     AC --> EXPRESS
     EXPRESS --> AUTH_MW
     AUTH_MW --> ROLE_MW
