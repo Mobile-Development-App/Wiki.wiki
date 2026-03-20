@@ -91,10 +91,85 @@ This section lists all fourteen Business Questions selected for Sprint 2. Each i
 
 InventarIA implements a **hybrid analytics pipeline** that combines server-side aggregation (Firebase Cloud Functions querying Firestore) with client-side reactive computation (Flutter Riverpod `AsyncNotifier`). This ensures users receive actionable insights even under degraded connectivity, while complex cross-document aggregations run efficiently on the backend when online.
 
----
-
 ### 2.1 End-to-End Pipeline Diagram
-<img width="4452" height="1520" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/ca042404-b257-4d3e-8026-138b6a22a278" />
+
+```mermaid
+flowchart LR
+    %% ───────── STYLES ─────────
+    classDef data fill:#3B82F6,stroke:#1E3A8A,color:#fff
+    classDef backend fill:#10B981,stroke:#065F46,color:#fff
+    classDef api fill:#F59E0B,stroke:#92400E,color:#fff
+    classDef network fill:#EF4444,stroke:#7F1D1D,color:#fff
+    classDef dto fill:#8B5CF6,stroke:#4C1D95,color:#fff
+    classDef repo fill:#14B8A6,stroke:#0F766E,color:#fff
+    classDef vm fill:#F97316,stroke:#9A3412,color:#fff
+    classDef ui fill:#2563EB,stroke:#1E40AF,color:#fff
+    classDef cache fill:#9CA3AF,stroke:#374151,color:#fff
+
+    %% ───────── DATA ─────────
+    subgraph DATA["1 · Data"]
+        direction TB
+        P[products] --> S[sales] --> M[movements] --> A[alerts] --> B[batches] --> E[events]
+    end
+
+    %% ───────── BACKEND ─────────
+    subgraph BACK["2 · Backend"]
+        direction TB
+        KPIs[KPIs] --> TREND[Sales Trend] --> STOCK[Stock by Cat] --> DIST[Distribution] --> EXP[Export]
+    end
+
+    %% ───────── API ─────────
+    subgraph API["3 · API"]
+        direction TB
+        D1[/dashboard/] --> D2[/sales-trend/] --> D3[/stock/] --> D4[/exports/]
+    end
+
+    %% ───────── NETWORK ─────────
+    subgraph NET["4 · Network"]
+        direction TB
+        API_S[ApiService] --> AUTH[JWT + StoreId]
+    end
+
+    %% ───────── DTO ─────────
+    subgraph DTO["5 · DTO"]
+        direction TB
+        MAP[Mapping] --> PARSE[JSON → Models]
+    end
+
+    %% ───────── REPO ─────────
+    subgraph REPO["6 · Repository"]
+        direction TB
+        INV[InventoryNotifier] --> ANA[AnalyticsNotifier] --> CTX[ContextNotifier] --> CACHE[(Cache)]
+    end
+
+    %% ───────── VM ─────────
+    subgraph VM["7 · State"]
+        direction TB
+        TS[totalSales] --> TR[trend %] --> PM[margin] --> HS[health]
+    end
+
+    %% ───────── UI ─────────
+    subgraph UI["8 · UI"]
+        direction TB
+        HOME[Home] --> CHART[Charts] --> RESTOCK[Restock]
+    end
+
+    %% ───────── FLOW ─────────
+    DATA --> BACK --> API --> NET --> DTO --> REPO --> VM --> UI
+
+    %% ───────── OFFLINE ─────────
+    CACHE --> VM
+
+    %% ───────── COLORS ─────────
+    class P,S,M,A,B,E data
+    class KPIs,TREND,STOCK,DIST,EXP backend
+    class D1,D2,D3,D4 api
+    class API_S,AUTH network
+    class MAP,PARSE dto
+    class INV,ANA,CTX repo
+    class CACHE cache
+    class TS,TR,PM,HS vm
+    class HOME,CHART,RESTOCK ui
 
 **Rationale:** Eight discrete stages enforce strict separation of concerns. Each stage has one responsibility: Firestore persists raw events, Cloud Functions aggregate, the API serialises, DTOs map field names and types, Repositories handle connectivity, Notifiers compute derived metrics, and Views render. Swapping the backend from Cloud Functions to a custom server would affect only Stages 2–3, with zero impact on Stages 5–8.
 
