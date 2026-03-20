@@ -19,7 +19,7 @@
 
 This section lists all fourteen Business Questions selected for Sprint 2. Each is classified following the course taxonomy and is traceable to precise code artifacts in the Flutter front-end (`lib/`) and the Firebase Cloud Functions back-end (`us-central1`).
 
-> **Sprint 1 Feedback Note:** No structural changes were required to the BQ definitions. BQ3 was extended with a 14-day velocity algorithm (`_recommendFromQuantity`) that estimates days until stockout from recent sales movements, increasing its actionability beyond a simple day counter.
+
 
 ---
 
@@ -91,87 +91,90 @@ This section lists all fourteen Business Questions selected for Sprint 2. Each i
 
 InventarIA implements a **hybrid analytics pipeline** that combines server-side aggregation (Firebase Cloud Functions querying Firestore) with client-side reactive computation (Flutter Riverpod `AsyncNotifier`). This ensures users receive actionable insights even under degraded connectivity, while complex cross-document aggregations run efficiently on the backend when online.
 
+The pipeline has seven stages that flow strictly left-to-right: Firestore collections are queried by Cloud Functions endpoints, consumed by `ApiService` over HTTPS with JWT + store-scoped headers, deserialized into typed domain models via `fromBackendJson()`, held and derived by three Riverpod notifiers, and finally rendered by reactive Flutter screens. Two data paths — `stock-by-category` and `category-distribution` — bypass the network entirely and are computed locally from the cached product list, guaranteeing those charts are always available regardless of connectivity.
+
 ### 2.1 End-to-End Pipeline Diagram
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
-    'fontSize': '18px',
-    'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff',
-    'lineColor': '#6B7280'
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
 }}}%%
+flowchart TD
+    classDef data     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef endpoint fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef network  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef model    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef notifier fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef state    fill:#993C1D,stroke:#712B13,color:#fff,stroke-width:2px
+    classDef ui       fill:#3B6D11,stroke:#27500A,color:#fff,stroke-width:2px
+    classDef cache    fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
+    classDef local    fill:#3C3489,stroke:#26215C,color:#fff,stroke-width:2px
 
-flowchart LR
-    %% ───────── STYLES ─────────
-    classDef data fill:#3B82F6,stroke:#1E3A8A,color:#fff,stroke-width:2px
-    classDef backend fill:#10B981,stroke:#065F46,color:#fff,stroke-width:2px
-    classDef api fill:#F59E0B,stroke:#92400E,color:#fff,stroke-width:2px
-    classDef network fill:#EF4444,stroke:#7F1D1D,color:#fff,stroke-width:2px
-    classDef dto fill:#8B5CF6,stroke:#4C1D95,color:#fff,stroke-width:2px
-    classDef repo fill:#14B8A6,stroke:#0F766E,color:#fff,stroke-width:2px
-    classDef vm fill:#F97316,stroke:#9A3412,color:#fff,stroke-width:2px
-    classDef ui fill:#2563EB,stroke:#1E40AF,color:#fff,stroke-width:2px
-    classDef cache fill:#9CA3AF,stroke:#374151,color:#fff,stroke-width:2px
-
-    subgraph DATA["1 · Data"]
-        direction TB
-        P[products] --> S[sales] --> M[movements] --> A[alerts] --> B[batches] --> E[events]
+    subgraph DATA["1 · Data Sources (Firestore — /stores/{storeId}/)"]
+        direction LR
+        P[products] ~~~ A[alerts] ~~~ M[movements] ~~~ D[dashboard] ~~~ ST[sales-trend] ~~~ SC["stock-by-cat ⚠️ local"] ~~~ CD["cat-dist ⚠️ local"]
     end
 
-    subgraph BACK["2 · Backend"]
-        direction TB
-        KPIs[KPIs] --> TREND[Sales Trend] --> STOCK[Stock by Cat] --> DIST[Distribution] --> EXP[Export]
+    subgraph ENDPOINTS["2 · REST Endpoints (Cloud Functions us-central1)"]
+        direction LR
+        E1["GET /products"] ~~~ E2["GET /alerts"] ~~~ E3["GET /analytics/dashboard"] ~~~ E4["GET /analytics/sales-trend\n?period={7d|30d|90d|1a}"] ~~~ E5["GET /inventory/movements"] ~~~ E6["GET /restock/suggestions"] ~~~ E7["POST /exports"]
     end
 
-    subgraph API["3 · API"]
-        direction TB
-        D1[/dashboard/] --> D2[/sales-trend/] --> D3[/stock/] --> D4[/exports/]
+    subgraph NET["3 · Network Layer (ApiService singleton)"]
+        direction LR
+        AS["HTTP GET/POST/PATCH/DELETE\n15s timeout · ApiException"] ~~~ JWT["Authorization: Bearer idToken\nX-Store-Id: storeId\nContent-Type: application/json"]
     end
 
-    subgraph NET["4 · Network"]
-        direction TB
-        API_S[ApiService] --> AUTH[JWT + StoreId]
+    subgraph MODELS["4 · Domain Models — fromBackendJson()"]
+        direction LR
+        MP["Product\nstockStatus · profitMargin"] ~~~ MA["InventoryAlert\ntype · priority"] ~~~ MS["SalesDataPoint\ndate · sales · orders"] ~~~ MK["DashboardStats\nKPI snapshot"] ~~~ ML["StockLevelData\nin/low/out"] ~~~ MC["CategoryDistribution\ncount · %"]
     end
 
-    subgraph DTO["5 · DTO"]
-        direction TB
-        MAP[Mapping] --> PARSE[JSON → Models]
+    subgraph NOTIFIERS["5 · Riverpod Notifiers (AsyncNotifier / Notifier)"]
+        direction LR
+        INV["InventoryNotifier\nproducts · alerts · CRUD\ndashboardStats · MockData fallback"] ~~~ ANA["AnalyticsNotifier\nsalesData · salesTrend%\nstockLevels local · MockData fallback"] ~~~ CTX["ContextNotifier\nHealthScore 0–100\ninsights · greeting\nwatches inventoryProvider"]
+        CACHE[("SharedPrefs\ntoken · audit log")]
     end
 
-    subgraph REPO["6 · Repository"]
-        direction TB
-        INV[InventoryNotifier] --> ANA[AnalyticsNotifier] --> CTX[ContextNotifier] --> CACHE[(Cache)]
+    subgraph STATE["6 · Derived State"]
+        direction LR
+        TS["totalSales · avg · orders"] ~~~ TR["salesTrend %\nhalf-period diff"] ~~~ SV["stockValue · costValue\nprofitMargin"] ~~~ HS["HealthScore 0–100\nweighted penalty"] ~~~ IN["insights\nurgent/warning/info/positive"] ~~~ DK["dashboardStats\ntotalProducts · lowStock · outOfStock"]
     end
 
-    subgraph VM["7 · State"]
-        direction TB
-        TS[totalSales] --> TR[trend %] --> PM[margin] --> HS[health]
+    subgraph UI["7 · Flutter Screens (ConsumerWidget)"]
+        direction LR
+        HOME["HomeScreen\nHealthScore · insights · KPIs"] ~~~ ANALYTICS["AnalyticsScreen\nLineChart · BarChart · PieChart"] ~~~ PRODUCTS["ProductsScreen\nlist · filter · CRUD"] ~~~ RESTOCK["RestockScreen\nsuggestions · expiring"] ~~~ NOTIF["NotificationsScreen\nalerts · mark-read"] ~~~ SETTINGS["SettingsScreen\nprofile · export · logout"] ~~~ SCAN["ScanScreen\nML Kit / HID keyboard"]
     end
 
-    subgraph UI["8 · UI"]
-        direction TB
-        HOME[Home] --> CHART[Charts] --> RESTOCK[Restock]
-    end
+    DATA      --> ENDPOINTS
+    ENDPOINTS --> NET
+    NET       --> MODELS
+    MODELS    --> NOTIFIERS
+    CACHE     --> NOTIFIERS
+    NOTIFIERS --> STATE
+    STATE     --> UI
 
-    DATA --> BACK --> API --> NET --> DTO --> REPO --> VM --> UI
-    CACHE --> VM
-
-    class P,S,M,A,B,E data
-    class KPIs,TREND,STOCK,DIST,EXP backend
-    class D1,D2,D3,D4 api
-    class API_S,AUTH network
-    class MAP,PARSE dto
-    class INV,ANA,CTX repo
+    class P,A,M,D,ST data
+    class SC,CD local
+    class E1,E2,E3,E4,E5,E6,E7 endpoint
+    class AS,JWT network
+    class MP,MA,MS,MK,ML,MC model
+    class INV,ANA,CTX notifier
     class CACHE cache
-    class TS,TR,PM,HS vm
-    class HOME,CHART,RESTOCK ui
+    class TS,TR,SV,HS,IN,DK state
+    class HOME,ANALYTICS,PRODUCTS,RESTOCK,NOTIF,SETTINGS,SCAN ui
 ```
+
+> **⚠️ Local-only note:** `/analytics/stock-by-category` and `/analytics/category-distribution` exist in `api_constants.dart` but currently return `404` from the backend. Both datasets are therefore computed entirely client-side inside `AnalyticsNotifier._buildStockLevelData(products)` and `_buildCategoryDistribution(products)` by iterating the locally-cached product list. This means stock-level and category charts are always available regardless of connectivity, at the cost of backend-level cross-store aggregation.
+
+---
 
 ### 2.2 Stage Descriptions
 
 #### Stage 1 — Data Sources (Firestore)
 
-All data is stored in collections scoped to `/stores/{storeId}/`, enforcing multi-tenant isolation at the database level.
+All data is stored in collections scoped to `/stores/{storeId}/`, enforcing multi-tenant isolation at the database level. Every Firestore query on the backend is filtered by the `storeId` extracted from the `X-Store-Id` request header, which is injected by `ApiService` on every authenticated call.
 
 | Collection | Key Analytics Fields |
 |------------|---------------------|
@@ -186,14 +189,16 @@ All data is stored in collections scoped to `/stores/{storeId}/`, enforcing mult
 
 #### Stage 2 — Backend Aggregation (Cloud Functions)
 
+All endpoints are hosted at `https://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api`. The `/analytics/dashboard` and `/analytics/sales-trend` endpoints are the two that are reliably consumed by the Flutter client. The stock-by-category and category-distribution endpoints are declared but currently non-functional, hence the client-side fallback described above.
+
 | Endpoint | Computation | Output |
 |----------|-------------|--------|
-| `/analytics/dashboard` | `COUNT(products)`, `COUNT(currentStock <= minStock)`, `SUM(currentStock × costPrice)`, `COUNT(expiringSoon)` | `DashboardStats` |
-| `/analytics/sales-trend?period=<7d\|30d\|90d\|1a>` | Group `saleRecords` by calendar day, `SUM(totalAmount)`, `COUNT(*)` | `[SalesDataPoint]` |
-| `/analytics/stock-by-category` | Group `products` by `categoryId`, count by `StockStatus` | `[StockLevelData]` |
-| `/analytics/product-trend/:id` | Linear regression on `stockMovements` last 30 days; compute slope and direction | `ProductTrendData` |
-| `/inventory/movements?productId=<id>` | Filter `stockMovements` for product, sort by `createdAt` | `[InventoryMovement]` ← BQ3 |
-| `/exports` | Build structured PDF/CSV, upload to Firebase Storage | Download URL |
+| `GET /analytics/dashboard` | `COUNT(products)`, `COUNT(currentStock <= minStock)`, `SUM(currentStock × costPrice)`, `COUNT(expiringSoon)` | `DashboardStats` |
+| `GET /analytics/sales-trend?period=<7d\|30d\|90d\|1a>` | Group `saleRecords` by calendar day, `SUM(totalAmount)`, `COUNT(*)` | `[SalesDataPoint]` |
+| `GET /analytics/stock-by-category` | Group `products` by `categoryId`, count by `StockStatus` — **404 currently** | `[StockLevelData]` |
+| `GET /analytics/product-trend/:id` | Linear regression on `stockMovements` last 30 days; compute slope and direction | `ProductTrendData` |
+| `GET /inventory/movements?productId=<id>` | Filter `stockMovements` for product, sort by `createdAt` | `[InventoryMovement]` ← BQ3 |
+| `POST /exports` | Build structured PDF/CSV, upload to Firebase Storage | Download URL |
 
 ---
 
@@ -202,28 +207,35 @@ All data is stored in collections scoped to `/stores/{storeId}/`, enforcing mult
 ```
 Base URL: https://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api
 
+GET  /products
+GET  /alerts
 GET  /analytics/dashboard
 GET  /analytics/sales-trend?period={7d|30d|90d|1a}
-GET  /analytics/stock-by-category
-GET  /analytics/product-trend/:productId       ← product trend (Luis)
-GET  /inventory/movements?productId={id}       ← BQ3 restock latency
-POST /ai/chat { messages, context }            ← AI assistant (Luis)
+GET  /analytics/product-trend/:productId        ← per-product trend (Luis)
+GET  /inventory/movements?productId={id}        ← BQ3 restock latency
+GET  /restock/suggestions
+POST /inventory/movements                       ← record SALE / RESTOCK
+POST /ai/chat { messages, context }             ← AI assistant (Luis)
 POST /exports { format, dateRange }
+PATCH /products/{id}
+DELETE /products/{id}
 ```
 
 ---
 
 #### Stage 4 — Flutter Network Layer (`ApiService`)
 
-| Verb | Timeout | Logging |
-|------|---------|---------|
+`ApiService` is a singleton (`ApiService.shared`) implemented in `lib/services/api_service.dart`. It wraps the `http` package with a uniform interface, injects authentication headers on every call, and handles JSON decoding and error mapping centrally via `ApiException`.
+
+| Verb | Timeout | Log emitted |
+|------|---------|-------------|
 | GET | 15 s | `[API] GET <uri>` → `[API] <status> <uri>` |
 | POST | 15 s | `[API] POST <uri>` |
 | PATCH | 15 s | `[API] PATCH <uri>` |
 | DELETE | 15 s | `[API] DELETE <uri>` |
 | `getExternal()` | 8 s | `[API] GET (external) <url>` — no auth headers |
 
-Every authenticated call injects:
+Every authenticated call injects three headers:
 
 ```
 Authorization: Bearer <Firebase ID Token>
@@ -231,9 +243,19 @@ X-Store-Id:    <storeId>
 Content-Type:  application/json
 ```
 
+`ApiService.parseDate(dynamic val)` resolves three timestamp formats emitted by Firestore and the backend:
+
+```dart
+if (val is String) -> DateTime.tryParse(val)
+if (val is int)    -> DateTime.fromMillisecondsSinceEpoch(val)
+if (val is Map)    -> val['_seconds'] * 1000 -> fromMillisecondsSinceEpoch
+```
+
 ---
 
 #### Stage 5 — DTO Mapping (`Product.fromBackendJson`)
+
+The backend schema uses different field names and types from the domain model. `fromBackendJson()` performs all transformations at the boundary, keeping the rest of the codebase free of backend-specific knowledge.
 
 | Backend Field | Domain Field | Transformation |
 |---------------|-------------|----------------|
@@ -242,36 +264,41 @@ Content-Type:  application/json
 | `isDeleted: Bool?` | `isActive: bool` | Inverted: `!(isDeleted ?? false)` |
 | `imageUrl: String?` | `imageURL: String?` | Case normalised |
 | `categoryId: String?` | `category: ProductCategory` | `ProductCategory.fromCategoryId()` — keyword matching with fallback to `other` |
-| `createdAt / timestamp / date` | `lastUpdated: DateTime` | `ApiService.parseDate()` — handles ISO String, int epoch ms, and `{_seconds, _nanoseconds}` Firestore map |
+| `createdAt / timestamp / date` | `lastUpdated: DateTime` | `ApiService.parseDate()` — handles ISO String, int epoch ms, and Firestore `{_seconds, _nanoseconds}` map |
+
+`_extractList(dynamic data)` in each notifier attempts the following keys in order before returning an empty list: `data`, `products`, `alerts`, `items`, `results`, `records` — accommodating variability in the backend envelope format.
 
 ---
 
-#### Stage 6 — Repository + Fallback (`InventoryNotifier`)
+#### Stage 6 — Notifiers + Fallback Strategy
 
-`InventoryNotifier._loadAll()` implements a parallel **API-first with local fallback** strategy:
+`InventoryNotifier._loadAll()` fires three requests in parallel using `Future.wait`, minimising initial load time:
 
 ```dart
-_loadAll() {
-  Future.wait([
-    _fetchProducts(),    // GET /products
-    _fetchAlerts(),      // GET /alerts
-    _fetchDashboard(),   // GET /analytics/dashboard
-  ])
-}
+Future.wait([
+  _fetchProducts(),    // GET /products
+  _fetchAlerts(),      // GET /alerts
+  _fetchDashboard(),   // GET /analytics/dashboard
+])
+```
 
+Every fetcher follows the same **API-first, MockData fallback** pattern:
+
+```dart
 _fetchProducts() {
   try {
-    data = await _api.get(kProducts)
-    // tries keys: products, data, items, results, records
-    return data.map((j) => Product.fromBackendJson(j)).toList();
+    final data = await _api.get(kProducts);
+    return _extractList(data)
+        .map((j) => Product.fromBackendJson(j as Map<String, dynamic>))
+        .toList();
   } catch (e) {
-    debugPrint('[Inventory] FALLBACK — fetchProducts failed: $e')
+    debugPrint('[Inventory] FALLBACK — fetchProducts failed: $e');
     return MockData.products;
   }
 }
 ```
 
-`PersistenceService` appends `AuditEvent` records locally on every write — providing an audit trail even when Firestore is unreachable.
+`PersistenceService` appends `AuditEvent` records locally on every write (`addProduct`, `updateProduct`, `restockProduct`, `recordSale`, `deleteProduct`) — providing an audit trail and optimistic-update history even when Firestore is unreachable.
 
 ---
 
@@ -279,14 +306,14 @@ _fetchProducts() {
 
 **`AnalyticsState`** (computed from `salesData: List<SalesDataPoint>`):
 
-| Property | Formula | Dart |
-|----------|---------|------|
+| Property | Formula | Dart implementation |
+|----------|---------|---------------------|
 | `totalSales` | `Σ p.sales` | `salesData.fold(0.0, (s, p) => s + p.sales)` |
 | `averageDailySales` | `totalSales / n` | `salesData.isEmpty ? 0.0 : totalSales / salesData.length` |
 | `salesTrend` | `(Σ secondHalf − Σ firstHalf) / Σ firstHalf × 100` | `mid = salesData.length ~/ 2` |
 | `totalOrders` | `Σ p.orders` | `salesData.fold(0, (s, p) => s + p.orders)` |
 
-**`HealthScore.compute()`** — weighted penalty model:
+**`HealthScore.compute()`** — weighted penalty model in `lib/providers/context_provider.dart`:
 
 ```dart
 penalty = (outOfStock / total) * 40     // out-of-stock dominates
@@ -302,10 +329,10 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 | >= 85 | Excelente | `0xFF30D158` |
 | >= 65 | Bueno | `0xFF34C759` |
 | >= 45 | Regular | `0xFFFF9F0A` |
-| >= 20 | Critico | `0xFFFF443A` |
-| < 20 | Alerta Maxima | `0xFFFF2D55` |
+| >= 20 | Crítico | `0xFFFF453A` |
+| < 20 | Alerta Máxima | `0xFFFF2D55` |
 
-**`Product`** — pure computed properties (no storage, no API call):
+**`Product`** — pure computed properties (no storage, no API call), defined in `lib/models/product.dart`:
 
 | Property | Formula |
 |----------|---------|
@@ -317,12 +344,12 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 
 ---
 
-#### Stage 8 — Flutter Views
+#### Stage 8 — Flutter Screens
 
 | Screen | Provider(s) Watched | Visualisation |
 |--------|---------------------|---------------|
 | `HomeScreen` | `contextProvider`, `inventoryProvider` | `HealthScore` ring (`CustomPainter` arc), context banner, sorted insight cards, expiring timeline, stats grid (4 `StatCard` widgets) |
-| `AnalyticsScreen` | `analyticsProvider` | `fl_chart` `LineChart` (sales trend), `BarChart` (stock by category), `PieChart` (category distribution with 10-colour palette) |
+| `AnalyticsScreen` | `inventoryProvider` | `fl_chart` `LineChart` (sales trend computed locally), `BarChart` (stock by category, local), `PieChart` (category distribution, local — 10-colour palette) |
 | `RestockScreen` | `inventoryProvider` | Priority-ordered list sorted by `quantity` ascending, suggested quantities, expiring-products countdown section |
 | `NotificationsScreen` | `inventoryProvider` | Alerts grouped CRITICAL → WARNING → INFO, unread badge counts |
 | `ProductsScreen` | `inventoryProvider`, `trendProvider` (family) | Product list with `StockStatus` chips, `profitMargin` badge, lazy-loaded `ProductTrendBadge` |
@@ -336,26 +363,55 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 
 ### 2.3 Offline Analytics Fallback
 
-```
-User opens AnalyticsScreen
-         |
-         v
-analyticsProvider.build()
-  ref.watch(inventoryProvider)   <- reactive: auto-rebuilds on product change
-         |
-         v
-_buildStockLevelData(products)        <- local computation, always available
-_buildCategoryDistribution(products)  <- local computation, always available
-_fetchSalesTrend(range)               <- API call
-         |
-   200 OK|  failure / empty
-         |       +---> MockData.generateSalesData(days: range.days)
-         |              debugPrint('[Analytics] FALLBACK')
-         v
-AnalyticsState -> fl_chart renders with available data
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TD
+    classDef start    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef local    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef remote   fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef fallback fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef output   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+
+    OPEN["User opens AnalyticsScreen"]
+    BUILD["analyticsProvider.build()\nref.watch(inventoryProvider)\n← reactive: auto-rebuilds on every product change"]
+
+    subgraph LOCAL["Always available — computed from local product cache"]
+        direction LR
+        LOCAL_STOCK["_buildStockLevelData(products)\ngroup by category.label\ncount inStock / lowStock / outOfStock"] ~~~ LOCAL_CAT["_buildCategoryDistribution(products)\ncount per category.label\npercentage = count / total × 100\nsorted desc by count"]
+    end
+
+    FETCH["_fetchSalesTrend(range)\nGET /analytics/sales-trend?period=range"]
+    DEC{"API response?"}
+    OK["200 OK\nparse SalesDataPoint list\ntries keys: data/items/results/sales/trends/records"]
+    FAIL["failure / empty list\ndebugPrint('[Analytics] FALLBACK')"]
+    MOCK["MockData.generateSalesData(days: range.days)"]
+    STATE["AnalyticsState built\nsalesData · stockLevelData · categoryDistribution"]
+
+    subgraph CHARTS["fl_chart renders"]
+        direction LR
+        CH1["LineChart\nsales trend · Y-axis in M"] ~~~ CH2["BarChart\nstock by category\n3 bars: green/amber/red"] ~~~ CH3["PieChart\ncategory distribution\n10-colour palette · centerSpaceRadius 40"]
+    end
+
+    OPEN --> BUILD
+    BUILD --> LOCAL
+    BUILD --> FETCH
+    FETCH --> DEC
+    DEC -->|"success"| OK --> STATE
+    DEC -->|"failure"| FAIL --> MOCK --> STATE
+    LOCAL --> STATE
+    STATE --> CHARTS
+
+    class OPEN,BUILD start
+    class LOCAL_STOCK,LOCAL_CAT local
+    class FETCH,OK remote
+    class FAIL,MOCK fallback
+    class STATE,CH1,CH2,CH3 output
 ```
 
-Stock-level and category-distribution charts are computed entirely from the locally-cached product list, ensuring they are always renderable regardless of connectivity. Only the sales-trend chart requires a backend call, and it degrades gracefully to mock data with a labelled terminal log.
+Stock-level and category-distribution charts are computed entirely from the locally-cached product list, ensuring they are always renderable regardless of connectivity. Only the sales-trend chart requires a backend call, and it degrades gracefully to `MockData.generateSalesData()` with a labelled `[FALLBACK]` terminal log.
 
 ---
 
@@ -363,19 +419,19 @@ Stock-level and category-distribution charts are computed entirely from the loca
 
 | Business Question | Primary Collections | Secondary |
 |-------------------|---------------------|-----------|
-| BQ1 — API latency | `appEvents` (debugPrint telemetry) | — |
-| BQ2 — Crash screens | `appEvents` (`[FALLBACK]` logs) | — |
+| BQ1 — API latency | `debugPrint` telemetry (`[API]` logs) | — |
+| BQ2 — Crash screens | `[FALLBACK]` logs from notifier catch blocks | — |
 | BQ3 — Restock delay | `alerts`, `stockMovements` | `products` |
 | BQ4 — Expiry actions | `alerts`, `saleRecords` | `batches` |
-| BQ5 — Peak screens | `appEvents` | `alerts` |
+| BQ5 — Peak screens | `AuditEvent` tab-navigation entries | `alerts` |
 | BQ6 — Manual corrections | `stockMovements` (ADJUST) | `AuditEvent` local |
-| BQ7 — Scan vs manual | `products` (barcode field) | `stockMovements` |
-| BQ8 — Feature usage | `appEvents` | — |
+| BQ7 — Scan vs manual | `products` (`barcode` field non-empty) | `stockMovements` |
+| BQ8 — Feature usage | `AuditEvent` tab-navigation entries | — |
 | BQ9 — Stockout reduction | `alerts` (OUT_OF_STOCK) | `stockMovements` (RESTOCK) |
-| BQ10 — Pain points | `AuditEvent` local | `appEvents` |
-| BQ11 — Supplier trends | `products` (aggregated by category) | — |
+| BQ10 — Pain points | `AuditEvent` local | `[FALLBACK]` logs |
+| BQ11 — Supplier trends | `products` (aggregated by `category.label`) | — |
 | BQ12 — Restock velocity | `stockMovements` (RESTOCK) | `products` |
-| BQ13 — Workflow dropout | `appEvents` (funnel timestamps) | `stockMovements` |
+| BQ13 — Workflow dropout | `AuditEvent` funnel timestamps | `stockMovements` |
 | BQ14 — Auto-corrections | `stockMovements` (ADJUST frequency) | `AuditEvent` |
 
 ---
@@ -390,167 +446,197 @@ InventarIA adopts a **layered MVVM architecture** with strict unidirectional dep
 
 ### 3.1 System Context Diagram
 
-```
-                    +-----------------------------------------------------------+
-                    |                  Flutter Application                       |
-                    |                                                             |
-  Store Owner       |  +------------------+  ref.watch()  +---------------+     |
-  Employee      --->|  |  Views           | ------------> |  Notifiers    |     |
-                    |  |  (Screens +      |               |  (Async-      |     |
-                    |  |   Widgets)       | <------------ |   Notifier)   |     |
-                    |  +------------------+  AsyncData/   +-------+-------+     |
-                    |                        Loading/Error        |              |
-                    |                                    +--------+-----------+  |
-                    |                                    |  Infrastructure    |  |
-                    |                                    |  ApiService        |  |
-                    |                                    |  PersistenceService|  |
-                    |                                    +--------+-----------+  |
-                    +--------------------------------------------------+---------+
-                                                                       | HTTPS / Bearer JWT / X-Store-Id
-                                                        +--------------+------------------+
-                                                        |       Firebase Platform          |
-                                                        |  Firebase Auth                   |
-                                                        |  Cloud Functions (Express)       |
-                                                        |  Cloud Firestore                 |
-                                                        |  Firebase Storage                |
-                                                        +--------------+------------------+
-                                                                       |
-                                                        +--------------+------------------+
-                                                        |       External Services          |
-                                                        |  Open Food Facts API             |
-                                                        |  google_mlkit_barcode_scanning   |
-                                                        |  LLM API (AI Assistant — Luis)   |
-                                                        +----------------------------------+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TB
+    classDef actor    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef flutter  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef firebase fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef external fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+
+    OWNER["Store Owner / Employee"]
+
+    subgraph APP["Flutter Application"]
+        direction LR
+        VIEWS["Views\n(Screens + Widgets)\nConsumerWidget"]
+        NOTIFIERS_B["Notifiers\n(AsyncNotifier / Notifier)\nstate = AsyncData(fn(current))"]
+        INFRA["Infrastructure\nApiService · PersistenceService"]
+        VIEWS -->|"ref.watch(provider)"| NOTIFIERS_B
+        NOTIFIERS_B -->|"AsyncData / AsyncLoading / AsyncError"| VIEWS
+        NOTIFIERS_B --> INFRA
+    end
+
+    subgraph FIREBASE["Firebase Platform"]
+        direction LR
+        AUTH_F["Firebase Auth\nJWT issuance · refresh"] ~~~ CF["Cloud Functions\nExpress.js · us-central1"] ~~~ FS["Cloud Firestore\n/stores/{storeId}/"] ~~~ STORAGE["Firebase Storage\nPDF / CSV exports"]
+    end
+
+    subgraph EXTERNAL["External Services"]
+        direction LR
+        OFF["Open Food Facts API\nbarcode → product_name, brands, image"] ~~~ MLKIT["google_mlkit_barcode_scanning\non-device · 7 symbologies"] ~~~ LLM["LLM API\nAI Assistant — Luis"]
+    end
+
+    OWNER -->|"tap / input"| VIEWS
+    INFRA -->|"HTTPS · Bearer JWT · X-Store-Id"| FIREBASE
+    INFRA -.->|"getExternal() · 8s · no auth"| OFF
+    INFRA -.->|"on-device ML · no network"| MLKIT
+    INFRA -.->|"POST /ai/chat"| LLM
+
+    class OWNER actor
+    class VIEWS,NOTIFIERS_B,INFRA flutter
+    class AUTH_F,CF,FS,STORAGE firebase
+    class OFF,MLKIT,LLM external
 ```
 
-**Rationale:** Firebase was selected as the unified backend platform for three reasons: (1) Firebase Auth provides production-grade JWT issuance and automatic refresh with zero custom implementation; (2) Cloud Firestore's document model maps naturally to the store-scoped multi-tenant data structure (`/stores/{storeId}/`); (3) Cloud Functions auto-scale with demand, eliminating DevOps overhead for the team. The trade-off of vendor lock-in is acceptable for the project scope and timeline.
+**Rationale:** Firebase was selected as the unified backend platform for three reasons: (1) Firebase Auth provides production-grade JWT issuance and silent token refresh with zero custom implementation; (2) Cloud Firestore's document model maps naturally to the store-scoped multi-tenant data structure (`/stores/{storeId}/`); (3) Cloud Functions auto-scale with demand, eliminating DevOps overhead for the team. The trade-off of vendor lock-in is acceptable for the project scope and timeline.
 
 ---
 
 ### 3.2 Layered Architecture Diagram
 
-```
-+-----------------------------------------------------------------------------------+
-|                             PRESENTATION LAYER                                     |
-|  LoginScreen  SignUpScreen  HomeScreen  ProductsScreen  ScanScreen                 |
-|  RestockScreen  AnalyticsScreen  NotificationsScreen  SettingsScreen               |
-|  AIAssistantScreen                                                                 |
-|  ConsumerWidget -> ref.watch(provider) -> rebuild only on changed state slice      |
-+-----------------------------------------+-----------------------------------------+
-                                          | ref.read(notifier).action()
-                                          v
-+-----------------------------------------------------------------------------------+
-|                           BUSINESS LOGIC LAYER                                     |
-|  AuthNotifier       InventoryNotifier     AnalyticsNotifier                        |
-|  ContextNotifier    StoreNotifier         RestockLatencyProvider                   |
-|  SettingsNotifier   AIAssistantNotifier   TrendNotifier                            |
-|  AsyncNotifier<State> -> state = AsyncData(fn(current))                            |
-|  @immutable state objects with copyWith() — zero mutable shared state              |
-+-------------------+-------------------------------------+--------------------------+
-                    | fromBackendJson() / toBackendJson() | computed properties
-                    v                                     v
-+-------------------------------+      +------------------------------------------+
-|         MODEL LAYER           |      |          INFRASTRUCTURE LAYER             |
-|  lib/models/                  |      |  ApiService (HTTP singleton)              |
-|  Product · User               |      |    Bearer + X-Store-Id                   |
-|  InventoryAlert               |      |    15 s / 8 s timeouts                   |
-|  InventoryMovement            |      |  PersistenceService                       |
-|  AnalyticsData                |      |    SharedPreferences + JSON              |
-|  AuditEvent                   |      |    AuditEvent local log                  |
-|  DashboardStats               |      |  OpenFoodFactsService                    |
-|  ProductTrendData             |      |  google_mlkit_barcode_scanning            |
-|  AIConversationMessage        |      |  LLMService (AI Assistant)               |
-+-------------------------------+      +------------------+-----------------------+
-                                                          | HTTPS + JWT
-                                                          v
-                                       +------------------+-----------------------+
-                                       |        FIREBASE PLATFORM                 |
-                                       |  Auth · Cloud Functions                  |
-                                       |  Firestore · Storage                     |
-                                       +------------------------------------------+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TB
+    classDef presentation fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef business     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef model        fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef infra        fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef backend      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+
+    subgraph PRES["Presentation Layer — ConsumerWidget · ref.watch(provider)"]
+        direction LR
+        S1["LoginScreen"] ~~~ S2["SignUpScreen"] ~~~ S3["HomeScreen"] ~~~ S4["ProductsScreen"] ~~~ S5["ScanScreen"] ~~~ S6["RestockScreen"] ~~~ S7["AnalyticsScreen"] ~~~ S8["NotificationsScreen"] ~~~ S9["SettingsScreen"] ~~~ S10["AIAssistantScreen"]
+    end
+
+    subgraph BIZ["Business Logic Layer — AsyncNotifier · state = AsyncData(fn(current))"]
+        direction LR
+        N1["AuthNotifier"] ~~~ N2["InventoryNotifier"] ~~~ N3["AnalyticsNotifier"] ~~~ N4["ContextNotifier"] ~~~ N5["StoreNotifier"] ~~~ N6["RestockLatencyProvider"] ~~~ N7["SettingsNotifier"] ~~~ N8["AIAssistantNotifier"] ~~~ N9["TrendNotifier"]
+    end
+
+    subgraph MOD["Model Layer — lib/models/ · fromBackendJson() · toBackendJson()"]
+        direction LR
+        M1["Product · User · InventoryAlert"] ~~~ M2["InventoryMovement · AnalyticsData"] ~~~ M3["AuditEvent · DashboardStats"] ~~~ M4["ProductTrendData · AIConversationMessage"]
+    end
+
+    subgraph INFRA_L["Infrastructure Layer"]
+        direction LR
+        I1["ApiService\nBearer JWT · 15s/8s timeout\nsingleton"] ~~~ I2["PersistenceService\nSharedPrefs · AuditEvent log\nsingleton"] ~~~ I3["OpenFoodFactsService\ngetExternal() · no auth"] ~~~ I4["LLMService\nPOST /ai/chat"]
+    end
+
+    subgraph BACK["Firebase Platform"]
+        direction LR
+        B1["Firebase Auth"] ~~~ B2["Cloud Functions (Express)"] ~~~ B3["Cloud Firestore"] ~~~ B4["Firebase Storage"]
+    end
+
+    PRES    -->|"ref.watch / ref.read.notifier.action()"| BIZ
+    BIZ     -->|"fromBackendJson · toBackendJson"| MOD
+    BIZ     --> INFRA_L
+    INFRA_L -->|"HTTPS + JWT"| BACK
+
+    class S1,S2,S3,S4,S5,S6,S7,S8,S9,S10 presentation
+    class N1,N2,N3,N4,N5,N6,N7,N8,N9 business
+    class M1,M2,M3,M4 model
+    class I1,I2,I3,I4 infra
+    class B1,B2,B3,B4 backend
 ```
 
-**Rationale:** The four-layer architecture enforces **unidirectional dependency flow** — no layer may skip a level. A View never calls `ApiService` directly. This constraint prevents spaghetti dependencies and ensures that replacing `ApiService` with a test double requires changes only in the Infrastructure layer.
+**Rationale:** The four-layer architecture enforces **unidirectional dependency flow** — no layer may skip a level. A View never calls `ApiService` directly. This constraint prevents spaghetti dependencies and ensures that replacing `ApiService` with a test double requires changes only in the Infrastructure layer, with no modifications to any Notifier or Screen.
 
 ---
 
 ### 3.3 MVVM Pattern
 
-```
-+-----------------------------------------------------------------------------------+
-|                                    VIEW                                            |
-|  HomeScreen (ConsumerStatefulWidget)                                               |
-|                                                                                    |
-|  final ctx = ref.watch(contextProvider)      <- rebuilds on ContextState change   |
-|  final inv = ref.watch(inventoryProvider)    <- rebuilds on InventoryState change |
-|  ref.read(inventoryProvider.notifier).addProduct(p)  <- action dispatch           |
-+------------------------------+----------------------------------------------------+
-                               | observe (ref.watch) / dispatch (ref.read.notifier)
-                               v
-+-----------------------------------------------------------------------------------+
-|                              VIEWMODEL (Notifier)                                  |
-|  class InventoryNotifier extends AsyncNotifier<InventoryState>                    |
-|                                                                                    |
-|    build() -> Future.wait([_fetchProducts, _fetchAlerts, _fetchDashboard])        |
-|    addProduct(p) -> try POST /products -> catch fallback -> _update(fn)           |
-|    restockNeeded -> products.where(qty <= minStock).sortedBy(qty asc)             |
-|    _generateAlerts(product, current) -> dedup -> insert at index 0               |
-|    _logAudit(action, entity, id, name, details) -> PersistenceService            |
-|    _update(fn) -> state = AsyncData(fn(state.value!))                            |
-+------------------------------+----------------------------------------------------+
-                               | fromBackendJson() / toBackendJson()
-                               v
-+-----------------------------------------------------------------------------------+
-|                                   MODEL                                            |
-|  Product.fromBackendJson(json)   -> field mapping + type conversion               |
-|  Product.toBackendJson()         -> serialisation for writes                      |
-|  Product.profitMargin            -> (salePrice - costPrice) / costPrice * 100     |
-|  Product.stockStatus             -> derived from quantity vs minStock             |
-|  Product.isExpiringSoon          -> 0 < remaining.inDays <= 30                   |
-+-----------------------------------------------------------------------------------+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TB
+    classDef view      fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef viewmodel fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef modelc    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+
+    subgraph VIEW["View — HomeScreen (ConsumerStatefulWidget)"]
+        direction LR
+        V1["ref.watch(contextProvider)\n→ rebuilds on ContextState change"] ~~~ V2["ref.watch(inventoryProvider)\n→ rebuilds on InventoryState change"] ~~~ V3["ref.read(inventoryProvider.notifier)\n.addProduct(p) — action dispatch"]
+    end
+
+    subgraph VM["ViewModel — InventoryNotifier (AsyncNotifier<InventoryState>)"]
+        direction LR
+        VM1["build()\nFuture.wait([fetchProducts,\nfetchAlerts, fetchDashboard])"] ~~~ VM2["addProduct(p)\ntry POST /products\ncatch → fallback → _update(fn)"] ~~~ VM3["restockNeeded\nproducts.where(qty ≤ minStock)\n.sortedBy(qty asc)"] ~~~ VM4["_generateAlerts(product)\ndedup by productId+type+!isRead\ninsert at index 0"] ~~~ VM5["_logAudit(action, entity)\n→ PersistenceService\nAuditEvent appended locally"] ~~~ VM6["_update(fn)\nstate = AsyncData\n(fn(state.value!))"]
+    end
+
+    subgraph MODEL["Model — Product (lib/models/product.dart)"]
+        direction LR
+        M1["fromBackendJson(json)\nfield mapping + type conversion\nsellingPrice → salePrice\ncurrentStock → quantity"] ~~~ M2["toBackendJson()\nserialisation for POST/PATCH"] ~~~ M3["profitMargin\n(salePrice - costPrice)\n/ costPrice × 100"] ~~~ M4["stockStatus\nquantity ≤ 0 → outOfStock\nquantity ≤ minStock → lowStock\nelse → inStock"] ~~~ M5["isExpiringSoon\n0 < remaining.inDays ≤ 30"]
+    end
+
+    VIEW  -->|"observe (ref.watch)"| VM
+    VIEW  -->|"dispatch (ref.read.notifier)"| VM
+    VM    -->|"fromBackendJson / toBackendJson"| MODEL
+    MODEL -->|"computed properties"| VM
+
+    class V1,V2,V3 view
+    class VM1,VM2,VM3,VM4,VM5,VM6 viewmodel
+    class M1,M2,M3,M4,M5 modelc
 ```
 
-**Rationale:** Riverpod `AsyncNotifier` was selected over `ChangeNotifier` and `Bloc` because `ref.watch()` creates an explicit declarative dependency graph, `AsyncData / AsyncLoading / AsyncError` are handled declaratively with `.when()` at the View layer, and `ProviderScope(overrides: [...])` enables dependency injection for testing without modifying any Notifier code.
+**Rationale:** Riverpod `AsyncNotifier` was selected over `ChangeNotifier` and `Bloc` because `ref.watch()` creates an explicit declarative dependency graph, `AsyncData / AsyncLoading / AsyncError` are handled declaratively with `.when()` at the View layer, and `ProviderScope(overrides: [...])` enables full dependency injection for testing without modifying any Notifier code.
 
 ---
 
 ### 3.4 Authentication Flow
 
-```
-                             LOGIN
-─────────────────────────────────────────────────────────────────────────────
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280',
+    'actorTextColor': '#ffffff', 'actorBkg': '#185FA5',
+    'actorBorder': '#0C447C', 'labelTextColor': '#ffffff',
+    'noteBkgColor': '#0F6E56', 'noteTextColor': '#ffffff',
+    'activationBkgColor': '#534AB7', 'activationBorderColor': '#3C3489',
+    'signalColor': '#6B7280', 'signalTextColor': '#ffffff',
+    'sequenceNumberColor': '#ffffff'
+}}}%%
+sequenceDiagram
+    autonumber
+    actor User
+    participant App as Flutter App
+    participant FB as Firebase Auth
+    participant CF as Cloud Functions
+    participant SP as SharedPreferences
 
-Step 1:  FirebaseAuth.signInWithEmailAndPassword(email, password)
-                |  -> fbUser (FirebaseUser)
-                v
-Step 2:  fbUser.getIdToken()
-                |  -> idToken (Firebase JWT, short-lived, Google-signed)
-                v
-Step 3:  POST /auth/login { uid: fbUser.uid }
-                |  Backend: validates uid -> resolves storeId from Firestore custom claims
-                |  Response: { uid, storeId, email, name, role }
-                v
-Step 4:  ApiService.setAuth(idToken, storeId, uid)
-                |  SharedPreferences: persist idToken, storeId, uid
-                v
-Step 5:  All subsequent requests automatically include:
-                Authorization: Bearer <idToken>
-                X-Store-Id:    <storeId>
+    rect rgb(15, 110, 86)
+        Note over User,SP: LOGIN FLOW
+        User->>App: email + password
+        App->>FB: signInWithEmailAndPassword()
+        FB-->>App: FirebaseUser (fbUser)
+        App->>FB: fbUser.getIdToken()
+        FB-->>App: idToken (JWT, Google-signed, short-lived)
+        App->>CF: POST /auth/login { uid: fbUser.uid }
+        Note over CF: validates uid → resolves storeId<br/>from Firestore custom claims
+        CF-->>App: { uid, storeId, email, name, role }
+        App->>SP: persist idToken · storeId · uid
+        Note over App: ApiService.setAuth(idToken, storeId, uid)<br/>All requests: Authorization Bearer + X-Store-Id
+    end
 
-─────────────────────────────────────────────────────────────────────────────
-                          SESSION RESTORE (app restart)
-─────────────────────────────────────────────────────────────────────────────
-
-_fbAuth.currentUser != null?
-                |  Yes
-                v
-fbUser.getIdToken()          <- Firebase SDK refreshes silently if expired
-                |  -> fresh idToken
-                v
-ApiService.setAuth(freshIdToken, cachedStoreId, uid)
-                |
-                v
-Full session active — no re-login prompt, no network call to /auth/login
+    rect rgb(83, 74, 183)
+        Note over User,SP: SESSION RESTORE (app restart)
+        App->>FB: currentUser != null?
+        FB-->>App: yes — fbUser exists
+        App->>FB: fbUser.getIdToken()
+        Note over FB: SDK refreshes silently if expired
+        FB-->>App: fresh idToken
+        App->>SP: read cached storeId
+        SP-->>App: storeId
+        Note over App: ApiService.setAuth(freshIdToken, storeId, uid)<br/>Full session active — no re-login prompt
+    end
 ```
 
 **Rationale:** Storing the Firebase ID Token (not the UID) guarantees that every backend call carries a cryptographically verifiable JWT. The backend's Express middleware calls `admin.auth().verifyIdToken(token)` — a check that cannot be spoofed without Google's private signing key. The `X-Store-Id` header enforces multi-tenancy at the API layer: every Firestore query is filtered by `storeId`, ensuring complete data isolation between stores.
@@ -559,57 +645,64 @@ Full session active — no re-login prompt, no network call to /auth/login
 
 ### 3.5 Barcode Scanning Architecture
 
-```
-                         MOBILE (Android / iOS)
-─────────────────────────────────────────────────────────────────────────────
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TD
+    classDef guard    fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef process  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef decision fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef result   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef web      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef skip     fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
 
-Camera hardware
-        |
-        v
-CameraController(back, ResolutionPreset.high, ImageFormatGroup.nv21)
-        |  ctrl.startImageStream(_onCameraImage)
-        v
-_onCameraImage(CameraImage image) async
-        |
-        +- Guard: _isProcessing -> return
-        +- Guard: DateTime.now().difference(_lastProcess).inMilliseconds < 500 -> return
-        v
-InputImage.fromBytes(planes[0].bytes, InputImageMetadata(...))
-        |
-        v
-BarcodeScanner.processImage(inputImage)
-  Formats: EAN-13, EAN-8, Code-128, Code-39, QR, UPC-A, UPC-E
-        |
-   hit  |  miss
-        |     +-> continue streaming
-        v
-barcode.rawValue
-  Guard: == _lastBarcode -> return   (duplicate-scan prevention)
-        |
-        v
-camera.stopImageStream()   <- halts processing immediately
-HapticManager.success()    <- tactile confirmation
-        |
-        v
-InventoryNotifier.findProductByBarcode(barcode)
-  products.where(p => p.barcode == barcode).firstOrNull
-        |
-  found |  not found
-        |       +-> OpenFoodFactsService.lookup(barcode)
-        |              GET world.openfoodfacts.org/api/v0/product/{barcode}.json
-        |              ApiService.getExternal() — 8 s timeout, no auth headers
-        |              -> { product_name, brands, image_url }
-        v
-ScanState.found  -> ProductDetailScreen
-ScanState.notFound -> AddProductScreen (pre-filled with Open Food Facts data)
+    subgraph MOBILE["Mobile (Android / iOS) — ScanScreenMobile · scan_screen_mobile.dart"]
+        direction TB
+        CAM["CameraController\nback · ResolutionPreset.high\nenableAudio: false · ImageFormatGroup.nv21"]
+        STREAM["startImageStream(_onCameraImage)\nWidgetsBindingObserver lifecycle"]
+        G1{"_isProcessing?"}
+        G2{"< 500 ms since last frame?"}
+        INPUT["InputImage.fromBytes\n(planes[0].bytes, NV21 metadata)"]
+        SCAN["BarcodeScanner.processImage\nEAN-13 · EAN-8 · Code-128 · Code-39\nQR · UPC-A · UPC-E"]
+        G3{"rawValue ==\n_lastBarcode?"}
+        STOP["stopImageStream()\nHapticManager.success()\nsetState(ScanState.analyzing)"]
+        FIND{"findProductByBarcode(barcode)\nO(n) local search"}
+        OFF["OpenFoodFactsService.lookup(barcode)\ngetExternal() · 8s · no auth\n→ product_name, brands, image_url"]
+        SKIP1(["skip — concurrent frame"])
+        SKIP2(["skip — throttle"])
+        SKIP3(["skip — duplicate scan"])
 
-─────────────────────────────────────────────────────────────────────────────
-                         WEB (Chrome)
-─────────────────────────────────────────────────────────────────────────────
+        CAM --> STREAM --> G1
+        G1 -->|"yes"| SKIP1
+        G1 -->|"no"| G2
+        G2 -->|"yes"| SKIP2
+        G2 -->|"no"| INPUT --> SCAN --> G3
+        G3 -->|"yes"| SKIP3
+        G3 -->|"no"| STOP --> FIND
+        FIND -->|"not found"| OFF
+    end
 
-ScanScreenWeb: TextField(TextInputType.number) with FocusNode auto-requested on open
-  USB / BT barcode readers enumerate as HID keyboards -> keystrokes go to focused field
-  Same OpenFoodFactsService.lookup() path -> same ProductDetailScreen / AddProductScreen
+    subgraph WEB["Web (Chrome) — ScanScreenWeb · scan_screen_web.dart"]
+        direction LR
+        TF["TextField (TextInputType.number)\nFocusNode auto-requested on mount"] ~~~ HID["USB / BT scanner → HID keyboard\n→ keystrokes to focused field"] ~~~ SAME["OpenFoodFactsService.lookup()\nidentical path to mobile"]
+    end
+
+    DETAIL["ProductDetailScreen"]
+    ADD["AddProductScreen\n(pre-filled with Open Food Facts data)"]
+
+    FIND -->|"found"| DETAIL
+    OFF --> ADD
+    SAME --> DETAIL
+    SAME --> ADD
+
+    class G1,G2,G3 guard
+    class CAM,STREAM,INPUT,SCAN,STOP process
+    class FIND decision
+    class DETAIL,ADD result
+    class TF,HID,SAME web
+    class SKIP1,SKIP2,SKIP3 skip
 ```
 
 **Rationale:** A two-tier recognition strategy maximises identification success while minimising cost. Tier 1 (on-device ML Kit) is free, processes frames in ~200 ms, and supports 7 symbologies covering the vast majority of retail products. Tier 2 (Open Food Facts) provides product name, brand, and image for unknown barcodes, eliminating manual data entry. The 500 ms throttle prevents CPU contention on mid-range Android devices. The duplicate-scan guard prevents registering the same barcode twice in one session.
@@ -618,60 +711,51 @@ ScanScreenWeb: TextField(TextInputType.number) with FocusNode auto-requested on 
 
 ### 3.6 Alert Generation Architecture
 
-```
-                    CLIENT-SIDE (InventoryNotifier._generateAlerts)
-─────────────────────────────────────────────────────────────────────────────
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TB
+    classDef client  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef server  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef display fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef skip    fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
 
-Product state changes (add, update, restock, sale)
-        |
-        v
-_generateAlerts(product, currentAlerts)
+    subgraph CLIENT["Client-Side — InventoryNotifier._generateAlerts() · inventory_provider.dart"]
+        direction TB
+        TRIGGER["Product state changes\n(addProduct · updateProduct · restockProduct · recordSale)"]
+        DEDUP{"same productId + same type\n+ isRead = false already exists?"}
+        subgraph TYPES["Alert types generated (addIfMissing)"]
+            direction LR
+            LOW["AlertType.lowStock · high priority\nmessage: '{name} tiene solo {qty} uds (min: {minStock})'"] ~~~ OUT["AlertType.outOfStock · high priority\nmessage: '{name} se ha agotado completamente'"] ~~~ EXP["AlertType.expiringSoon · medium priority\nmessage: '{name} vence en {daysLeft} días'"]
+        end
+        INSERT["alerts.insert(0, InventoryAlert(...))\nO(1) prepend — newest first"]
+        SKIP_D(["skip — dedup guard"])
 
-  void addIfMissing(AlertType type, String title, String message, AlertPriority priority) {
-    final exists = alerts.any(
-      a => a.productId == product.id && a.type == type && !a.isRead
-    );
-    if (!exists) alerts.insert(0, InventoryAlert(...));
-  }
+        TRIGGER --> DEDUP
+        DEDUP -->|"no — new alert"| TYPES
+        DEDUP -->|"yes"| SKIP_D
+        TYPES --> INSERT
+    end
 
-  product.stockStatus == lowStock   -> AlertType.lowStock   (high)
-    message: "${name} tiene solo ${qty} uds (min: ${minStock})"
+    subgraph SERVER["Server-Side — Cloud Functions"]
+        direction LR
+        TRIG_STOCK["onStockChange (Firestore trigger)\n→ LOW_STOCK / OUT_OF_STOCK\nwhen currentStock field changes"] ~~~ CRON_EXP["checkExpirations (daily cron)\n→ EXPIRING_SOON\nexpirationDate ≤ now + 30d"] ~~~ CRON_DEAD["detectDeadStock (weekly cron)\n→ DEAD_STOCK\n0 saleRecords in last 30d"]
+    end
 
-  product.stockStatus == outOfStock -> AlertType.outOfStock (high)
-    message: "${name} se ha agotado completamente"
+    subgraph DISPLAY["Display Layer"]
+        direction LR
+        NOTIF_SCREEN["NotificationsScreen\npriority == high → CRITICAL (red header)\npriority == medium → WARNING (amber header)\npriority == low → INFO (grey header)"] ~~~ HOME_BADGE["HomeScreen urgency badge\nhasUrgentAction = criticalProducts.isNotEmpty\n|| urgentAlerts.isNotEmpty\nAnimationController(2s).repeat(reverse:true)\nTween(0.97, 1.0) → Transform.scale"]
+    end
 
-  product.isExpiringSoon            -> AlertType.expiringSoon (medium)
-    message: "${name} vence en ${daysLeft} dias"
+    CLIENT --> DISPLAY
+    SERVER --> DISPLAY
 
-  Deduplication: same productId + same type + isRead=false -> skip
-  Insert at index 0 (newest first, O(1) prepend)
-
-─────────────────────────────────────────────────────────────────────────────
-                    SERVER-SIDE (Cloud Functions)
-─────────────────────────────────────────────────────────────────────────────
-
-onStockChange (Firestore trigger)
-  -> LOW_STOCK / OUT_OF_STOCK when currentStock field changes
-
-checkExpirations (daily cron)
-  -> EXPIRING_SOON for batches where expirationDate <= now + 30 days
-
-detectDeadStock (weekly cron)
-  -> DEAD_STOCK for products with zero saleRecords in last 30 days
-
-─────────────────────────────────────────────────────────────────────────────
-                    DISPLAY (NotificationsScreen + HomeScreen)
-─────────────────────────────────────────────────────────────────────────────
-
-NotificationsScreen: groups by AlertPriority
-  high   -> CRITICAL section (red header)
-  medium -> WARNING section  (amber header)
-  low    -> INFO section     (grey header)
-
-HomeScreen urgency badge:
-  hasUrgentAction = criticalProducts.isNotEmpty || urgentAlerts.isNotEmpty
-  -> AnimationController(duration: 2s).repeat(reverse: true)
-  -> Tween<double>(begin: 0.97, end: 1.0) -> pulsing scale transform
+    class TRIGGER,DEDUP,LOW,OUT,EXP,INSERT client
+    class TRIG_STOCK,CRON_EXP,CRON_DEAD server
+    class NOTIF_SCREEN,HOME_BADGE display
+    class SKIP_D skip
 ```
 
 **Rationale:** Alert generation is dual-sourced (client + server) to provide the best experience under all connectivity conditions. Client-side alerts give instant feedback even offline. Server-side alerts catch conditions the client cannot observe, such as expiration dates passing while the app is closed. The deduplication check (`!isRead` guard) prevents alert spam when stock levels fluctuate around the threshold.
@@ -680,73 +764,97 @@ HomeScreen urgency badge:
 
 ### 3.7 Optimistic Update Pattern
 
-```
-User taps "Reabastecer" (quantity = 5) in RestockScreen
-        |
-        v
-InventoryNotifier.restockProduct(productId, quantity: 5)
-        |
-        +-> Local update (always, immediate):
-        |     products[idx] = product.copyWith(
-        |       quantity: current + 5,
-        |       lastUpdated: DateTime.now(),
-        |     )
-        |     state = AsyncData(s.copyWith(products: updated))
-        |     _logAudit('RESTOCK', 'product', id, name, '+5 uds')
-        |     -> UI updates instantly (0 ms network wait)
-        |
-        +-> Background API call (async Task):
-              try: await _api.post(kInventoryMovements, {
-                'productId': productId, 'type': 'RESTOCK', 'quantity': 5
-              })
-              debugPrint('[Inventory] restockProduct synced to backend')
-              catch(e):
-              debugPrint('[Inventory] restockProduct API failed, local change preserved: $e')
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280',
+    'actorTextColor': '#ffffff', 'actorBkg': '#185FA5',
+    'actorBorder': '#0C447C', 'labelTextColor': '#ffffff',
+    'noteBkgColor': '#0F6E56', 'noteTextColor': '#ffffff',
+    'activationBkgColor': '#534AB7', 'activationBorderColor': '#3C3489',
+    'signalColor': '#6B7280', 'signalTextColor': '#ffffff',
+    'sequenceNumberColor': '#ffffff'
+}}}%%
+sequenceDiagram
+    autonumber
+    actor User
+    participant RS as RestockScreen
+    participant IN as InventoryNotifier
+    participant SP as PersistenceService
+    participant API as ApiService
+    participant CF as Cloud Functions
+
+    User->>RS: tap "Reabastecer" (qty = 5)
+    RS->>IN: restockProduct(productId, quantity: 5)
+
+    rect rgb(15, 110, 86)
+        Note over IN,SP: LOCAL UPDATE — immediate (0 ms network wait)
+        IN->>IN: product.copyWith(quantity: current + 5, lastUpdated: now)
+        IN->>IN: state = AsyncData(s.copyWith(products: updated))
+        IN->>SP: _logAudit("Reabastecimiento", "Product", id, name, "+5")
+        IN-->>RS: UI updates instantly
+    end
+
+    rect rgb(83, 74, 183)
+        Note over IN,CF: BACKGROUND API SYNC (async Task — fire and forget)
+        IN->>API: POST /inventory/movements { productId, type:RESTOCK, quantity:5 }
+        API->>CF: HTTPS · Bearer JWT · X-Store-Id
+        alt success
+            CF-->>API: 200 OK
+            API-->>IN: debugPrint("[Inventory] ✅ restockProduct synced to backend")
+        else failure
+            CF-->>API: error / timeout
+            API-->>IN: debugPrint("[Inventory] ⚠️ API failed — local change preserved")
+            Note over IN: local change preserved — eventual consistency accepted
+        end
+    end
 ```
 
-**Rationale:** The optimistic update pattern is applied to all write operations (`addProduct`, `updateProduct`, `deleteProduct`, `restockProduct`, `recordSale`, `markAlertAsRead`). Store owners operate under time pressure during peak hours and cannot afford a network round-trip before seeing their action reflected. If the sync fails, the local change is preserved and a labelled log is emitted — eventual consistency is sufficient for inventory operations.
+**Rationale:** The optimistic update pattern is applied to all write operations: `addProduct`, `updateProduct`, `deleteProduct`, `restockProduct`, `recordSale`, `markAlertAsRead`. Store owners operate under time pressure during peak hours and cannot afford a network round-trip before seeing their action reflected. If the sync fails, the local change is preserved, a `[FALLBACK]` log is emitted, and the audit trail in `PersistenceService` records the intent regardless.
 
 ---
 
 ### 3.8 Backend API Architecture
 
-```
-Flutter Client (ApiService)
-  Bearer + X-Store-Id
-        |  HTTPS
-        v
-Express.js (Cloud Functions — us-central1)
-        |
-        +- CORS middleware
-        +- JSON parsing
-        +- Auth middleware: admin.auth().verifyIdToken(token)
-        +- Role guard: OWNER / MANAGER / EMPLOYEE
-                |
-                +-> /auth        login, register, logout, /me
-                +-> /products    CRUD (soft delete: isDeleted flag)
-                +-> /inventory   /movements, /adjust
-                +-> /alerts      list, mark-read, mark-all-read
-                +-> /analytics   /dashboard, /sales-trend, /stock-by-category
-                +-> /analytics   /product-trend/:id     <- product trend (Luis)
-                +-> /ai          /chat                  <- AI assistant (Luis)
-                +-> /exports     PDF / CSV via Firebase Storage
-                +-> /restock     /suggestions
-                +-> /batches     expiration tracking
-                +-> /pricing
-                +-> /reservations
-                +-> /cycle-count
-                +-> /audit
-                        |
-                        v
-                   Firestore
-              /stores/{storeId}/products
-              /stores/{storeId}/saleRecords
-              /stores/{storeId}/stockMovements
-              /stores/{storeId}/alerts
-              /stores/{storeId}/batches
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TD
+    classDef client     fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef middleware  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef route      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef db         fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+
+    CLIENT["Flutter Client — ApiService\nBearer JWT + X-Store-Id\nhttps://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api"]
+
+    subgraph MW["Middleware Chain (Chain of Responsibility)"]
+        direction LR
+        MW1["CORS middleware"] --> MW2["JSON body parser"] --> MW3["Auth middleware\nadmin.auth().verifyIdToken(token)"] --> MW4["Role guard\nOWNER / MANAGER / EMPLOYEE"]
+    end
+
+    subgraph ROUTES["Route Handlers"]
+        direction LR
+        R_AUTH["/auth\nlogin · register · logout · /me"] ~~~ R_PROD["/products\nGET · POST · PATCH · DELETE (soft: isDeleted)"] ~~~ R_INV["/inventory\n/movements · /adjust"] ~~~ R_ALERT["/alerts\nlist · mark-read · mark-all-read"] ~~~ R_ANA["/analytics\n/dashboard · /sales-trend · /stock-by-category"] ~~~ R_TREND["/analytics/product-trend/:id\nlinear regression — Luis"] ~~~ R_AI["/ai/chat\nconversational assistant — Luis"] ~~~ R_EXP["/exports\nPDF · CSV → Firebase Storage"] ~~~ R_RESTOCK["/restock/suggestions"] ~~~ R_BATCH["/batches\nexpiration tracking"]
+    end
+
+    subgraph FS["Cloud Firestore — /stores/{storeId}/"]
+        direction LR
+        C1["products"] ~~~ C2["saleRecords"] ~~~ C3["stockMovements"] ~~~ C4["alerts"] ~~~ C5["batches"]
+    end
+
+    CLIENT -->|"HTTPS"| MW
+    MW --> ROUTES
+    ROUTES --> FS
+
+    class CLIENT client
+    class MW1,MW2,MW3,MW4 middleware
+    class R_AUTH,R_PROD,R_INV,R_ALERT,R_ANA,R_TREND,R_AI,R_EXP,R_RESTOCK,R_BATCH route
+    class C1,C2,C3,C4,C5 db
 ```
 
-**Rationale:** The middleware chain follows the chain of responsibility pattern. Every request traverses CORS → JSON → auth → role check before reaching its route handler. The REST API provides a versioned contract that decouples the Flutter client from internal Firestore schema changes, and analytics endpoints are independently cacheable and rate-limited from operational write endpoints.
+**Rationale:** The middleware chain follows the chain of responsibility pattern. Every request traverses CORS → JSON → auth verification → role check before reaching its route handler. The REST API provides a versioned contract that decouples the Flutter client from internal Firestore schema changes, and analytics endpoints are independently cacheable and rate-limited from operational write endpoints.
 
 ---
 
@@ -754,16 +862,16 @@ Express.js (Cloud Functions — us-central1)
 
 | Pattern | Implementation | Files | Rationale |
 |---------|---------------|-------|-----------|
-| **MVVM** | `AsyncNotifier<State>` + `ConsumerWidget` + `ref.watch()` | 7+ Notifiers + all Screens | Native Riverpod fit; reactive graph eliminates manual invalidation |
+| **MVVM** | `AsyncNotifier<State>` + `ConsumerWidget` + `ref.watch()` | 9 Notifiers + all Screens | Native Riverpod fit; reactive graph eliminates manual invalidation |
 | **Repository** | `ApiService` abstracts HTTP; `PersistenceService` abstracts `SharedPreferences` | `api_service.dart`, `persistence_service.dart` | Decouples Notifiers from data sources; enables offline-first |
 | **DTO** | `fromBackendJson()` / `toBackendJson()` on every model | `product.dart`, `user.dart`, `alert.dart`, `inventory_movement.dart` | Isolates domain model from backend schema changes |
 | **Singleton** | `ApiService.shared`, `PersistenceService.shared` | Both service files | Consistent auth token and audit log state across the app |
-| **Observer** | `ref.watch(inventoryProvider)` in `AnalyticsNotifier.build()` and `ContextNotifier.build()` | `analytics_provider.dart`, `context_provider.dart` | Analytics and context rebuild automatically on product changes |
-| **Strategy** | `kIsWeb` routes to `ScanScreenMobile` (ML Kit) or `ScanScreenWeb` (keyboard) | `scan_screen.dart` | Same `OpenFoodFactsService.lookup()` logic on both platforms; no code duplication |
+| **Observer** | `ref.watch(inventoryProvider)` in `AnalyticsNotifier.build()` and `ContextNotifier.build()` | `analytics_provider.dart`, `context_provider.dart` | Analytics and context rebuild automatically on every product change |
+| **Strategy** | `kIsWeb` routes to `ScanScreenMobile` (ML Kit) or `ScanScreenWeb` (HID keyboard) | `scan_screen.dart` | Same `OpenFoodFactsService.lookup()` logic on both platforms; no code duplication |
 | **Offline-First** | `try` API → `catch` → `MockData` + `[FALLBACK]` log | All `_fetch*` methods in every Notifier | UI never shows empty data; failures are labelled and transparent |
-| **Optimistic Update** | Local state updated before/regardless of API outcome | `inventory_provider.dart` all write methods | Perceived instant performance during peak store hours |
-| **Chain of Responsibility** | Express middleware: CORS → Auth → Role → Handler | Firebase Cloud Functions backend | Layered request validation with single responsibility per middleware |
-| **Facade** | `PersistenceService` wraps `SharedPreferences` behind typed methods | `persistence_service.dart` | Consumers never interact with raw `SharedPreferences`; format isolated |
+| **Optimistic Update** | Local state updated before/regardless of API outcome | `inventory_provider.dart` — all write methods | Perceived instant performance during peak store hours |
+| **Chain of Responsibility** | Express middleware: CORS → JSON → Auth → Role → Handler | Firebase Cloud Functions backend | Layered request validation with single responsibility per middleware |
+| **Facade** | `PersistenceService` wraps `SharedPreferences` behind typed methods | `persistence_service.dart` | Consumers never interact with raw `SharedPreferences`; serialisation format isolated |
 
 ---
 
@@ -771,15 +879,15 @@ Express.js (Cloud Functions — us-central1)
 
 | Quality Attribute | Tactic | Implementation |
 |-------------------|--------|----------------|
-| **Performance** | Frame throttling + parallel fetch | ML Kit <= 1 frame / 500 ms; `Future.wait([products, alerts, dashboard])` |
+| **Performance** | Frame throttling + parallel fetch | ML Kit ≤ 1 frame / 500 ms; `Future.wait([products, alerts, dashboard])` |
 | **Reliability** | Offline-first + labelled fallback | Every fetcher: try API → catch → MockData + `[FALLBACK]` |
 | **Security** | JWT + store scoping | `Authorization: Bearer <idToken>` + `X-Store-Id` on every request; backend `verifyIdToken()` |
 | **Accuracy** | Pure computed properties | `profitMargin`, `stockStatus`, `isExpiringSoon` derived at runtime — never stored |
-| **Scalability** | Riverpod fine-grained reactivity | Only widgets watching a changed provider rebuild |
-| **Fault Tolerance** | Graceful degradation with audit trail | `[FALLBACK]` vs `[OK]` every fetch; `AuditEvent` local log; UI always renders |
-| **Usability** | Alert prioritisation + deduplication | Grouped CRITICAL > WARNING > INFO; same-type guard prevents spam |
+| **Scalability** | Riverpod fine-grained reactivity | Only widgets watching a changed provider slice rebuild |
+| **Fault Tolerance** | Graceful degradation with audit trail | `[FALLBACK]` vs `✅` every fetch; `AuditEvent` local log; UI always renders |
+| **Usability** | Alert prioritisation + deduplication | Grouped CRITICAL > WARNING > INFO; same-type+product guard prevents spam |
 | **Modifiability** | Strict layering | View never instantiates a Service; new metric = Notifier property + `ref.watch` |
-| **Portability** | Runtime platform detection | `kIsWeb` at runtime; same `pubspec.yaml` for Android/iOS/Web |
+| **Portability** | Runtime platform detection | `kIsWeb` at runtime; same `pubspec.yaml` for Android / iOS / Web |
 | **Testability** | Riverpod dependency injection | `ProviderScope(overrides: [...])` replaces any provider without Notifier changes |
 
 ---
@@ -823,8 +931,8 @@ Frames are processed through `google_mlkit_barcode_scanning`:
 4. `BarcodeScanner.processImage(inputImage)` → `List<Barcode>`
 5. `barcode.rawValue == _lastBarcode` → skip (duplicate-scan guard)
 6. `camera.stopImageStream()` · `HapticManager.success()` · `setState(ScanState.analyzing)`
-7. `InventoryNotifier.findProductByBarcode(barcode)` — O(n) local search
-8. If not found: `OpenFoodFactsService.lookup(barcode)` via `ApiService.getExternal()` (8 s timeout, no auth)
+7. `InventoryNotifier.findProductByBarcode(barcode)` — O(n) local search over `inventoryProvider.products`
+8. If not found: `OpenFoodFactsService.lookup(barcode)` via `ApiService.getExternal()` (8 s timeout, no auth headers)
 9. Navigate: `ScanState.found → ProductDetailScreen` | `ScanState.notFound → AddProductScreen`
 
 **Scan overlay:** `_ScanOverlayPainter` (`CustomPainter`) draws a 260×260 transparent cut-out over a semi-opaque black mask using `PathFillType.evenOdd`. Four `_CornerPainter` instances render the scanner-corner brackets in `AppColors.teaGreen` (`0xFFD6FFB7`). Torch toggle: `CameraController.setFlashMode(FlashMode.torch)`.
@@ -844,6 +952,60 @@ Frames are processed through `google_mlkit_barcode_scanning`:
 
 *"For a user receiving a low-stock alert, how many days pass before they actually restock that specific product?"*
 
+#### Algorithm Diagram
+
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TD
+    classDef input    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef phase    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef decision fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef decay    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef output   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+
+    subgraph INPUTS["Inputs — RestockLatencyProvider"]
+        direction LR
+        ALERTS["LOW_STOCK / OUT_OF_STOCK alerts\nInventoryAlert.createdAt per productId"] ~~~ MOVEMENTS["InventoryMovements type RESTOCK\nInventoryMovement.createdAt per productId"]
+    end
+
+    subgraph P1["Phase 1 — Historical Cycles"]
+        direction LR
+        P1A["For each alert: find first RESTOCK\n(movement.createdAt ≥ alert.createdAt)"] --> P1B["delta = restock.createdAt − alert.createdAt\n(inDays)"] --> P1C["lastCycleDays = most recent delta\naveragedays = mean(all valid deltas)"]
+    end
+
+    subgraph P2["Phase 2 — Recommendation"]
+        direction TB
+        P2A["deficitRatio = (minStock − quantity) / minStock\n(clamped 0..1)"]
+        P2B["ratioDays = round(7 − deficitRatio × 6)\n(clamped 1..7)"]
+        P2C{"SALE movements\nin last 14 days?"}
+        P2D["daily = totalSold(14d) / 14.0\nvelocityDays = floor(quantity / daily)\nclamped 0..30\nrecommendedDays = min(ratioDays, velocityDays)"]
+        P2E["recommendedDays = ratioDays\n(no velocity data)"]
+        P2A --> P2B --> P2C
+        P2C -->|"yes"| P2D
+        P2C -->|"no"| P2E
+    end
+
+    subgraph P3["Phase 3 — Time Decay"]
+        direction LR
+        P3A["elapsedHours = now − product.lastUpdated"] --> P3B{"elapsedHours ≥ 12?"}
+        P3B -->|"yes"| P3C["reduction = elapsedHours ÷ 12\nadjustedDays = max(0, days − reduction)\neach 12h removes 1 day from estimate"]
+        P3B -->|"no"| P3D["days unchanged"]
+    end
+
+    DISPLAY["'Reabastecer en X días'\nAlertCardRestockDaysV2 · ProductCardRestockDaysV2\nQty snapshot parsed from alert message string\nvia RegExp(r'tiene solo\\s+(\\d+)\\s+uds\\s+\\(min:\\s*(\\d+)\\)')"]
+
+    INPUTS --> P1 --> P2 --> P3 --> DISPLAY
+
+    class ALERTS,MOVEMENTS input
+    class P1A,P1B,P1C,P2A,P2B,P2D,P2E phase
+    class P2C,P3B decision
+    class P3A,P3C,P3D decay
+    class DISPLAY output
+```
+
 #### `InventoryMovement` model (`inventory_movement.dart`)
 
 | Backend string | `InventoryMovementType` |
@@ -854,38 +1016,6 @@ Frames are processed through `google_mlkit_barcode_scanning`:
 | anything else | `.unknown` |
 
 `fromBackendJson()` resolves timestamps via `ApiService.parseDate()` which handles `createdAt`, `timestamp`, and `date` field names across ISO String, int epoch, and `{_seconds, _nanoseconds}` Firestore map formats.
-
-#### `RestockLatencyProvider` (`restock_latency_provider.dart`)
-
-```dart
-// Phase 1 — Historical cycles
-for each LOW_STOCK / OUT_OF_STOCK alert:
-  nextRestock = movements.firstWhere(
-    m.type == RESTOCK && m.createdAt >= alert.createdAt
-  )
-  delta = nextRestock.createdAt - alert.createdAt  // inDays
-
-lastCycleDays = delta of most recent alert-restock pair
-averageDays   = mean of all valid deltas
-
-// Phase 2 — Recommendation (always computed)
-deficitRatio = (minStock - quantity) / minStock   // clamped 0..1
-ratioDays    = round(7 - deficitRatio * 6)        // clamped 1..7
-
-if SALE movements exist in last 14 days:
-  daily         = totalSold(recent 14d) / 14.0
-  velocityDays  = floor(quantity / daily)   // clamped 0..30
-  recommendedDays = min(ratioDays, velocityDays)
-else:
-  recommendedDays = ratioDays
-
-// Phase 3 — Time decay
-elapsedHours = DateTime.now() - product.lastUpdated
-if elapsedHours >= 12:
-  reduction    = elapsedHours ~/ 12
-  adjustedDays = max(0, days - reduction)
-  // each 12-hour elapsed period removes 1 day from estimate
-```
 
 `AlertCardRestockDaysV2` parses the snapshot quantity from the alert message string via:
 
@@ -906,14 +1036,55 @@ This freezes the estimate at send-time, decoupling the display from later produc
 
 `ContextNotifier` is a `Notifier<ContextState>` that watches both `inventoryProvider` and `authProvider` synchronously in `build()`. Every product change, alert update, or auth state change triggers a full `ContextState` recomputation — no manual invalidation required.
 
-**`HealthScore.compute()`:**
+#### HealthScore Computation Diagram
 
-```dart
-penalty  = (outOfStock / total) * 40        // dominant: stock-out events
-         + (lowStock   / total) * 25        // early warning
-         + (expiring   / total) * 20        // financial risk
-         + (unreadAlerts / 10).clamp(0, 15) // attention debt
-score    = (100 - penalty).clamp(0, 100).toInt()
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart LR
+    classDef input   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef compute fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef b1      fill:#27500A,stroke:#173404,color:#fff,stroke-width:2px
+    classDef b2      fill:#3B6D11,stroke:#27500A,color:#fff,stroke-width:2px
+    classDef b3      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef b4      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef b5      fill:#791F1F,stroke:#501313,color:#fff,stroke-width:2px
+    classDef output  fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+
+    subgraph INPUTS["Penalty Inputs (HealthScore.compute)"]
+        direction TB
+        I1["outOfStock / total × 40\ndominant factor"]
+        I2["lowStock / total × 25"]
+        I3["expiring / total × 20"]
+        I4["unreadAlerts / 10\n.clamp(0, 15)"]
+    end
+
+    PENALTY["penalty = sum of all four terms"]
+    SCORE["score = (100 − penalty)\n.clamp(0, 100).toInt()"]
+
+    subgraph BANDS["Score Bands"]
+        direction TB
+        B1["≥ 85 → Excelente · 0xFF30D158"]
+        B2["≥ 65 → Bueno · 0xFF34C759"]
+        B3["≥ 45 → Regular · 0xFFFF9F0A"]
+        B4["≥ 20 → Crítico · 0xFFFF453A"]
+        B5["< 20 → Alerta Máxima · 0xFFFF2D55"]
+    end
+
+    RING["HomeScreen\nCustomPainter.drawArc\n(rect, −π/2, 2π × score/100, false, arcPaint)"]
+
+    INPUTS --> PENALTY --> SCORE --> BANDS --> RING
+
+    class I1,I2,I3,I4 input
+    class PENALTY,SCORE compute
+    class B1 b1
+    class B2 b2
+    class B3 b3
+    class B4 b4
+    class B5 b5
+    class RING output
 ```
 
 **`_buildInsights()` — insight engine:**
@@ -922,33 +1093,14 @@ score    = (100 - penalty).clamp(0, 100).toInt()
 |----------|------------------|-------|--------------|
 | `urgent` | `criticalProducts.isNotEmpty` | Productos Agotados | `restock` |
 | `warning` | `warningProducts.isNotEmpty` | Stock Bajo — names product with lowest `quantity` | `products` |
-| `warning` | `expiringProducts.isNotEmpty` | Productos por Vencer — names `soonest.expirationDate` | `products` |
+| `warning` | `expiringProducts.isNotEmpty` | Productos por Vencer — names soonest `expirationDate` | `products` |
 | `info` | `profitMargin < 10 && profitMargin > 0` | Oportunidad de Margen | `products` |
 | `positive` | all clear + `all.isNotEmpty` | Inventario Saludable | — |
 
-`_greeting()` produces: `'$timeGreet, $firstName'`
-
-**`ContextState` fields:**
-
-```dart
-HealthScore healthScore
-List<ContextualInsight> insights     // sorted by InsightPriority
-String greetingMessage               // time-of-day greeting
-String greetingSubtitle              // most urgent summary
-List<Product> criticalProducts       // outOfStock && isActive
-List<Product> warningProducts        // lowStock && isActive
-List<Product> expiringProducts       // isExpiringSoon
-List<InventoryAlert> urgentAlerts    // !isRead && priority == high
-bool hasUrgentAction                 // criticalProducts || urgentAlerts
-double stockHealthPercent            // (total - critical - warning) / total * 100
-```
-
 **`HomeScreen` rendering (`home_screen.dart`):**
 
-- Context banner gradient: `[DeepSpaceBlue, #0A2547]` (healthy) → `[#1C1C2E, #2C1810]` with red `BoxDecoration.border` (critical)
-- `HealthScore` ring: `CustomPainter.canvas.drawArc(rect, -pi/2, 2*pi * score/100, false, arcPaint)`
-- Pulsing urgency badge: `AnimationController(duration: 2s).repeat(reverse: true)` · `Tween<double>(0.97, 1.0)` as `Transform.scale`
-- Critical products: horizontal `ListView.builder` with "AGOTADO" chip
+- Context banner: `[DeepSpaceBlue, #0A2547]` (healthy) → `[#1C1C2E, #2C1810]` + red border (critical)
+- Pulsing badge: `AnimationController(duration: 2s).repeat(reverse: true)` · `Tween<double>(0.97, 1.0)` as `Transform.scale`
 - Expiring timeline: `daysLeft <= 7 → Color(0xFFFF443A)` else `Color(0xFFFF9F0A)`
 
 **Files:** `lib/providers/context_provider.dart` · `lib/screens/home/home_screen.dart` · `lib/screens/notifications/notifications_screen.dart`
@@ -966,24 +1118,13 @@ double stockHealthPercent            // (total - critical - warning) / total * 1
 
 **`_buildCategoryDistribution(products)`:** maps `counts[p.category.label] = (counts[p.category.label] ?? 0) + 1` for each product, then converts to `CategoryDistribution(category, count, percentage = count/total*100)` sorted descending by count.
 
-**`_fetchSalesTrend(range)`:**
-
-```dart
-try {
-  GET /analytics/sales-trend?period=range
-  parse list (tries 'data', 'items', 'results', 'sales', 'trends', 'records')
-  return List<SalesDataPoint>
-} catch {
-  debugPrint('[Analytics] FALLBACK — salesTrend empty, using MockData')
-  return MockData.generateSalesData(days: range.days)
-}
-```
+**`_fetchSalesTrend(range)`:** calls `GET /analytics/sales-trend?period=range.value`, parses the response list (tries keys `data`, `items`, `results`, `sales`, `trends`, `records`), and falls back to `MockData.generateSalesData(days: range.days)` on any failure.
 
 **`AnalyticsScreen` charts (`analytics_screen.dart`):**
 
 | Chart | Config |
 |-------|--------|
-| `fl_chart LineChart` | Sales trend; Y-axis labels in millions (`${v}M`); bottom axis `date.dayMonth`; area gradient `DeepSpaceBlue → transparent` |
+| `fl_chart LineChart` | Sales trend; Y-axis in millions (`${v}M`); bottom axis `date.dayMonth`; area fill `DeepSpaceBlue → transparent` |
 | `fl_chart BarChart` | 3 bars per category (green/amber/red); safe label: `cat.length > 4 ? cat.substring(0,4) : cat`; empty-state guard |
 | `fl_chart PieChart` | 10-colour rotating palette; percentage labels on slices; `Wrap` legend below; `centerSpaceRadius: 40`; empty-state guard |
 
@@ -996,51 +1137,44 @@ try {
 **Course requirement:** Smart feature — per-product trend indicator surfaced in the inventory list.
 **Author:** Luis
 
-Each product card in `ProductsScreen` and `ProductDetailScreen` displays a trend indicator (up, down, stable) computed from the last 30 days of stock movements via linear regression.
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TD
+    classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef cf      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef model   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef widget  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
 
-#### `ProductTrendData` model (`product_trend_data.dart`)
+    PS["ProductsScreen · ProductDetailScreen\n(ProductCard with optional trendData param — additive, no structural change)"]
+    TN["TrendNotifier\nFutureProvider.family keyed by productId\nref.keepAlive() → 15 min in-session cache"]
 
-```dart
-class ProductTrendData {
-  final String productId;
-  final List<TrendPoint> history;      // [{date, quantity, sales}]
-  final double slopePerDay;            // linear slope (units/day)
-  final TrendDirection direction;      // up / down / stable
-  final double changePercent;          // % change last 30d vs prior 30d
-  final bool isSignificant;            // |changePercent| > 10%
-}
+    subgraph CF_TREND["Cloud Function — GET /analytics/product-trend/:id?days=30"]
+        direction LR
+        CF1["Query stockMovements\nlast 30 days for productId"] --> CF2["Group by calendar day\n→ cumulativeQuantity · dailySales"] --> CF3["Linear regression\nleast squares → slopePerDay"] --> CF4["slope > 0.5 → UP\nslope < −0.5 → DOWN\nelse → STABLE"] --> CF5["changePercent\n(sum last 15d − sum first 15d)\n/ sum first 15d × 100"]
+    end
+
+    PTD["ProductTrendData\nproductId · history\nslopePerDay · direction\nchangePercent · isSignificant (|%| > 10)"]
+
+    subgraph BADGE["ProductTrendBadge widget · product_trend_badge.dart"]
+        direction LR
+        W1["UP → '↑ +X%'\n0xFF34C759"] ~~~ W2["DOWN → '↓ −X%'\n0xFFFF443A"] ~~~ W3["STABLE → '→ stable'\n0xFF8E8E93"] ~~~ W4["isSignificant → border pulses\nAnimationController 1.5s"] ~~~ W5["loading → 40×20 skeleton"]
+    end
+
+    PS -->|"productId"| TN
+    TN -->|"GET"| CF_TREND
+    CF_TREND --> PTD
+    PTD --> BADGE
+
+    class PS screen
+    class TN notif
+    class CF1,CF2,CF3,CF4,CF5 cf
+    class PTD model
+    class W1,W2,W3,W4,W5 widget
 ```
-
-#### Cloud Function — `/analytics/product-trend/:productId`
-
-```
-GET /analytics/product-trend/:productId?days=30
-
-1. Query stockMovements where productId == :id and createdAt >= now - days
-2. Group by calendar day -> series { date, cumulativeQuantity, dailySales }
-3. Compute simple linear regression (least squares) -> slopePerDay
-4. Classify direction:
-     slopePerDay >  0.5  -> TrendDirection.up
-     slopePerDay < -0.5  -> TrendDirection.down
-     else                -> TrendDirection.stable
-5. changePercent = (sum(sales last 15d) - sum(sales first 15d)) / sum(sales first 15d) * 100
-Response: ProductTrendData serialised as JSON
-```
-
-#### `TrendNotifier` (`trend_provider.dart`)
-
-`FutureProvider.family<ProductTrendData, String>` keyed by `productId`. Results are cached with `ref.keepAlive()` for 15 minutes to avoid redundant calls within an active session.
-
-#### `ProductTrendBadge` widget
-
-```
-direction == up     -> "↑ +X%" (Color 0xFF34C759)
-direction == down   -> "↓ -X%" (Color 0xFFFF443A)
-direction == stable -> "→ stable" (Color 0xFF8E8E93)
-isSignificant == true -> badge border pulses (AnimationController 1.5s)
-```
-
-The badge is rendered lazily on the existing `ProductCard` via an optional `trendData: ProductTrendData?` parameter. Loading state shows a 40×20 px skeleton. The card's structure is not modified.
 
 **Files:** `lib/providers/trend_provider.dart` · `lib/models/product_trend_data.dart` · `lib/widgets/product_trend_badge.dart` · `lib/screens/products/products_screen.dart`
 
@@ -1051,74 +1185,46 @@ The badge is rendered lazily on the existing `ProductCard` via an optional `tren
 **Course requirement:** Smart feature — conversational assistant for inventory queries.
 **Author:** Luis
 
-A conversational AI assistant accessible from the main navigation bar. It receives a snapshot of the user's current inventory context and can answer questions about stock management, interpret trends, suggest actions, and resolve operational queries.
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+}}}%%
+flowchart TD
+    classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
+    classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef service fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef cf      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef model   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
 
-#### Architecture
+    SCREEN["AIAssistantScreen · ai_assistant_screen.dart\nListView.builder conversation history\nuser bubble (right · teaGreen 15% opacity)\nassistant bubble (left · surface2)\nthinking animation (3 dots · isLoading)\nsuggested action chips below responses\nclear history with AlertDialog confirmation"]
 
+    subgraph NOTIFIER["AIAssistantNotifier · ai_assistant_provider.dart"]
+        direction LR
+        N1["ref.watch(inventoryProvider)\nread-only observation"] ~~~ N2["ref.watch(contextProvider)\nread-only observation"] ~~~ N3["_buildInventoryContext(inv, ctx)\nproducts.length · criticalProducts\nwarningProducts · expiringProducts\nHealthScore · urgentAlerts\n→ system prompt in Spanish"]
+    end
+
+    LLM_SVC["LLMService · llm_service.dart\nPOST /ai/chat { messages, context }"]
+
+    subgraph CF_AI["Cloud Function — POST /ai/chat"]
+        direction LR
+        CF1["conversation history\n+ inventory context string"] --> CF2["configured LLM provider"] --> CF3["Response\n{ reply: String, suggestedActions? }"]
+    end
+
+    MSG["AIConversationMessage · ai_conversation_message.dart\nid · role (user/assistant/system)\ncontent · timestamp\nsuggestedActions? · isLoading\nSession does not persist across restarts"]
+
+    SCREEN -->|"user message"| NOTIFIER
+    NOTIFIER --> LLM_SVC
+    LLM_SVC --> CF_AI
+    CF_AI --> MSG
+    MSG --> SCREEN
+
+    class SCREEN screen
+    class N1,N2,N3 notif
+    class LLM_SVC service
+    class CF1,CF2,CF3 cf
+    class MSG model
 ```
-AIAssistantScreen
-        |
-        v
-AIAssistantNotifier
-  ref.watch(inventoryProvider)
-  ref.watch(contextProvider)
-  -> builds inventory context string on each session
-        |
-        v
-LLMService.sendMessage(messages: history, systemPrompt: inventoryContext)
-  POST /ai/chat { messages, context }
-        |
-        v
-Cloud Function /ai/chat
-  Receives conversation history + inventory context
-  Calls configured LLM provider
-  Response: { reply: String, suggestedActions: List<SuggestedAction>? }
-        |
-        v
-AIAssistantNotifier updates AIConversationState
-        |
-        v
-AIAssistantScreen renders response bubble + optional action chips
-```
-
-#### `AIConversationMessage` model
-
-```dart
-class AIConversationMessage {
-  final String id;
-  final AIMessageRole role;            // user / assistant / system
-  final String content;
-  final DateTime timestamp;
-  final List<SuggestedAction>? suggestedActions;
-  final bool isLoading;                // shows animated thinking bubble
-}
-```
-
-#### Inventory context construction
-
-```dart
-String _buildInventoryContext(InventoryState inv, ContextState ctx) {
-  return '''
-Eres un asistente de gestion de inventario para la tienda del usuario.
-Estado actual:
-- Productos activos: ${inv.products.length}
-- Productos agotados: ${ctx.criticalProducts.length}
-- Stock bajo: ${ctx.warningProducts.length}
-- Por vencer (<= 30 dias): ${ctx.expiringProducts.length}
-- Health Score: ${ctx.healthScore.score}/100
-- Alertas sin leer: ${ctx.urgentAlerts.length}
-Responde siempre en espanol. Se conciso y orientado a la accion.
-''';
-}
-```
-
-#### `AIAssistantScreen` (`ai_assistant_screen.dart`)
-
-- `ListView.builder` conversation history with auto-scroll to latest message.
-- Distinct bubbles: user (right-aligned, `AppColors.teaGreen` at 15% opacity) vs assistant (left-aligned, `surface2`).
-- Thinking bubble: three animated dots via `AnimationController` while `isLoading == true`.
-- Suggested action chips rendered below assistant responses; tapping a chip dispatches the action to `InventoryNotifier` or navigates to the relevant screen.
-- Clear history button in app bar with confirmation dialog. Session does not persist across app restarts.
 
 **Files:** `lib/providers/ai_assistant_provider.dart` · `lib/models/ai_conversation_message.dart` · `lib/screens/ai_assistant/ai_assistant_screen.dart` · `lib/services/llm_service.dart`
 
@@ -1136,19 +1242,10 @@ Responde siempre en espanol. Se conciso y orientado a la accion.
 | Firebase code | Displayed message |
 |---------------|-------------------|
 | `user-not-found` | No existe una cuenta con este correo. |
-| `wrong-password` · `invalid-credential` · `INVALID_LOGIN_CREDENTIALS` | Correo o contrasena incorrectos. |
+| `wrong-password` · `invalid-credential` · `INVALID_LOGIN_CREDENTIALS` | Correo o contraseña incorrectos. |
 | `too-many-requests` | Demasiados intentos. Espera unos minutos. |
-| `operation-not-allowed` | Metodo de login no habilitado en Firebase Console. |
-| `network-request-failed` | Error de conexion. Verifica tu internet. |
-
-**`LoginScreen` (`login_screen.dart`):**
-
-- Email field: `TextInputType.emailAddress`, `autocorrect: false`, `TextCapitalization.none`
-- Password field: obscured with `Icons.visibility_rounded` toggle
-- Error banner: red `BoxDecoration.border` container with `Icons.error_rounded`
-- Loading indicator: `SizedBox(20×20)` `CircularProgressIndicator(strokeWidth: 2)` inside the `ElevatedButton` while `isLoggingIn`
-- Password reset: `sendPasswordReset()` → `_fbAuth.sendPasswordResetEmail(email)` — real Firebase email dispatch
-- Link to `SignUpScreen`
+| `operation-not-allowed` | Método de login no habilitado en Firebase Console. |
+| `network-request-failed` | Error de conexión. Verifica tu internet. |
 
 `logout()`: `POST /auth/logout` (best-effort) → `_fbAuth.signOut()` → `SharedPreferences.clear()` → `state = AsyncData(AuthState.initial())`.
 
@@ -1161,52 +1258,67 @@ Responde siempre en espanol. Se conciso y orientado a la accion.
 **Course requirement:** Full user and store registration connected to the backend.
 **Author:** Brayan Estiven Salcedo
 
-**`AuthNotifier.signUp()` flow:**
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '14px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280',
+    'actorTextColor': '#ffffff', 'actorBkg': '#185FA5',
+    'actorBorder': '#0C447C', 'labelTextColor': '#ffffff',
+    'noteBkgColor': '#0F6E56', 'noteTextColor': '#ffffff',
+    'activationBkgColor': '#534AB7', 'activationBorderColor': '#3C3489',
+    'signalColor': '#6B7280', 'signalTextColor': '#ffffff',
+    'sequenceNumberColor': '#ffffff'
+}}}%%
+sequenceDiagram
+    autonumber
+    actor User
+    participant SU as SignUpScreen
+    participant AN as AuthNotifier
+    participant CF as Cloud Functions
+    participant FB as Firebase Auth
+    participant SP as SharedPreferences
 
+    User->>SU: fill 7-field form + accept terms
+    Note over SU: name · email @ · password ≥8<br/>confirm match · storeName · isSignUpValid
+
+    SU->>AN: signUp()
+
+    rect rgb(15, 110, 86)
+        Note over AN,CF: STEP 1 — Backend account creation
+        AN->>CF: POST /auth/register { name, email, password, storeName, storeAddress?, storePhone? }
+        Note over CF: creates Firebase Auth user<br/>+ Firestore store document
+        CF-->>AN: { uid, storeId, email, name, role }
+    end
+
+    rect rgb(83, 74, 183)
+        Note over AN,FB: STEP 2 — Firebase session
+        AN->>FB: signInWithEmailAndPassword(email, password)
+        FB-->>AN: FirebaseUser
+        AN->>FB: fbUser.getIdToken()
+        FB-->>AN: idToken (JWT)
+    end
+
+    rect rgb(133, 79, 11)
+        Note over AN,SP: STEP 3 — Session persistence
+        AN->>SP: ApiService.setAuth(idToken, storeId, uid)
+        SP-->>AN: idToken · storeId · uid persisted
+    end
+
+    AN-->>SU: state.isAuthenticated = true
+    SU->>SU: ref.listen → Navigator.pop → HomeScreen
 ```
-Step 1:  POST /auth/register {
-           name:         signUpName.trim(),
-           email:        signUpEmail.trim(),
-           password:     signUpPassword,
-           storeName:    signUpStoreName.trim(),
-           storeAddress: signUpStoreAddress.trim()   (only if non-empty),
-           storePhone:   signUpStorePhone.trim()     (only if non-empty),
-         }
-         Backend: creates Firebase Auth user + Firestore store document
-         Response: { uid, storeId, email, name, role }
 
-Step 2:  FirebaseAuth.signInWithEmailAndPassword(email, password) -> fbUser
-
-Step 3:  fbUser.getIdToken() -> Firebase ID Token (JWT)
-
-Step 4:  ApiService.setAuth(idToken, storeId, uid)
-         -> full session active
-```
-
-**`SignUpScreen` fields and validation (`signup_screen.dart`):**
+**`SignUpScreen` fields and validation:**
 
 | Field | Required | Backend Key | Inline Validation |
 |-------|----------|-------------|-------------------|
 | Nombre completo | Yes | `name` | Non-empty |
-| Correo electronico | Yes | `email` | Contains `@` |
-| Contrasena | Yes | `password` | `length >= 8` — red caption on fail |
-| Confirmar contrasena | Yes | local only | `== password` — red caption on fail |
+| Correo electrónico | Yes | `email` | Contains `@` |
+| Contraseña | Yes | `password` | `length >= 8` — red caption on fail |
+| Confirmar contraseña | Yes | local only | `== password` — red caption on fail |
 | Nombre de la tienda | Yes | `storeName` | Non-empty |
-| Direccion de la tienda | Optional | `storeAddress` | None |
-| Telefono de la tienda | Optional | `storePhone` | `TextInputType.phone` |
-
-`ref.listen(authProvider, (prev, next) { if next.isAuthenticated → Navigator.pop })` navigates automatically to `HomeScreen` on successful registration.
-
-`AuthState.isSignUpValid`:
-
-```dart
-signUpName.isNotEmpty &&
-signUpEmail.contains('@') &&
-signUpPassword.length >= 8 &&
-signUpPassword == signUpConfirmPassword &&
-signUpStoreName.isNotEmpty &&
-signUpAcceptedTerms
-```
+| Dirección de la tienda | Optional | `storeAddress` | None |
+| Teléfono de la tienda | Optional | `storePhone` | `TextInputType.phone` |
 
 **Files:** `lib/providers/auth_provider.dart` · `lib/screens/auth/signup_screen.dart`
 
@@ -1217,22 +1329,13 @@ signUpAcceptedTerms
 **Course requirement:** User profile and store configuration accessible from the main navigation.
 **Author:** Brayan Estiven Salcedo
 
-**`SettingsScreen` (`settings_screen.dart`):**
-
 Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 
-**Profile section:** displays user name, email, and role. Inline editing of display name synced via `PATCH /auth/me`.
-
-**Store section:** name, address, phone — all editable. Changes are applied optimistically and synced in background with `PATCH /stores/{storeId}`. A `[FALLBACK]` log is emitted on failure; the local change is preserved.
-
-**Notifications section:** three toggles persisted in `PersistenceService`:
-- Low-stock alert notifications
-- Expiry alert notifications
-- Daily summary push notification
-
-**Export section:** "Exportar PDF" and "Exportar CSV" buttons call `POST /exports` and open the download URL returned by Firebase Storage.
-
-**Account section:** "Cerrar sesion" button presents an `AlertDialog` confirmation before calling `AuthNotifier.logout()`, which clears the Firebase session, removes `SharedPreferences` tokens, and resets `AuthState` to initial.
+- **Profile section:** displays user name, email, and role. Inline editing synced via `PATCH /auth/me`.
+- **Store section:** name, address, phone — all editable. Optimistic update + background `PATCH /stores/{storeId}`.
+- **Notifications section:** three toggles persisted in `PersistenceService`: low-stock alerts, expiry alerts, daily summary push.
+- **Export section:** "Exportar PDF" and "Exportar CSV" call `POST /exports` and open the Firebase Storage download URL.
+- **Account section:** "Cerrar sesión" presents an `AlertDialog` before calling `AuthNotifier.logout()`.
 
 **Files:** `lib/screens/settings/settings_screen.dart` · `lib/providers/settings_provider.dart`
 
@@ -1242,28 +1345,6 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 
 **Course requirement:** Connect all features to a real production backend.
 **Author:** Brayan Estiven Salcedo
-
-**`ApiService` (`api_service.dart`) — the HTTP singleton:**
-
-```dart
-Future<dynamic> get(String path, {Map<String, String>? query}) async {
-  final uri = _buildUri(path, query);
-  debugPrint('[API] GET $uri');
-  final res = await http.get(uri, headers: _headers)
-      .timeout(const Duration(seconds: 15));
-  return _handle(res);
-}
-```
-
-`_extractList(dynamic data)` tries keys in order: `data`, `products`, `alerts`, `items`, `results`, `records`.
-
-`ApiService.parseDate(dynamic val)` resolves three timestamp formats:
-
-```dart
-if (val is String) -> DateTime.tryParse(val)
-if (val is int)    -> DateTime.fromMillisecondsSinceEpoch(val)
-if (val is Map)    -> val['_seconds'] * 1000 -> fromMillisecondsSinceEpoch
-```
 
 **Endpoints consumed by the Flutter client:**
 
@@ -1275,13 +1356,13 @@ if (val is Map)    -> val['_seconds'] * 1000 -> fromMillisecondsSinceEpoch
 | `/products` | GET | `InventoryNotifier` | Product catalogue |
 | `/products` | POST | `InventoryNotifier` | Add product |
 | `/products/{id}` | PATCH | `InventoryNotifier` | Update product |
-| `/products/{id}` | DELETE | `InventoryNotifier` | Soft delete |
+| `/products/{id}` | DELETE | `InventoryNotifier` | Soft delete (`isDeleted: true`) |
 | `/alerts` | GET | `InventoryNotifier` | Alert list |
-| `/analytics/dashboard` | GET | `InventoryNotifier` | KPI stats |
+| `/analytics/dashboard` | GET | `InventoryNotifier` | KPI stats (`DashboardStats`) |
 | `/analytics/sales-trend` | GET | `AnalyticsNotifier` | Sales time series |
 | `/analytics/product-trend/:id` | GET | `TrendNotifier` | Per-product trend (Luis) |
 | `/inventory/movements` | GET | `RestockLatencyProvider` | BQ3 movement history |
-| `/inventory/movements` | POST | `InventoryNotifier` | Record sale / restock |
+| `/inventory/movements` | POST | `InventoryNotifier` | Record SALE / RESTOCK |
 | `/ai/chat` | POST | `AIAssistantNotifier` | AI assistant (Luis) |
 | `/exports` | POST | `AnalyticsNotifier` | PDF / CSV export |
 
@@ -1310,825 +1391,16 @@ if (val is Map)    -> val['_seconds'] * 1000 -> fromMillisecondsSinceEpoch
 
 ### 4.2 Implementation Notes
 
-**MockData is explicitly labelled.** Every fallback path emits `[FALLBACK]`; every successful backend sync emits `[OK]`. The terminal log is the runtime audit trail distinguishing real data from fallback data.
+**MockData is explicitly labelled.** Every fallback path emits `[FALLBACK]`; every successful backend sync emits `✅`. The terminal log is the runtime audit trail distinguishing real data from fallback data.
 
 **BQ3 widgets are additive.** `ProductCardRestockDaysV2` and `AlertCardRestockDaysV2` do not modify existing `ProductCard` or `AlertCard` to prevent regressions. They can be swapped in per screen incrementally.
 
 **`profitMargin` is never stored.** It is a pure computed property on `Product` derived from `salePrice` and `costPrice` at read time, guaranteeing it reflects the latest price data without any synchronisation logic.
 
-**The Firebase ID Token — not the UID — is persisted.** `SharedPreferences` stores the JWT so that `ApiService` can inject it immediately on session restore without waiting for `getIdToken()` to resolve. The token is refreshed silently if expired.
+**The Firebase ID Token — not the UID — is persisted.** `SharedPreferences` stores the JWT so that `ApiService` can inject it immediately on session restore without waiting for `getIdToken()` to resolve. The token is refreshed silently by the Firebase SDK if expired.
 
 **Luis's features are additive by design.** `ProductTrendBadge` is injected as an optional parameter on the existing `ProductCard` — no structural changes to the card. `AIAssistantScreen` is a standalone tab in `MainTabView` with its own isolated provider tree, carrying no coupling to any existing Notifier beyond read-only observation of `inventoryProvider` and `contextProvider`.
 
-**`stockHealthPercent`** is surfaced by `ContextState` as `(total - critical - warning) / total * 100`, providing a complementary metric to `HealthScore` that measures the proportion of products with fully healthy stock.
+**`stockHealthPercent`** is surfaced by `ContextState` as `(total - critical - warning) / total * 100`, providing a complementary linear metric to `HealthScore` that measures the raw proportion of products with fully healthy stock, without the penalty weighting.
 
-
-
-# InventarIA · Sprint 2 — All Diagrams (Mermaid)
-
----
-
-## Diagram 1 — Analytics Pipeline (End-to-End)
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {
-    'fontSize': '14px',
-    'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff',
-    'lineColor': '#6B7280'
-}}}%%
-flowchart LR
-    classDef data     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef endpoint fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef network  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef model    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef notifier fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef state    fill:#993C1D,stroke:#712B13,color:#fff,stroke-width:2px
-    classDef ui       fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef cache    fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
-    classDef local    fill:#3B6D11,stroke:#27500A,color:#fff,stroke-width:2px
-
-    subgraph DATA["1 · Data Sources (Firestore)"]
-        direction TB
-        P[products]
-        A[alerts]
-        M[movements]
-        D[dashboard]
-        ST[sales-trend]
-        SC["stock-by-category\n(local only)"]
-        CD["category-dist\n(local only)"]
-    end
-
-    subgraph ENDPOINTS["2 · REST Endpoints (Cloud Functions)"]
-        direction TB
-        E1[GET /products]
-        E2[GET /alerts]
-        E3[GET /analytics/dashboard]
-        E4["GET /analytics/sales-trend\n?period={7d|30d|90d|1a}"]
-        E5[GET /inventory/movements]
-        E6[GET /restock/suggestions]
-        E7[POST /exports]
-    end
-
-    subgraph NET["3 · Network Layer (ApiService)"]
-        direction TB
-        AS["ApiService singleton\nHTTP GET/POST/PATCH/DELETE"]
-        JWT["Authorization: Bearer idToken\nX-Store-Id: storeId\n15s timeout · ApiException"]
-        AS --> JWT
-    end
-
-    subgraph MODELS["4 · Domain Models (DTO)"]
-        direction TB
-        MP[Product · fromBackendJson]
-        MA[InventoryAlert]
-        MS[SalesDataPoint]
-        MK[DashboardStats]
-        ML[StockLevelData]
-        MC[CategoryDistribution]
-    end
-
-    subgraph NOTIFIERS["5 · Riverpod Notifiers"]
-        direction TB
-        INV["InventoryNotifier\nproducts · alerts · CRUD\nMockData fallback"]
-        ANA["AnalyticsNotifier\nsalesData · trend%\nstockLevels local\nMockData fallback"]
-        CTX["ContextNotifier\nHealthScore 0–100\ninsights · greeting\nwatches inventoryProvider"]
-        CACHE[("SharedPrefs\ntoken · audit log")]
-        INV --> ANA
-        INV --> CTX
-        CACHE --> INV
-    end
-
-    subgraph STATE["6 · Derived State"]
-        direction TB
-        TS[totalSales · avg · orders]
-        TR["salesTrend % (half-period diff)"]
-        SV[stockValue · costValue · profitMargin]
-        HS["HealthScore 0–100\n(weighted penalty)"]
-        IN["insights: urgent/warning/info"]
-        DK[dashboardStats KPIs]
-    end
-
-    subgraph UI["7 · Flutter Screens (ConsumerWidget)"]
-        direction TB
-        HOME[HomeScreen\nKPIs · HealthScore · insights]
-        ANALYTICS[AnalyticsScreen\nLineChart · BarChart · PieChart]
-        PRODUCTS[ProductsScreen\nlist · filter · CRUD]
-        RESTOCK[RestockScreen\nsuggestions · qty]
-        NOTIF[NotificationsScreen\nalerts · mark-read]
-        SETTINGS[SettingsScreen\ntheme · export · logout]
-        SCAN[ScanScreen\nML Kit / HID keyboard]
-    end
-
-    DATA      --> ENDPOINTS
-    ENDPOINTS --> NET
-    NET       --> MODELS
-    MODELS    --> NOTIFIERS
-    NOTIFIERS --> STATE
-    STATE     --> UI
-
-    class P,A,M,D,ST data
-    class SC,CD local
-    class E1,E2,E3,E4,E5,E6,E7 endpoint
-    class AS,JWT network
-    class MP,MA,MS,MK,ML,MC model
-    class INV,ANA,CTX notifier
-    class CACHE cache
-    class TS,TR,SV,HS,IN,DK state
-    class HOME,ANALYTICS,PRODUCTS,RESTOCK,NOTIF,SETTINGS,SCAN ui
-```
-
----
-
-## Diagram 2 — System Context
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TB
-    classDef actor    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef flutter  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef firebase fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef external fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-
-    OWNER["Store Owner / Employee"]
-
-    subgraph APP["Flutter Application"]
-        direction LR
-        VIEWS["Views\n(Screens + Widgets)\nConsumerWidget"]
-        NOTIFIERS_B["Notifiers\n(AsyncNotifier)\nstate = AsyncData(fn)"]
-        INFRA["Infrastructure\nApiService · PersistenceService"]
-        VIEWS -->|"ref.watch(provider)"| NOTIFIERS_B
-        NOTIFIERS_B -->|"AsyncData / Loading / Error"| VIEWS
-        NOTIFIERS_B --> INFRA
-    end
-
-    subgraph FIREBASE["Firebase Platform"]
-        AUTH_F[Firebase Auth]
-        CF["Cloud Functions\n(Express.js)"]
-        FS[Cloud Firestore]
-        STORAGE[Firebase Storage]
-        CF --> FS
-        CF --> STORAGE
-        AUTH_F --> CF
-    end
-
-    subgraph EXTERNAL["External Services"]
-        OFF[Open Food Facts API]
-        MLKIT[google_mlkit_barcode_scanning]
-        LLM[LLM API — AI Assistant]
-    end
-
-    OWNER -->|"tap / input"| VIEWS
-    INFRA -->|"HTTPS · Bearer JWT · X-Store-Id"| FIREBASE
-    INFRA -.->|"barcode lookup (no auth)"| OFF
-    INFRA -.->|"on-device ML"| MLKIT
-    INFRA -.->|"POST /ai/chat"| LLM
-
-    class OWNER actor
-    class VIEWS,NOTIFIERS_B,INFRA flutter
-    class AUTH_F,CF,FS,STORAGE firebase
-    class OFF,MLKIT,LLM external
-```
-
----
-
-## Diagram 3 — Layered Architecture
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TB
-    classDef presentation fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef business     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef model        fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef infra        fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef backend      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-
-    subgraph PRES["Presentation Layer"]
-        direction LR
-        S1[LoginScreen]
-        S2[SignUpScreen]
-        S3[HomeScreen]
-        S4[ProductsScreen]
-        S5[ScanScreen]
-        S6[RestockScreen]
-        S7[AnalyticsScreen]
-        S8[NotificationsScreen]
-        S9[SettingsScreen]
-        S10[AIAssistantScreen]
-    end
-
-    subgraph BIZ["Business Logic Layer (Riverpod AsyncNotifier)"]
-        direction LR
-        N1[AuthNotifier]
-        N2[InventoryNotifier]
-        N3[AnalyticsNotifier]
-        N4[ContextNotifier]
-        N5[StoreNotifier]
-        N6[RestockLatencyProvider]
-        N7[SettingsNotifier]
-        N8[AIAssistantNotifier]
-        N9[TrendNotifier]
-    end
-
-    subgraph MOD["Model Layer (lib/models/)"]
-        direction LR
-        M1["Product · User · InventoryAlert"]
-        M2["InventoryMovement · AnalyticsData"]
-        M3["AuditEvent · DashboardStats"]
-        M4["ProductTrendData · AIConversationMessage"]
-    end
-
-    subgraph INFRA_L["Infrastructure Layer"]
-        direction LR
-        I1["ApiService\nBearer JWT · 15s/8s timeout"]
-        I2["PersistenceService\nSharedPrefs · AuditEvent log"]
-        I3["OpenFoodFactsService\ngetExternal() no auth"]
-        I4["LLMService\nPOST /ai/chat"]
-    end
-
-    subgraph BACK["Firebase Platform"]
-        direction LR
-        B1["Firebase Auth"]
-        B2["Cloud Functions (Express)"]
-        B3["Cloud Firestore"]
-        B4["Firebase Storage"]
-    end
-
-    PRES -->|"ref.watch / ref.read.notifier"| BIZ
-    BIZ  -->|"fromBackendJson · toBackendJson"| MOD
-    BIZ  --> INFRA_L
-    INFRA_L -->|"HTTPS + JWT"| BACK
-
-    class S1,S2,S3,S4,S5,S6,S7,S8,S9,S10 presentation
-    class N1,N2,N3,N4,N5,N6,N7,N8,N9 business
-    class M1,M2,M3,M4 model
-    class I1,I2,I3,I4 infra
-    class B1,B2,B3,B4 backend
-```
-
----
-
-## Diagram 4 — MVVM Pattern
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TB
-    classDef view      fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef viewmodel fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef modelc    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-
-    subgraph VIEW["View — HomeScreen (ConsumerStatefulWidget)"]
-        V1["ref.watch(contextProvider)\n→ rebuilds on ContextState change"]
-        V2["ref.watch(inventoryProvider)\n→ rebuilds on InventoryState change"]
-        V3["ref.read(inventoryProvider.notifier)\n    .addProduct(p) — action dispatch"]
-    end
-
-    subgraph VM["ViewModel — InventoryNotifier (AsyncNotifier)"]
-        VM1["build()\n→ Future.wait([fetchProducts, fetchAlerts, fetchDashboard])"]
-        VM2["addProduct(p)\n→ try POST /products → catch fallback → _update(fn)"]
-        VM3["restockNeeded\n→ products.where(qty ≤ minStock).sortedBy(qty asc)"]
-        VM4["_generateAlerts(product, current)\n→ dedup → insert at index 0"]
-        VM5["_logAudit(action, entity, id, name, details)\n→ PersistenceService"]
-        VM6["_update(fn)\n→ state = AsyncData(fn(state.value!))"]
-    end
-
-    subgraph MODEL["Model — Product"]
-        M1["fromBackendJson(json)\n→ field mapping + type conversion"]
-        M2["toBackendJson()\n→ serialisation for writes"]
-        M3["profitMargin\n→ (salePrice - costPrice) / costPrice × 100"]
-        M4["stockStatus\n→ derived from quantity vs minStock"]
-        M5["isExpiringSoon\n→ 0 < remaining.inDays ≤ 30"]
-    end
-
-    VIEW  -->|"observe (ref.watch)"| VM
-    VIEW  -->|"dispatch (ref.read.notifier)"| VM
-    VM    -->|"fromBackendJson / toBackendJson"| MODEL
-    MODEL -->|"computed properties"| VM
-
-    class V1,V2,V3 view
-    class VM1,VM2,VM3,VM4,VM5,VM6 viewmodel
-    class M1,M2,M3,M4,M5 modelc
-```
-
----
-
-## Diagram 5 — Authentication Flow
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-sequenceDiagram
-    autonumber
-    actor User
-    participant App as Flutter App
-    participant FB as Firebase Auth
-    participant CF as Cloud Functions
-    participant SP as SharedPreferences
-
-    rect rgb(15, 110, 86)
-        Note over User,SP: LOGIN FLOW
-        User->>App: email + password
-        App->>FB: signInWithEmailAndPassword()
-        FB-->>App: FirebaseUser (fbUser)
-        App->>FB: fbUser.getIdToken()
-        FB-->>App: idToken (JWT, Google-signed)
-        App->>CF: POST /auth/login { uid }
-        CF-->>App: { uid, storeId, email, name, role }
-        App->>SP: persist idToken · storeId · uid
-        Note over App: ApiService.setAuth(idToken, storeId, uid)
-        Note over App: All requests now include<br/>Authorization: Bearer idToken<br/>X-Store-Id: storeId
-    end
-
-    rect rgb(83, 74, 183)
-        Note over User,SP: SESSION RESTORE (app restart)
-        App->>FB: currentUser != null?
-        FB-->>App: yes — fbUser exists
-        App->>FB: fbUser.getIdToken()
-        Note over FB: SDK refreshes silently if expired
-        FB-->>App: fresh idToken
-        App->>SP: read cached storeId
-        SP-->>App: storeId
-        Note over App: ApiService.setAuth(freshIdToken, storeId, uid)<br/>Full session active — no re-login prompt
-    end
-```
-
----
-
-## Diagram 6 — Barcode Scanning Architecture
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TD
-    classDef guard    fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef process  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef decision fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef result   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef web      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-
-    subgraph MOBILE["Mobile (Android / iOS) — ScanScreenMobile"]
-        CAM["CameraController\nback · ResolutionPreset.high · NV21"]
-        STREAM["startImageStream(_onCameraImage)"]
-        G1{"_isProcessing?"}
-        G2{"< 500 ms since last?"}
-        INPUT["InputImage.fromBytes\n(planes[0], NV21 metadata)"]
-        SCAN["BarcodeScanner.processImage\nEAN-13/8 · Code-128/39 · QR · UPC-A/E"]
-        G3{"rawValue ==\n_lastBarcode?"}
-        STOP["stopImageStream()\nHapticManager.success()"]
-        FIND{"findProductByBarcode\n(local O(n) search)"}
-        OFF["OpenFoodFactsService.lookup(barcode)\ngetExternal() · 8s · no auth\n→ {product_name, brands, image_url}"]
-        DETAIL[ProductDetailScreen]
-        ADD["AddProductScreen\n(pre-filled)"]
-
-        CAM --> STREAM --> G1
-        G1 -->|"yes"| SKIP1(["skip frame"])
-        G1 -->|"no"| G2
-        G2 -->|"yes"| SKIP2(["skip frame"])
-        G2 -->|"no"| INPUT --> SCAN --> G3
-        G3 -->|"yes"| SKIP3(["skip duplicate"])
-        G3 -->|"no"| STOP --> FIND
-        FIND -->|"found"| DETAIL
-        FIND -->|"not found"| OFF
-        OFF --> ADD
-    end
-
-    subgraph WEB["Web (Chrome) — ScanScreenWeb"]
-        TF["TextField (TextInputType.number)\nFocusNode auto-requested on mount"]
-        HID["USB / BT scanner → HID keyboard → focused field"]
-        SAME["Same OpenFoodFactsService.lookup() path"]
-        TF --> HID --> SAME
-        SAME --> DETAIL
-        SAME --> ADD
-    end
-
-    class G1,G2,G3 guard
-    class CAM,STREAM,INPUT,SCAN,STOP,TF,HID process
-    class FIND decision
-    class DETAIL,ADD result
-    class TF,HID,SAME web
-```
-
----
-
-## Diagram 7 — Alert Generation Architecture
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TB
-    classDef client  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef server  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef display fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef dedup   fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-
-    subgraph CLIENT["Client-Side — InventoryNotifier._generateAlerts()"]
-        direction TB
-        TRIGGER["Product state changes\n(add · update · restock · sale)"]
-        DEDUP{"same productId + type\n+ isRead=false exists?"}
-        LOW["lowStock alert\nhigh priority\nmessage: qty vs minStock"]
-        OUT["outOfStock alert\nhigh priority\nmessage: agotado"]
-        EXP["expiringSoon alert\nmedium priority\nmessage: daysLeft días"]
-        INSERT["alerts.insert(0, alert)\nO(1) prepend — newest first"]
-
-        TRIGGER --> DEDUP
-        DEDUP -->|"no — new alert"| LOW
-        DEDUP -->|"no — new alert"| OUT
-        DEDUP -->|"no — new alert"| EXP
-        DEDUP -->|"yes — skip"| SKIP(["no duplicate"])
-        LOW & OUT & EXP --> INSERT
-    end
-
-    subgraph SERVER["Server-Side — Cloud Functions"]
-        direction TB
-        TRIG_STOCK["onStockChange (Firestore trigger)\n→ LOW_STOCK / OUT_OF_STOCK"]
-        CRON_EXP["checkExpirations (daily cron)\n→ EXPIRING_SOON\n(expirationDate ≤ now + 30d)"]
-        CRON_DEAD["detectDeadStock (weekly cron)\n→ DEAD_STOCK\n(0 saleRecords in 30d)"]
-    end
-
-    subgraph DISPLAY["Display Layer"]
-        NOTIF_SCREEN["NotificationsScreen\nCRITICAL (red) · WARNING (amber) · INFO (grey)"]
-        HOME_BADGE["HomeScreen urgency badge\nhasUrgentAction\npulsing scale 0.97→1.0 · 2s loop"]
-    end
-
-    CLIENT --> DISPLAY
-    SERVER --> DISPLAY
-
-    class TRIGGER,DEDUP,LOW,OUT,EXP,INSERT client
-    class TRIG_STOCK,CRON_EXP,CRON_DEAD server
-    class NOTIF_SCREEN,HOME_BADGE display
-```
-
----
-
-## Diagram 8 — Optimistic Update Pattern
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-sequenceDiagram
-    autonumber
-    actor User
-    participant RS as RestockScreen
-    participant IN as InventoryNotifier
-    participant SP as PersistenceService
-    participant API as ApiService
-    participant CF as Cloud Functions
-
-    User->>RS: tap "Reabastecer" (qty = 5)
-    RS->>IN: restockProduct(productId, quantity: 5)
-
-    rect rgb(15, 110, 86)
-        Note over IN,SP: LOCAL UPDATE (immediate — 0 ms network wait)
-        IN->>IN: product.copyWith(quantity: current + 5, lastUpdated: now)
-        IN->>IN: state = AsyncData(s.copyWith(products: updated))
-        IN->>SP: _logAudit("RESTOCK", "product", id, name, "+5 uds")
-        IN-->>RS: UI updates instantly
-    end
-
-    rect rgb(83, 74, 183)
-        Note over IN,CF: BACKGROUND API SYNC (async Task)
-        IN->>API: POST /inventory/movements { productId, type:RESTOCK, quantity:5 }
-        API->>CF: HTTPS request
-        alt success
-            CF-->>API: 200 OK
-            API-->>IN: debugPrint("[Inventory] restockProduct synced to backend")
-        else failure
-            CF-->>API: error / timeout
-            API-->>IN: debugPrint("[Inventory] restockProduct API failed, local change preserved")
-            Note over IN: local change preserved — eventual consistency
-        end
-    end
-```
-
----
-
-## Diagram 9 — Backend API Architecture
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TD
-    classDef client     fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef middleware  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef route      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef db         fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-
-    CLIENT["Flutter Client\nApiService — Bearer JWT + X-Store-Id"]
-
-    subgraph CF["Express.js — Cloud Functions (us-central1)"]
-        direction TB
-        MW1["CORS middleware"]
-        MW2["JSON body parser"]
-        MW3["Auth middleware\nadmin.auth().verifyIdToken(token)"]
-        MW4["Role guard\nOWNER / MANAGER / EMPLOYEE"]
-
-        R_AUTH["/auth\nlogin · register · logout · /me"]
-        R_PROD["/products\nGET · POST · PATCH · DELETE (soft)"]
-        R_INV["/inventory\n/movements · /adjust"]
-        R_ALERT["/alerts\nlist · mark-read · mark-all-read"]
-        R_ANA["/analytics\n/dashboard · /sales-trend · /stock-by-category"]
-        R_TREND["/analytics/product-trend/:id\nlinear regression — Luis"]
-        R_AI["/ai/chat\nconversational assistant — Luis"]
-        R_EXP["/exports\nPDF · CSV → Firebase Storage"]
-        R_RESTOCK["/restock/suggestions"]
-        R_BATCH["/batches\nexpiration tracking"]
-        R_AUDIT["/audit"]
-
-        MW1 --> MW2 --> MW3 --> MW4
-        MW4 --> R_AUTH & R_PROD & R_INV & R_ALERT & R_ANA & R_TREND & R_AI & R_EXP & R_RESTOCK & R_BATCH & R_AUDIT
-    end
-
-    subgraph FS["Cloud Firestore /stores/{storeId}/"]
-        C1[products]
-        C2[saleRecords]
-        C3[stockMovements]
-        C4[alerts]
-        C5[batches]
-    end
-
-    CLIENT -->|"HTTPS"| MW1
-    R_PROD & R_INV & R_ALERT & R_ANA & R_TREND & R_RESTOCK & R_BATCH --> FS
-
-    class CLIENT client
-    class MW1,MW2,MW3,MW4 middleware
-    class R_AUTH,R_PROD,R_INV,R_ALERT,R_ANA,R_TREND,R_AI,R_EXP,R_RESTOCK,R_BATCH,R_AUDIT route
-    class C1,C2,C3,C4,C5 db
-```
-
----
-
-## Diagram 10 — Offline Analytics Fallback
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TD
-    classDef start    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef local    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef remote   fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef fallback fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef output   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-
-    OPEN["User opens AnalyticsScreen"]
-    BUILD["analyticsProvider.build()\nref.watch(inventoryProvider)\n← reactive: auto-rebuilds on product change"]
-
-    LOCAL_STOCK["_buildStockLevelData(products)\n✓ always available — local computation"]
-    LOCAL_CAT["_buildCategoryDistribution(products)\n✓ always available — local computation"]
-
-    FETCH["_fetchSalesTrend(range)\nGET /analytics/sales-trend?period=range"]
-
-    DEC{"API\nresponse?"}
-
-    OK["200 OK\nparse SalesDataPoint list\n(tries: data/items/results/sales/trends/records)"]
-    FAIL["failure / empty list\ndebugPrint('[Analytics] FALLBACK')"]
-    MOCK["MockData.generateSalesData(days: range.days)"]
-
-    STATE["AnalyticsState built\nsalesData · stockLevelData · categoryDistribution"]
-    RENDER["fl_chart renders\nLineChart · BarChart · PieChart"]
-
-    OPEN --> BUILD
-    BUILD --> LOCAL_STOCK & LOCAL_CAT & FETCH
-    FETCH --> DEC
-    DEC -->|"success"| OK --> STATE
-    DEC -->|"failure"| FAIL --> MOCK --> STATE
-    LOCAL_STOCK & LOCAL_CAT --> STATE
-    STATE --> RENDER
-
-    class OPEN,BUILD start
-    class LOCAL_STOCK,LOCAL_CAT local
-    class FETCH,OK remote
-    class FAIL,MOCK fallback
-    class STATE,RENDER output
-```
-
----
-
-## Diagram 11 — Restock Latency (BQ3) Algorithm
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TD
-    classDef input    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef phase    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef compute  fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef decay    fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef output   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-
-    ALERTS["Input: LOW_STOCK / OUT_OF_STOCK alerts\nfor productId"]
-    MOVEMENTS["Input: InventoryMovements (RESTOCK)\nfor same productId"]
-
-    subgraph P1["Phase 1 — Historical Cycles"]
-        P1A["For each alert: find next RESTOCK\n(createdAt ≥ alert.createdAt)"]
-        P1B["delta = restock.createdAt − alert.createdAt (inDays)"]
-        P1C["lastCycleDays = most recent delta\naveragedays = mean(all deltas)"]
-        P1A --> P1B --> P1C
-    end
-
-    subgraph P2["Phase 2 — Recommendation"]
-        P2A["deficitRatio = (minStock − quantity) / minStock\n(clamped 0..1)"]
-        P2B["ratioDays = round(7 − deficitRatio × 6)\n(clamped 1..7)"]
-        P2C{"SALE movements\nin last 14 days?"}
-        P2D["daily = totalSold(14d) / 14.0\nvelocityDays = floor(quantity / daily)\n(clamped 0..30)\nrecommendedDays = min(ratioDays, velocityDays)"]
-        P2E["recommendedDays = ratioDays"]
-        P2A --> P2B --> P2C
-        P2C -->|"yes"| P2D
-        P2C -->|"no"| P2E
-    end
-
-    subgraph P3["Phase 3 — Time Decay"]
-        P3A["elapsedHours = now − product.lastUpdated"]
-        P3B{"elapsedHours ≥ 12?"}
-        P3C["reduction = elapsedHours ÷ 12\nadjustedDays = max(0, days − reduction)"]
-        P3D["days unchanged"]
-        P3A --> P3B
-        P3B -->|"yes"| P3C
-        P3B -->|"no"| P3D
-    end
-
-    DISPLAY["Display: 'Reabastecer en X días'\n(AlertCardRestockDaysV2 · ProductCardRestockDaysV2)\nQty snapshot parsed via regex from alert message"]
-
-    ALERTS & MOVEMENTS --> P1
-    P1 --> P2
-    P2 --> P3
-    P3 --> DISPLAY
-
-    class ALERTS,MOVEMENTS input
-    class P1A,P1B,P1C,P2A,P2B,P2C,P2D,P2E phase
-    class P3A,P3B,P3C,P3D decay
-    class DISPLAY output
-```
-
----
-
-## Diagram 12 — HealthScore Computation
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart LR
-    classDef input   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef compute fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef band    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef output  fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-
-    I1["outOfStock / total\n× 40 (dominant)"]
-    I2["lowStock / total\n× 25"]
-    I3["expiring / total\n× 20"]
-    I4["unreadAlerts / 10\n.clamp(0, 15)"]
-
-    PENALTY["penalty = sum of all four terms"]
-    SCORE["score = (100 − penalty).clamp(0, 100).toInt()"]
-
-    B1["≥ 85 → Excelente\n0xFF30D158 (green)"]
-    B2["≥ 65 → Bueno\n0xFF34C759 (light green)"]
-    B3["≥ 45 → Regular\n0xFFFF9F0A (amber)"]
-    B4["≥ 20 → Crítico\n0xFFFF453A (red)"]
-    B5["< 20 → Alerta Máxima\n0xFFFF2D55 (deep red)"]
-
-    RING["HomeScreen\nCustomPainter arc\n−π/2 → 2π × score/100"]
-
-    I1 & I2 & I3 & I4 --> PENALTY --> SCORE
-    SCORE --> B1 & B2 & B3 & B4 & B5
-    B1 & B2 & B3 & B4 & B5 --> RING
-
-    class I1,I2,I3,I4 input
-    class PENALTY,SCORE compute
-    class B1,B2,B3,B4,B5 band
-    class RING output
-```
-
----
-
-## Diagram 13 — Product Trend Analysis Flow
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TD
-    classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef cf      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef model   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef widget  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-
-    PS["ProductsScreen\n(ProductCard with optional trendData)"]
-
-    TN["TrendNotifier\nFutureProvider.family keyed by productId\nref.keepAlive() 15 min cache"]
-
-    subgraph CF_TREND["Cloud Function — GET /analytics/product-trend/:id?days=30"]
-        direction TB
-        CF1["Query stockMovements\nlast 30 days for productId"]
-        CF2["Group by calendar day\n→ {date, cumulativeQty, dailySales}"]
-        CF3["Linear regression (least squares)\n→ slopePerDay"]
-        CF4["slopePerDay > 0.5 → UP\nslopePerDay < −0.5 → DOWN\nelse → STABLE"]
-        CF5["changePercent = (sum last15d − sum first15d) / sum first15d × 100"]
-        CF1 --> CF2 --> CF3 --> CF4 --> CF5
-    end
-
-    PTD["ProductTrendData\nproductId · history · slopePerDay\ndirection · changePercent · isSignificant"]
-
-    subgraph BADGE["ProductTrendBadge widget"]
-        direction LR
-        W1["UP → '↑ +X%' (0xFF34C759)"]
-        W2["DOWN → '↓ −X%' (0xFFFF443A)"]
-        W3["STABLE → '→ stable' (0xFF8E8E93)"]
-        W4["isSignificant → border pulses\nAnimationController 1.5s"]
-        W5["loading → 40×20 skeleton"]
-    end
-
-    PS -->|"productId"| TN
-    TN -->|"GET"| CF_TREND
-    CF_TREND --> PTD
-    PTD --> BADGE
-
-    class PS screen
-    class TN notif
-    class CF1,CF2,CF3,CF4,CF5 cf
-    class PTD model
-    class W1,W2,W3,W4,W5 widget
-```
-
----
-
-## Diagram 14 — AI Assistant Architecture
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-flowchart TD
-    classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef service fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
-    classDef cf      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef model   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-
-    SCREEN["AIAssistantScreen\nListView.builder · user bubble (right)\nassistant bubble (left)\nthinking animation (3 dots)\nsuggested action chips\nclear history button"]
-
-    subgraph NOTIFIER["AIAssistantNotifier"]
-        N1["ref.watch(inventoryProvider)"]
-        N2["ref.watch(contextProvider)"]
-        N3["_buildInventoryContext(inv, ctx)\n→ system prompt with:\n  products · outOfStock · lowStock\n  expiring · HealthScore · alerts"]
-        N1 & N2 --> N3
-    end
-
-    LLM_SVC["LLMService\nPOST /ai/chat { messages, context }"]
-
-    subgraph CF_AI["Cloud Function — POST /ai/chat"]
-        CF1["Receives conversation history\n+ inventory context string"]
-        CF2["Calls configured LLM provider"]
-        CF3["Response: { reply, suggestedActions? }"]
-        CF1 --> CF2 --> CF3
-    end
-
-    MSG["AIConversationMessage\nid · role (user/assistant/system)\ncontent · timestamp\nsuggestedActions? · isLoading"]
-
-    SCREEN -->|"user message"| NOTIFIER
-    NOTIFIER --> LLM_SVC
-    LLM_SVC --> CF_AI
-    CF_AI --> MSG
-    MSG --> SCREEN
-
-    class SCREEN screen
-    class N1,N2,N3 notif
-    class LLM_SVC service
-    class CF1,CF2,CF3 cf
-    class MSG model
-```
-
----
-
-## Diagram 15 — Registration Flow
-
-```mermaid
-%%{init: {'theme':'base', 'themeVariables': {'fontSize': '14px', 'fontFamily': 'Arial', 'lineColor': '#6B7280'}}}%%
-sequenceDiagram
-    autonumber
-    actor User
-    participant SU as SignUpScreen
-    participant AN as AuthNotifier
-    participant CF as Cloud Functions
-    participant FB as Firebase Auth
-    participant SP as SharedPreferences
-
-    User->>SU: fill 7-field form + accept terms
-    Note over SU: Validate: name · email @<br/>password ≥8 · confirm match<br/>storeName · isSignUpValid
-    SU->>AN: signUp()
-
-    rect rgb(15, 110, 86)
-        Note over AN,CF: STEP 1 — Backend account creation
-        AN->>CF: POST /auth/register { name, email, password, storeName, storeAddress?, storePhone? }
-        CF-->>AN: { uid, storeId, email, name, role }
-    end
-
-    rect rgb(83, 74, 183)
-        Note over AN,FB: STEP 2 — Firebase session
-        AN->>FB: signInWithEmailAndPassword(email, password)
-        FB-->>AN: FirebaseUser
-        AN->>FB: fbUser.getIdToken()
-        FB-->>AN: idToken (JWT)
-    end
-
-    rect rgb(133, 79, 11)
-        Note over AN,SP: STEP 3 — Session persistence
-        AN->>SP: ApiService.setAuth(idToken, storeId, uid)
-        SP-->>AN: persisted
-    end
-
-    AN-->>SU: state.isAuthenticated = true
-    SU->>SU: ref.listen → Navigator.pop → HomeScreen
-```
-
----
-
-*End of diagrams — InventarIA Sprint 2*
-
+**`stock-by-category` and `category-distribution` charts are local-only.** The corresponding Cloud Functions endpoints exist in `api_constants.dart` but return `404`. Both datasets are computed client-side from the product list inside `AnalyticsNotifier`, and the charts render without any network call. This is documented at Stage 1 of the pipeline and is the intended behaviour until the backend endpoints are implemented.
