@@ -94,32 +94,7 @@ InventarIA implements a **hybrid analytics pipeline** that combines server-side 
 ---
 
 ### 2.1 End-to-End Pipeline Diagram
-
-```
-┌──────────────────────────────────────────────────────────────────────────────────┐
-│                       INVENTARIA ANALYTICS PIPELINE — SPRINT 2                   │
-└──────────────────────────────────────────────────────────────────────────────────┘
-
-   STAGE 1                   STAGE 2                STAGE 3             STAGE 4
- ─ Data Sources ──────────  ─ Backend Agg. ──────  ─ REST API ──────  ─ Network ──
- Firestore                   Cloud Functions         Express.js          ApiService
-   /products         ──>     Dashboard KPIs  ──>   /analytics/   ──>  Bearer JWT
-   /saleRecords              Sales Trend             dashboard           X-Store-Id
-   /stockMovements           Stock x Category        /sales-trend        15 s timeout
-   /alerts                   Category Dist.          /stock-by-cat       debugPrint
-   /appEvents                Export Builder          /exports            telemetry
-   /batches
-
-   STAGE 5                   STAGE 6                STAGE 7             STAGE 8
- ─ DTO Mapping ───────────  ─ Repository ─────────  ─ ViewModel ─────  ─ Views ───
- Product.fromBackendJson()   InventoryNotifier        Computed             HomeScreen
-   sellingPrice  ──>         AnalyticsNotifier  ──>  properties    ──>  HealthScore
-   → salePrice               ContextNotifier          totalSales           ring
-   currentStock  ──>         RestockLatency           salesTrend %         Analytics
-   → quantity                Provider                 profitMargin         LineChart
-   isDeleted     ──>         PersistenceService       HealthScore          RestockScreen
-   → isActive    (fallback)  AuditEvent log           ContextInsights      Priority list
-```
+<img width="4452" height="1520" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/ca042404-b257-4d3e-8026-138b6a22a278" />
 
 **Rationale:** Eight discrete stages enforce strict separation of concerns. Each stage has one responsibility: Firestore persists raw events, Cloud Functions aggregate, the API serialises, DTOs map field names and types, Repositories handle connectivity, Notifiers compute derived metrics, and Views render. Swapping the backend from Cloud Functions to a custom server would affect only Stages 2–3, with zero impact on Stages 5–8.
 
