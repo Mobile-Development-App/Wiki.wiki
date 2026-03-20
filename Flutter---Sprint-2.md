@@ -98,18 +98,18 @@ The pipeline has seven stages that flow strictly left-to-right: Firestore collec
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef data     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef endpoint fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef network  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef model    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef notifier fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef state    fill:#993C1D,stroke:#712B13,color:#fff,stroke-width:2px
-    classDef ui       fill:#3B6D11,stroke:#27500A,color:#fff,stroke-width:2px
-    classDef cache    fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
-    classDef local    fill:#3C3489,stroke:#26215C,color:#fff,stroke-width:2px
+    classDef data     fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef endpoint fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef network  fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
+    classDef model    fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
+    classDef notifier fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef state    fill:#FAECE7,stroke:#993C1D,color:#111,stroke-width:2px
+    classDef ui       fill:#EAF3DE,stroke:#3B6D11,color:#111,stroke-width:2px
+    classDef cache    fill:#F1EFE8,stroke:#5F5E5A,color:#111,stroke-width:2px
+    classDef local    fill:#EEEDFE,stroke:#3C3489,color:#111,stroke-width:2px
 
     subgraph DATA["1 · Data Sources (Firestore — /stores/{storeId}/)"]
         direction LR
@@ -366,14 +366,14 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef start    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef local    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef remote   fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef fallback fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef output   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef start    fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef local    fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef remote   fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef fallback fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
+    classDef output   fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
     OPEN["User opens AnalyticsScreen"]
     BUILD["analyticsProvider.build()\nref.watch(inventoryProvider)\n← reactive: auto-rebuilds on every product change"]
@@ -449,13 +449,13 @@ InventarIA adopts a **layered MVVM architecture** with strict unidirectional dep
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TB
-    classDef actor    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef flutter  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef firebase fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef external fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef actor    fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef flutter  fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef firebase fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef external fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
     OWNER["Store Owner / Employee"]
 
@@ -500,14 +500,14 @@ flowchart TB
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TB
-    classDef presentation fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef business     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef model        fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef infra        fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef backend      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef presentation fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef business     fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef model        fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
+    classDef infra        fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef backend      fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
     subgraph PRES["Presentation Layer — ConsumerWidget · ref.watch(provider)"]
         direction LR
@@ -555,12 +555,12 @@ flowchart TB
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TB
-    classDef view      fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef viewmodel fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef modelc    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef view      fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef viewmodel fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef modelc    fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
     subgraph VIEW["View — HomeScreen (ConsumerStatefulWidget)"]
         direction LR
@@ -596,7 +596,7 @@ flowchart TB
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280',
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280',
     'actorTextColor': '#ffffff', 'actorBkg': '#185FA5',
     'actorBorder': '#0C447C', 'labelTextColor': '#ffffff',
     'noteBkgColor': '#0F6E56', 'noteTextColor': '#ffffff',
@@ -648,15 +648,15 @@ sequenceDiagram
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef guard    fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef process  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef decision fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef result   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef web      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef skip     fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
+    classDef guard    fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
+    classDef process  fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef decision fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef result   fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef web      fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
+    classDef skip     fill:#F1EFE8,stroke:#5F5E5A,color:#111,stroke-width:2px
 
     subgraph MOBILE["Mobile (Android / iOS) — ScanScreenMobile · scan_screen_mobile.dart"]
         direction TB
@@ -714,13 +714,13 @@ flowchart TD
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TB
-    classDef client  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef server  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef display fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef skip    fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
+    classDef client  fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef server  fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
+    classDef display fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef skip    fill:#F1EFE8,stroke:#5F5E5A,color:#111,stroke-width:2px
 
     subgraph CLIENT["Client-Side — InventoryNotifier._generateAlerts() · inventory_provider.dart"]
         direction TB
@@ -767,7 +767,7 @@ flowchart TB
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280',
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280',
     'actorTextColor': '#ffffff', 'actorBkg': '#185FA5',
     'actorBorder': '#0C447C', 'labelTextColor': '#ffffff',
     'noteBkgColor': '#0F6E56', 'noteTextColor': '#ffffff',
@@ -819,13 +819,13 @@ sequenceDiagram
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef client     fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef middleware  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef route      fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef db         fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
+    classDef client     fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef middleware  fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
+    classDef route      fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef db         fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
 
     CLIENT["Flutter Client — ApiService\nBearer JWT + X-Store-Id\nhttps://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api"]
 
@@ -957,14 +957,14 @@ Frames are processed through `google_mlkit_barcode_scanning`:
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef input    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef phase    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef decision fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef decay    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef output   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef input    fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef phase    fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef decision fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef decay    fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
+    classDef output   fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
     subgraph INPUTS["Inputs — RestockLatencyProvider"]
         direction LR
@@ -1041,17 +1041,17 @@ This freezes the estimate at send-time, decoupling the display from later produc
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart LR
-    classDef input   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef compute fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef b1      fill:#27500A,stroke:#173404,color:#fff,stroke-width:2px
-    classDef b2      fill:#3B6D11,stroke:#27500A,color:#fff,stroke-width:2px
-    classDef b3      fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef b4      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef b5      fill:#791F1F,stroke:#501313,color:#fff,stroke-width:2px
-    classDef output  fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
+    classDef input   fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef compute fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef b1      fill:#EAF3DE,stroke:#27500A,color:#111,stroke-width:2px
+    classDef b2      fill:#EAF3DE,stroke:#3B6D11,color:#111,stroke-width:2px
+    classDef b3      fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef b4      fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
+    classDef b5      fill:#F7C1C1,stroke:#791F1F,color:#111,stroke-width:2px
+    classDef output  fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
     subgraph INPUTS["Penalty Inputs (HealthScore.compute)"]
         direction TB
@@ -1140,14 +1140,14 @@ flowchart LR
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef cf      fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef model   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef widget  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef screen  fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef notif   fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef cf      fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef model   fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
+    classDef widget  fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
     PS["ProductsScreen · ProductDetailScreen\n(ProductCard with optional trendData param — additive, no structural change)"]
     TN["TrendNotifier\nFutureProvider.family keyed by productId\nref.keepAlive() → 15 min in-session cache"]
@@ -1188,14 +1188,14 @@ flowchart TD
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280'
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart TD
-    classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
-    classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef service fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
-    classDef cf      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef model   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
+    classDef screen  fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
+    classDef notif   fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
+    classDef service fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
+    classDef cf      fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
+    classDef model   fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
     SCREEN["AIAssistantScreen · ai_assistant_screen.dart\nListView.builder conversation history\nuser bubble (right · teaGreen 15% opacity)\nassistant bubble (left · surface2)\nthinking animation (3 dots · isLoading)\nsuggested action chips below responses\nclear history with AlertDialog confirmation"]
 
@@ -1261,7 +1261,7 @@ flowchart TD
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#ffffff', 'lineColor': '#6B7280',
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280',
     'actorTextColor': '#ffffff', 'actorBkg': '#185FA5',
     'actorBorder': '#0C447C', 'labelTextColor': '#ffffff',
     'noteBkgColor': '#0F6E56', 'noteTextColor': '#ffffff',
