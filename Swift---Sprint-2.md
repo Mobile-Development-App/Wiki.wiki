@@ -137,7 +137,6 @@ Usuario selecciona "Mes" en AnalyticsView
 
 ## Pagina 3: Architectural Design
 
-```markdown
 # Architectural Design - Sprint 2
 
 ## 1. Arquitectura general del sistema
