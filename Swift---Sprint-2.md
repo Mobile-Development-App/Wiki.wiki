@@ -89,3 +89,31 @@ flowchart TD
     F1 --> G1 & G2
     F2 --> G3 & G4
 
+
+## Componentes del Pipeline
+1. Recolección de datos (Backend)
+Firebase Firestore almacena todos los datos transaccionales: productos, ventas, movimientos de stock, alertas
+Cloud Functions procesan y agregan datos en tiempo real (totales de ventas, conteo de alertas, stock por categoría)
+Los datos se exponen via REST API con endpoints específicos para cada tipo de analítica
+2. Transporte (Networking Layer)
+APIClient maneja todas las peticiones HTTP con autenticación automática (Bearer token de Firebase Auth + X-Store-Id header)
+NetworkMonitor (NWPathMonitor) detecta conectividad en tiempo real para decidir si consultar la API o el cache local
+APIResponse<T> wrapper genérico parsea la respuesta estandarizada del backend { success, data, error, pagination }
+3. Transformación (DTOs → Domain Models)
+DTOs (DashboardDTO, SalesTrendItemDTO, StockByCategoryDTO) mapean el JSON del backend, incluyendo conversión de Firestore Timestamps ({ _seconds, _nanoseconds }) a Date de Swift
+El método .toDomain() en cada DTO convierte a modelos de dominio limpios que la capa de UI consume
+4. Almacenamiento y Cache (Repository + Persistence)
+AnalyticsRepository implementa el patrón online-first con fallback offline: intenta cargar del API, si falla usa datos cacheados
+PersistenceService almacena datos localmente usando Codable + FileManager con metadata de cache (timestamp, staleness check)
+5. Procesamiento (ViewModels)
+AnalyticsViewModel calcula métricas derivadas automáticamente:
+salesTrend: porcentaje de cambio entre primera y segunda mitad del periodo
+totalSales: suma acumulada
+averageDailySales: promedio diario
+InventoryViewModel genera alertas context-aware y calcula sugerencias de reabastecimiento
+6. Visualización (Views)
+Charts framework (iOS 16+) renderiza gráficos interactivos: líneas de tendencia, barras por categoría, distribución pie
+Selector de periodo: el usuario puede elegir Semana/Mes/Trimestre/Año, y el pipeline recalcula todo automáticamente
+Exportación: generación de reportes CSV/Excel descargables via endpoint del backend
+Flujo de datos para BQ2 (Tendencia de ventas)
+
