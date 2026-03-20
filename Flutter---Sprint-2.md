@@ -19,7 +19,7 @@
 
 This section lists all fourteen Business Questions selected for Sprint 2. Each is classified following the course taxonomy and is traceable to precise code artifacts in the Flutter front-end (`lib/`) and the Firebase Cloud Functions back-end (`us-central1`).
 
-
+> **Sprint 1 Feedback Note:** No structural changes were required to the BQ definitions. BQ3 was extended with a 14-day velocity algorithm (`_recommendFromQuantity`) that estimates days until stockout from recent sales movements, increasing its actionability beyond a simple day counter.
 
 ---
 
@@ -102,7 +102,7 @@ The pipeline has seven stages that flow strictly left-to-right: Firestore collec
 }}}%%
 flowchart TD
     classDef data     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef endpoint fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef endpoint fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef network  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
     classDef model    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
     classDef notifier fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
@@ -371,7 +371,7 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 flowchart TD
     classDef start    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef local    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef remote   fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef remote   fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef fallback fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
     classDef output   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
 
@@ -454,7 +454,7 @@ InventarIA adopts a **layered MVVM architecture** with strict unidirectional dep
 flowchart TB
     classDef actor    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef flutter  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef firebase fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef firebase fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef external fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
 
     OWNER["Store Owner / Employee"]
@@ -506,7 +506,7 @@ flowchart TB
     classDef presentation fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef business     fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
     classDef model        fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
-    classDef infra        fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef infra        fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef backend      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
 
     subgraph PRES["Presentation Layer — ConsumerWidget · ref.watch(provider)"]
@@ -653,7 +653,7 @@ sequenceDiagram
 flowchart TD
     classDef guard    fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
     classDef process  fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef decision fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef decision fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef result   fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef web      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
     classDef skip     fill:#5F5E5A,stroke:#444441,color:#fff,stroke-width:2px
@@ -824,7 +824,7 @@ sequenceDiagram
 flowchart TD
     classDef client     fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef middleware  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
-    classDef route      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef route      fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef db         fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
 
     CLIENT["Flutter Client — ApiService\nBearer JWT + X-Store-Id\nhttps://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api"]
@@ -962,7 +962,7 @@ Frames are processed through `google_mlkit_barcode_scanning`:
 flowchart TD
     classDef input    fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef phase    fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef decision fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef decision fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef decay    fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
     classDef output   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
 
@@ -1048,7 +1048,7 @@ flowchart LR
     classDef compute fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
     classDef b1      fill:#27500A,stroke:#173404,color:#fff,stroke-width:2px
     classDef b2      fill:#3B6D11,stroke:#27500A,color:#fff,stroke-width:2px
-    classDef b3      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef b3      fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef b4      fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
     classDef b5      fill:#791F1F,stroke:#501313,color:#fff,stroke-width:2px
     classDef output  fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
@@ -1145,7 +1145,7 @@ flowchart LR
 flowchart TD
     classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef cf      fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef cf      fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef model   fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
     classDef widget  fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
 
@@ -1193,7 +1193,7 @@ flowchart TD
 flowchart TD
     classDef screen  fill:#185FA5,stroke:#0C447C,color:#fff,stroke-width:2px
     classDef notif   fill:#0F6E56,stroke:#085041,color:#fff,stroke-width:2px
-    classDef service fill:#854F0B,stroke:#633806,color:#fff,stroke-width:2px
+    classDef service fill:#854F0B,stroke:#633806,color:#111,stroke-width:2px
     classDef cf      fill:#534AB7,stroke:#3C3489,color:#fff,stroke-width:2px
     classDef model   fill:#A32D2D,stroke:#791F1F,color:#fff,stroke-width:2px
 
@@ -1388,19 +1388,3 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 | Alert system | Dual-sourced (client + server), dedup, 3 client-side types, priority grouping, urgency badge | Brayan | Done |
 
 ---
-
-### 4.2 Implementation Notes
-
-**MockData is explicitly labelled.** Every fallback path emits `[FALLBACK]`; every successful backend sync emits `✅`. The terminal log is the runtime audit trail distinguishing real data from fallback data.
-
-**BQ3 widgets are additive.** `ProductCardRestockDaysV2` and `AlertCardRestockDaysV2` do not modify existing `ProductCard` or `AlertCard` to prevent regressions. They can be swapped in per screen incrementally.
-
-**`profitMargin` is never stored.** It is a pure computed property on `Product` derived from `salePrice` and `costPrice` at read time, guaranteeing it reflects the latest price data without any synchronisation logic.
-
-**The Firebase ID Token — not the UID — is persisted.** `SharedPreferences` stores the JWT so that `ApiService` can inject it immediately on session restore without waiting for `getIdToken()` to resolve. The token is refreshed silently by the Firebase SDK if expired.
-
-**Luis's features are additive by design.** `ProductTrendBadge` is injected as an optional parameter on the existing `ProductCard` — no structural changes to the card. `AIAssistantScreen` is a standalone tab in `MainTabView` with its own isolated provider tree, carrying no coupling to any existing Notifier beyond read-only observation of `inventoryProvider` and `contextProvider`.
-
-**`stockHealthPercent`** is surfaced by `ContextState` as `(total - critical - warning) / total * 100`, providing a complementary linear metric to `HealthScore` that measures the raw proportion of products with fully healthy stock, without the penalty weighting.
-
-**`stock-by-category` and `category-distribution` charts are local-only.** The corresponding Cloud Functions endpoints exist in `api_constants.dart` but return `404`. Both datasets are computed client-side from the product list inside `AnalyticsNotifier`, and the charts render without any network call. This is documented at Stage 1 of the pipeline and is the intended behaviour until the backend endpoints are implemented.
