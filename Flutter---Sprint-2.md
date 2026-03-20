@@ -70,20 +70,6 @@ This section lists all fourteen Business Questions selected for Sprint 2. Each i
 | **BQ13** | At which points in the restocking workflow does the user spend the most time or abandon the flow? | The funnel is: low-stock alert generated → `NotificationsScreen` opened → `RestockScreen` opened → quantity adjusted → `restockProduct()` called. `AuditEvent` timestamps at each stage enable dropout analysis. |
 | **BQ14** | For users with frequent manual corrections, which automated recommendations could reduce correction frequency? | `ContextNotifier._buildInsights()` already flags `profitMargin < 10 && profitMargin > 0` as an "Oportunidad de Margen" insight. Extending the same pattern to products with recurring `ADJUST` movements would produce targeted correction-reduction recommendations without requiring additional backend endpoints. |
 
----
-
-### 1.6 Summary
-
-| Type | Count | Focus |
-|------|-------|-------|
-| Type 1 — Telemetry | 2 | System latency and crash identification |
-| Type 2 — UX Improvement | 4 | Insights displayed directly to users |
-| Type 3 — Feature Analysis | 4 | Evaluating feature effectiveness |
-| Type 4 — Data Benefits | 2 | Aggregated insights for external value |
-| Mixed | 2 | Cross-cutting UX + business optimisation |
-| **Total** | **14** | |
-
----
 
 ## 2. Analytics Pipeline (AP)
 
@@ -1383,8 +1369,7 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 | Authentication | Firebase Auth + JWT + X-Store-Id + session restore + error mapping + password reset | Daniel | Done |
 | Registration | 7-field form + backend POST + inline validation + auto-login on success | Brayan | Done |
 | Settings screen | Profile, store data, notification toggles, export, logout with confirmation | Brayan | Done |
-| Backend integration | ApiService: parallel fetch, fallback chain, `_extractList`, `parseDate`, 15s/8s timeouts | Brayan | Done |
-| Data visualisation | fl_chart: LineChart + BarChart (safe truncation) + PieChart (10-colour) + empty-state guards | Brayan | Done |
-| Alert system | Dual-sourced (client + server), dedup, 3 client-side types, priority grouping, urgency badge | Brayan | Done |
+| Backend integration | ApiService: parallel fetch, fallback chain, `_extractList`, `parseDate` | Brayan | Done |
+
 
 ---
