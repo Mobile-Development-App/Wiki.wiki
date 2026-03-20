@@ -17,58 +17,65 @@
 
 ### Overview
 
-This section lists all fourteen Business Questions selected for Sprint 2. Each is classified following the course taxonomy and is traceable to precise code artifacts in the Flutter front-end (`lib/`) and the Firebase Cloud Functions back-end (`us-central1`).
+This section lists all fourteen Business Questions defined in Sprint 1 and carried into Sprint 2. Each question is classified by type, includes a rationale tracing it to specific code artifacts, and is labelled with its current implementation status in the analytics system.
 
 > **Sprint 1 Feedback Note:** No structural changes were required to the BQ definitions. BQ3 was extended with a 14-day velocity algorithm (`_recommendFromQuantity`) that estimates days until stockout from recent sales movements, increasing its actionability beyond a simple day counter.
+
+> **Implementation status key — used in the tables below:**
+> - ✅ **Surfaced in UI** — the answer is actively displayed to the user in a screen or widget this sprint.
+> - 📊 **Data collected** — the necessary data is being captured (logs, audit events, Firestore fields) and will feed a dashboard in a future sprint.
 
 ---
 
 ### 1.1 Type 1 — App Telemetry
 
-| ID | Question | Rationale |
-|----|----------|-----------|
-| **BQ1** | What is the average response latency between the Flutter client sending an API request and receiving a parsed response from Firebase Cloud Functions? | `ApiService` logs every request entry (`[API] GET/POST <uri>`) and response (`[API] <statusCode> <uri>`) via `debugPrint`. A hard `Duration(seconds: 15)` timeout on all verbs — GET, POST, PATCH, DELETE — establishes the SLA ceiling. Header-state diagnostics (`Auth: present\|MISSING · X-Store-Id: <value>\|MISSING`) expose authentication failures before they propagate. |
-| **BQ2** | Which app screens generate the most frequent crashes or unhandled errors during inventory updates? | Every `catch` block in `InventoryNotifier`, `AnalyticsNotifier`, and `ContextNotifier` emits a structured `[FALLBACK — <reason>]` log naming the failed operation and exception. This constitutes the client-side telemetry stream that maps error events to screen-level operations. |
+| ID | Question | Rationale | Status |
+|----|----------|-----------|--------|
+| **BQ1** | What is the average response latency between the Flutter client sending an API request and receiving a parsed response from Firebase Cloud Functions? | `ApiService` logs every request entry (`[API] GET/POST <uri>`) and response (`[API] <statusCode> <uri>`) via `debugPrint`. A hard `Duration(seconds: 15)` timeout on all verbs establishes the SLA ceiling. Header-state diagnostics expose authentication failures before they propagate. | 📊 Data collected |
+| **BQ2** | Which app screens generate the most frequent crashes or unhandled errors during inventory updates? | Every `catch` block in `InventoryNotifier`, `AnalyticsNotifier`, and `ContextNotifier` emits a structured `[FALLBACK — <reason>]` log naming the failed operation and exception. This constitutes the client-side telemetry stream that maps error events to screen-level operations. | 📊 Data collected |
 
 ---
 
 ### 1.2 Type 2 — Direct User Experience Improvement
 
-| ID | Question | Rationale |
-|----|----------|-----------|
-| **BQ3** | For a user receiving a low-stock alert, how many days pass before they actually restock that specific product? | Surfaced in `RestockScreen` as *"Reabastecer en X días"*. `RestockLatencyProvider` pairs each `InventoryAlert.createdAt` (type `LOW_STOCK` or `OUT_OF_STOCK`) against the next `InventoryMovement` of type `RESTOCK` for the same `productId`, computing `lastCycleDays`, `averageDays`, and a velocity-adjusted `recommendedDays`. |
-| **BQ4** | Which products approaching expiration does the user prioritize for action after receiving a notification? | `ContextNotifier._buildInsights()` generates an `expiringSoon` insight naming the product with the soonest `expirationDate` and its exact day count. `RestockScreen` renders a dedicated expiring-products section; the countdown badge transitions from amber (`0xFFFF9F0A`) to red (`0xFFFF453A`) when `daysLeft <= 7`. |
-| **BQ5** | Which screens or actions does a specific user interact with most during peak business hours? | `ContextNotifier._greeting()` reads `DateTime.now().hour` and produces a time-contextual greeting: `hour < 12 → 'Buenos días'`, `hour < 18 → 'Buenas tardes'`, `else → 'Buenas noches'`. `ContextualInsight` objects are sorted by `InsightPriority` and surface the highest-urgency action first. |
-| **BQ6** | When a user manually corrects inventory, which products are adjusted and by how much? | `InventoryNotifier._logAudit()` appends an `AuditEvent` with fields `userId`, `action`, `entityType`, `entityId`, `entityName`, and `details` to `PersistenceService` on every write operation (`addProduct`, `updateProduct`, `restockProduct`, `recordSale`, `deleteProduct`). This produces a per-product correction history available even offline. |
+| ID | Question | Rationale | Status |
+|----|----------|-----------|--------|
+| **BQ3** | For a user receiving a low-stock alert, how many days pass before they actually restock that specific product? | Surfaced in `RestockScreen` as *"Reabastecer en X días"*. `RestockLatencyProvider` pairs each `InventoryAlert.createdAt` (type `LOW_STOCK` or `OUT_OF_STOCK`) against the next `InventoryMovement` of type `RESTOCK` for the same `productId`, computing `lastCycleDays`, `averageDays`, and a velocity-adjusted `recommendedDays`. | ✅ Surfaced in UI |
+| **BQ4** | Which products approaching expiration does the user prioritize for action after receiving a notification? | `ContextNotifier._buildInsights()` generates an `expiringSoon` insight naming the product with the soonest `expirationDate` and its exact day count. `RestockScreen` renders a dedicated expiring-products section; the countdown badge transitions from amber (`0xFFFF9F0A`) to red (`0xFFFF453A`) when `daysLeft <= 7`. | ✅ Surfaced in UI |
+| **BQ5** | Which screens or actions does a specific user interact with most during peak business hours? | `ContextNotifier._greeting()` reads `DateTime.now().hour` and produces a time-contextual greeting, surfacing the highest-urgency contextual insight first. `AuditEvent` entries record tab-navigation timestamps for future aggregation. | 📊 Data collected |
+| **BQ6** | When a user manually corrects inventory, which products are adjusted and by how much? | `InventoryNotifier._logAudit()` appends an `AuditEvent` with fields `userId`, `action`, `entityType`, `entityId`, `entityName`, and `details` to `PersistenceService` on every write operation (`addProduct`, `updateProduct`, `restockProduct`, `recordSale`, `deleteProduct`). | ✅ Surfaced in UI |
 
 ---
 
 ### 1.3 Type 3 — Feature Analysis
 
-| ID | Question | Rationale |
-|----|----------|-----------|
-| **BQ7** | How does barcode scanning compare to manual entry in terms of inventory accuracy over 30 days? | Products registered via the ML Kit scanner carry a non-empty `barcode` field in Firestore (`product.barcode.isNotEmpty`). Downstream error signals — later `stockMovements` of type `ADJUST`, duplicate-merge events, repeated manual edits — are segmentable by registration method to quantify accuracy differences. |
-| **BQ8** | Which analytical features are accessed regularly and which are rarely used? | The five-tab `MainTabView` routes to `HomeScreen`, `ProductsScreen`, `ScanScreen`, `RestockScreen`, and `AnalyticsScreen`. Tab-navigation events captured in `AuditEvent` entries provide weekly engagement counts per feature. |
-| **BQ9** | For stores acting on predictive restock suggestions, how does stockout frequency change? | `InventoryState.restockNeeded` filters `products.where(p => p.quantity <= p.minStock && p.isActive).sortedBy(p => p.quantity)`. After `restockProduct()` executes, `DashboardStats.outOfStockCount` and `activeAlerts` can be compared before/after to measure stockout reduction. |
-| **BQ10** | Which pain points are most commonly encountered across accounts? | `PersistenceService.logAuditEvent()` records every significant user action locally. Aggregated `AuditEvent.action` frequency identifies where users spend the most time or trigger the most manual corrections — inputs to Sprint 3 prioritisation. |
+| ID | Question | Rationale | Status |
+|----|----------|-----------|--------|
+| **BQ7** | How does barcode scanning compare to manual entry in terms of inventory accuracy over 30 days? | Products registered via the ML Kit scanner carry a non-empty `barcode` field in Firestore (`product.barcode.isNotEmpty`). Downstream error signals — `stockMovements` of type `ADJUST`, duplicate-merge events — are segmentable by registration method. | 📊 Data collected |
+| **BQ8** | Which analytical features are accessed regularly and which are rarely used? | The five-tab `MainTabView` routes to `HomeScreen`, `ProductsScreen`, `ScanScreen`, `RestockScreen`, and `AnalyticsScreen`. Tab-navigation events captured in `AuditEvent` entries provide weekly engagement counts per feature. | 📊 Data collected |
+| **BQ9** | For stores acting on predictive restock suggestions, how does stockout frequency change? | `InventoryState.restockNeeded` filters `products.where(p => p.quantity <= p.minStock && p.isActive)`. After `restockProduct()` executes, `DashboardStats.outOfStockCount` and `activeAlerts` are compared before/after to measure stockout reduction. The `RestockScreen` surfaces these suggestions directly. | ✅ Surfaced in UI |
+| **BQ10** | Which pain points are most commonly encountered across accounts? | `PersistenceService.logAuditEvent()` records every significant user action locally. Aggregated `AuditEvent.action` frequency identifies where users spend the most time or trigger the most manual corrections. | 📊 Data collected |
 
 ---
 
 ### 1.4 Type 4 — Benefits from Data
 
-| ID | Question | Rationale |
-|----|----------|-----------|
-| **BQ11** | What aggregated inventory demand trends can be shared with suppliers without exposing individual store data? | `AnalyticsNotifier._buildCategoryDistribution(products)` groups by `product.category.label`, computing `count` and `percentage = (count / total) × 100` with no store-identifying fields. The resulting `List<CategoryDistribution>` forms the foundation for anonymised supplier-facing trend reports. |
-| **BQ12** | Which product categories are consistently restocked fastest across multiple stores? | `AnalyticsNotifier._buildStockLevelData(products)` groups products by `category.label` and counts `StockStatus.inStock / lowStock / outOfStock` per group. Cross-store aggregation at the Cloud Functions tier reveals high-turnover categories by region. |
+| ID | Question | Rationale | Status |
+|----|----------|-----------|--------|
+| **BQ11** | What aggregated inventory demand trends can be shared with suppliers without exposing individual store data? | `AnalyticsNotifier._buildCategoryDistribution(products)` groups by `product.category.label`, computing `count` and `percentage = (count / total) × 100` with no store-identifying fields. The resulting `List<CategoryDistribution>` is rendered as a `PieChart` in `AnalyticsScreen`. | ✅ Surfaced in UI |
+| **BQ12** | Which product categories are consistently restocked fastest across multiple stores? | `AnalyticsNotifier._buildStockLevelData(products)` groups products by `category.label` and counts `StockStatus.inStock / lowStock / outOfStock` per group. Rendered as a `BarChart` in `AnalyticsScreen`. Cross-store aggregation at the Cloud Functions tier is planned for Sprint 3. | ✅ Surfaced in UI |
 
 ---
 
 ### 1.5 Type Mixed — UX + Features + Business Value
 
-| ID | Question | Rationale |
-|----|----------|-----------|
-| **BQ13** | At which points in the restocking workflow does the user spend the most time or abandon the flow? | The funnel is: low-stock alert generated → `NotificationsScreen` opened → `RestockScreen` opened → quantity adjusted → `restockProduct()` called. `AuditEvent` timestamps at each stage enable dropout analysis. |
-| **BQ14** | For users with frequent manual corrections, which automated recommendations could reduce correction frequency? | `ContextNotifier._buildInsights()` already flags `profitMargin < 10 && profitMargin > 0` as an "Oportunidad de Margen" insight. Extending the same pattern to products with recurring `ADJUST` movements would produce targeted correction-reduction recommendations without requiring additional backend endpoints. |
+| ID | Question | Rationale | Status |
+|----|----------|-----------|--------|
+| **BQ13** | At which points in the restocking workflow does the user spend the most time or abandon the flow? | The funnel is: low-stock alert generated → `NotificationsScreen` opened → `RestockScreen` opened → quantity adjusted → `restockProduct()` called. `AuditEvent` timestamps at each stage are persisted locally for dropout analysis. | 📊 Data collected |
+| **BQ14** | For users with frequent manual corrections, which automated recommendations could reduce correction frequency? | `ContextNotifier._buildInsights()` flags `profitMargin < 10 && profitMargin > 0` as an "Oportunidad de Margen" insight displayed on `HomeScreen`. The same pattern is extensible to products with recurring `ADJUST` movements. | ✅ Surfaced in UI |
+
+---
+
 
 
 ## 2. Analytics Pipeline (AP)
@@ -77,7 +84,7 @@ This section lists all fourteen Business Questions selected for Sprint 2. Each i
 
 InventarIA implements a **hybrid analytics pipeline** that combines server-side aggregation (Firebase Cloud Functions querying Firestore) with client-side reactive computation (Flutter Riverpod `AsyncNotifier`). This ensures users receive actionable insights even under degraded connectivity, while complex cross-document aggregations run efficiently on the backend when online.
 
-The pipeline has seven stages that flow strictly left-to-right: Firestore collections are queried by Cloud Functions endpoints, consumed by `ApiService` over HTTPS with JWT + store-scoped headers, deserialized into typed domain models via `fromBackendJson()`, held and derived by three Riverpod notifiers, and finally rendered by reactive Flutter screens. Two data paths — `stock-by-category` and `category-distribution` — bypass the network entirely and are computed locally from the cached product list, guaranteeing those charts are always available regardless of connectivity.
+The pipeline flows through seven stages: Firestore collections → Cloud Functions REST endpoints → `ApiService` (HTTPS + JWT) → typed domain models (`fromBackendJson()`) → Riverpod notifiers → derived state → reactive Flutter screens. Two data paths — `stock-by-category` and `category-distribution` — bypass the network entirely and are computed locally from the cached product list, guaranteeing those charts render regardless of connectivity.
 
 ### 2.1 End-to-End Pipeline Diagram
 
@@ -97,40 +104,48 @@ flowchart TD
     classDef cache    fill:#F1EFE8,stroke:#5F5E5A,color:#111,stroke-width:2px
     classDef local    fill:#EEEDFE,stroke:#3C3489,color:#111,stroke-width:2px
 
-    subgraph DATA["1 · Data Sources (Firestore — /stores/{storeId}/)"]
+    subgraph DATA["1 · Data Sources — Firestore /stores/{storeId}/"]
         direction LR
-        P[products] ~~~ A[alerts] ~~~ M[movements] ~~~ D[dashboard] ~~~ ST[sales-trend] ~~~ SC["stock-by-cat ⚠️ local"] ~~~ CD["cat-dist ⚠️ local"]
+        P["products"] ~~~ A["alerts"] ~~~ M["movements"]
+        D["dashboard"] ~~~ ST["sales-trend"]
+        SC["stock-by-cat\n⚠️ computed locally"] ~~~ CD["cat-dist\n⚠️ computed locally"]
     end
 
-    subgraph ENDPOINTS["2 · REST Endpoints (Cloud Functions us-central1)"]
+    subgraph ENDPOINTS["2 · REST Endpoints — Cloud Functions us-central1"]
         direction LR
-        E1["GET /products"] ~~~ E2["GET /alerts"] ~~~ E3["GET /analytics/dashboard"] ~~~ E4["GET /analytics/sales-trend\n?period={7d|30d|90d|1a}"] ~~~ E5["GET /inventory/movements"] ~~~ E6["GET /restock/suggestions"] ~~~ E7["POST /exports"]
+        E1["GET /products"] ~~~ E2["GET /alerts"] ~~~ E3["GET /analytics/dashboard"]
+        E4["GET /analytics/sales-trend\n?period={7d|30d|90d|1a}"] ~~~ E5["GET /inventory/movements"]
+        E6["GET /restock/suggestions"] ~~~ E7["POST /exports"]
     end
 
-    subgraph NET["3 · Network Layer (ApiService singleton)"]
+    subgraph NET["3 · Network Layer — ApiService singleton"]
         direction LR
-        AS["HTTP GET/POST/PATCH/DELETE\n15s timeout · ApiException"] ~~~ JWT["Authorization: Bearer idToken\nX-Store-Id: storeId\nContent-Type: application/json"]
+        AS["HTTP GET / POST\nPATCH / DELETE\n15 s timeout · ApiException"] ~~~ JWT["Authorization: Bearer idToken\nX-Store-Id: storeId\nContent-Type: application/json"]
     end
 
     subgraph MODELS["4 · Domain Models — fromBackendJson()"]
         direction LR
-        MP["Product\nstockStatus · profitMargin"] ~~~ MA["InventoryAlert\ntype · priority"] ~~~ MS["SalesDataPoint\ndate · sales · orders"] ~~~ MK["DashboardStats\nKPI snapshot"] ~~~ ML["StockLevelData\nin/low/out"] ~~~ MC["CategoryDistribution\ncount · %"]
+        MP["Product\nstockStatus · profitMargin"] ~~~ MA["InventoryAlert\ntype · priority"]
+        MS["SalesDataPoint\ndate · sales · orders"] ~~~ MK["DashboardStats\nKPI snapshot"]
+        ML["StockLevelData\nin / low / out"] ~~~ MC["CategoryDistribution\ncount · %"]
     end
 
-    subgraph NOTIFIERS["5 · Riverpod Notifiers (AsyncNotifier / Notifier)"]
+    subgraph NOTIFIERS["5 · Riverpod Notifiers — AsyncNotifier / Notifier"]
         direction LR
-        INV["InventoryNotifier\nproducts · alerts · CRUD\ndashboardStats · MockData fallback"] ~~~ ANA["AnalyticsNotifier\nsalesData · salesTrend%\nstockLevels local · MockData fallback"] ~~~ CTX["ContextNotifier\nHealthScore 0–100\ninsights · greeting\nwatches inventoryProvider"]
+        INV["InventoryNotifier\nproducts · alerts · CRUD\ndashboardStats\nMockData fallback"] ~~~ ANA["AnalyticsNotifier\nsalesData · salesTrend%\nstockLevels local\nMockData fallback"] ~~~ CTX["ContextNotifier\nHealthScore 0–100\ninsights · greeting\nwatches inventoryProvider"]
         CACHE[("SharedPrefs\ntoken · audit log")]
     end
 
     subgraph STATE["6 · Derived State"]
         direction LR
-        TS["totalSales · avg · orders"] ~~~ TR["salesTrend %\nhalf-period diff"] ~~~ SV["stockValue · costValue\nprofitMargin"] ~~~ HS["HealthScore 0–100\nweighted penalty"] ~~~ IN["insights\nurgent/warning/info/positive"] ~~~ DK["dashboardStats\ntotalProducts · lowStock · outOfStock"]
+        TS["totalSales\navg · orders"] ~~~ TR["salesTrend %\nhalf-period diff"] ~~~ SV["stockValue\ncostValue · profitMargin"]
+        HS["HealthScore 0–100\nweighted penalty"] ~~~ IN["insights\nurgent / warning\ninfo / positive"] ~~~ DK["dashboardStats\ntotalProducts · lowStock\noutOfStock"]
     end
 
-    subgraph UI["7 · Flutter Screens (ConsumerWidget)"]
+    subgraph UI["7 · Flutter Screens — ConsumerWidget"]
         direction LR
-        HOME["HomeScreen\nHealthScore · insights · KPIs"] ~~~ ANALYTICS["AnalyticsScreen\nLineChart · BarChart · PieChart"] ~~~ PRODUCTS["ProductsScreen\nlist · filter · CRUD"] ~~~ RESTOCK["RestockScreen\nsuggestions · expiring"] ~~~ NOTIF["NotificationsScreen\nalerts · mark-read"] ~~~ SETTINGS["SettingsScreen\nprofile · export · logout"] ~~~ SCAN["ScanScreen\nML Kit / HID keyboard"]
+        HOME["HomeScreen\nHealthScore · insights · KPIs"] ~~~ ANALYTICS["AnalyticsScreen\nLineChart · BarChart\nPieChart"] ~~~ PRODUCTS["ProductsScreen\nlist · filter · CRUD"]
+        RESTOCK["RestockScreen\nsuggestions · expiring"] ~~~ NOTIF["NotificationsScreen\nalerts · mark-read"] ~~~ SCAN["ScanScreen\nML Kit / HID keyboard"]
     end
 
     DATA      --> ENDPOINTS
@@ -149,10 +164,10 @@ flowchart TD
     class INV,ANA,CTX notifier
     class CACHE cache
     class TS,TR,SV,HS,IN,DK state
-    class HOME,ANALYTICS,PRODUCTS,RESTOCK,NOTIF,SETTINGS,SCAN ui
+    class HOME,ANALYTICS,PRODUCTS,RESTOCK,NOTIF,SCAN ui
 ```
 
-> **⚠️ Local-only note:** `/analytics/stock-by-category` and `/analytics/category-distribution` exist in `api_constants.dart` but currently return `404` from the backend. Both datasets are therefore computed entirely client-side inside `AnalyticsNotifier._buildStockLevelData(products)` and `_buildCategoryDistribution(products)` by iterating the locally-cached product list. This means stock-level and category charts are always available regardless of connectivity, at the cost of backend-level cross-store aggregation.
+> **⚠️ Local-only note:** `/analytics/stock-by-category` and `/analytics/category-distribution` exist in `api_constants.dart` but currently return `404` from the backend. Both datasets are computed entirely client-side inside `AnalyticsNotifier._buildStockLevelData(products)` and `_buildCategoryDistribution(products)` by iterating the locally-cached product list. Stock-level and category charts are therefore always available regardless of connectivity, at the cost of backend-level cross-store aggregation.
 
 ---
 
@@ -175,14 +190,12 @@ All data is stored in collections scoped to `/stores/{storeId}/`, enforcing mult
 
 #### Stage 2 — Backend Aggregation (Cloud Functions)
 
-All endpoints are hosted at `https://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api`. The `/analytics/dashboard` and `/analytics/sales-trend` endpoints are the two that are reliably consumed by the Flutter client. The stock-by-category and category-distribution endpoints are declared but currently non-functional, hence the client-side fallback described above.
-
 | Endpoint | Computation | Output |
 |----------|-------------|--------|
 | `GET /analytics/dashboard` | `COUNT(products)`, `COUNT(currentStock <= minStock)`, `SUM(currentStock × costPrice)`, `COUNT(expiringSoon)` | `DashboardStats` |
 | `GET /analytics/sales-trend?period=<7d\|30d\|90d\|1a>` | Group `saleRecords` by calendar day, `SUM(totalAmount)`, `COUNT(*)` | `[SalesDataPoint]` |
-| `GET /analytics/stock-by-category` | Group `products` by `categoryId`, count by `StockStatus` — **404 currently** | `[StockLevelData]` |
-| `GET /analytics/product-trend/:id` | Linear regression on `stockMovements` last 30 days; compute slope and direction | `ProductTrendData` |
+| `GET /analytics/stock-by-category` | Group `products` by `categoryId`, count by `StockStatus` — **404 currently, computed locally** | `[StockLevelData]` |
+| `GET /analytics/product-trend/:id` | Linear regression on `stockMovements` last 30 days | `ProductTrendData` |
 | `GET /inventory/movements?productId=<id>` | Filter `stockMovements` for product, sort by `createdAt` | `[InventoryMovement]` ← BQ3 |
 | `POST /exports` | Build structured PDF/CSV, upload to Firebase Storage | Download URL |
 
@@ -221,7 +234,7 @@ DELETE /products/{id}
 | DELETE | 15 s | `[API] DELETE <uri>` |
 | `getExternal()` | 8 s | `[API] GET (external) <url>` — no auth headers |
 
-Every authenticated call injects three headers:
+Every authenticated call injects:
 
 ```
 Authorization: Bearer <Firebase ID Token>
@@ -229,7 +242,7 @@ X-Store-Id:    <storeId>
 Content-Type:  application/json
 ```
 
-`ApiService.parseDate(dynamic val)` resolves three timestamp formats emitted by Firestore and the backend:
+`ApiService.parseDate(dynamic val)` resolves three timestamp formats:
 
 ```dart
 if (val is String) -> DateTime.tryParse(val)
@@ -241,8 +254,6 @@ if (val is Map)    -> val['_seconds'] * 1000 -> fromMillisecondsSinceEpoch
 
 #### Stage 5 — DTO Mapping (`Product.fromBackendJson`)
 
-The backend schema uses different field names and types from the domain model. `fromBackendJson()` performs all transformations at the boundary, keeping the rest of the codebase free of backend-specific knowledge.
-
 | Backend Field | Domain Field | Transformation |
 |---------------|-------------|----------------|
 | `sellingPrice: Double` | `salePrice: double` | Renamed |
@@ -252,13 +263,13 @@ The backend schema uses different field names and types from the domain model. `
 | `categoryId: String?` | `category: ProductCategory` | `ProductCategory.fromCategoryId()` — keyword matching with fallback to `other` |
 | `createdAt / timestamp / date` | `lastUpdated: DateTime` | `ApiService.parseDate()` — handles ISO String, int epoch ms, and Firestore `{_seconds, _nanoseconds}` map |
 
-`_extractList(dynamic data)` in each notifier attempts the following keys in order before returning an empty list: `data`, `products`, `alerts`, `items`, `results`, `records` — accommodating variability in the backend envelope format.
+`_extractList(dynamic data)` attempts the following keys in order: `data`, `products`, `alerts`, `items`, `results`, `records`.
 
 ---
 
 #### Stage 6 — Notifiers + Fallback Strategy
 
-`InventoryNotifier._loadAll()` fires three requests in parallel using `Future.wait`, minimising initial load time:
+`InventoryNotifier._loadAll()` fires three requests in parallel using `Future.wait`:
 
 ```dart
 Future.wait([
@@ -284,7 +295,7 @@ _fetchProducts() {
 }
 ```
 
-`PersistenceService` appends `AuditEvent` records locally on every write (`addProduct`, `updateProduct`, `restockProduct`, `recordSale`, `deleteProduct`) — providing an audit trail and optimistic-update history even when Firestore is unreachable.
+`PersistenceService` appends `AuditEvent` records locally on every write — providing an audit trail even when Firestore is unreachable.
 
 ---
 
@@ -299,7 +310,7 @@ _fetchProducts() {
 | `salesTrend` | `(Σ secondHalf − Σ firstHalf) / Σ firstHalf × 100` | `mid = salesData.length ~/ 2` |
 | `totalOrders` | `Σ p.orders` | `salesData.fold(0, (s, p) => s + p.orders)` |
 
-**`HealthScore.compute()`** — weighted penalty model in `lib/providers/context_provider.dart`:
+**`HealthScore.compute()`** — weighted penalty model:
 
 ```dart
 penalty = (outOfStock / total) * 40     // out-of-stock dominates
@@ -318,7 +329,7 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 | >= 20 | Crítico | `0xFFFF453A` |
 | < 20 | Alerta Máxima | `0xFFFF2D55` |
 
-**`Product`** — pure computed properties (no storage, no API call), defined in `lib/models/product.dart`:
+**`Product`** — pure computed properties (no storage, no API call):
 
 | Property | Formula |
 |----------|---------|
@@ -334,16 +345,12 @@ score   = (100 - penalty).clamp(0, 100).toInt()
 
 | Screen | Provider(s) Watched | Visualisation |
 |--------|---------------------|---------------|
-| `HomeScreen` | `contextProvider`, `inventoryProvider` | `HealthScore` ring (`CustomPainter` arc), context banner, sorted insight cards, expiring timeline, stats grid (4 `StatCard` widgets) |
-| `AnalyticsScreen` | `inventoryProvider` | `fl_chart` `LineChart` (sales trend computed locally), `BarChart` (stock by category, local), `PieChart` (category distribution, local — 10-colour palette) |
-| `RestockScreen` | `inventoryProvider` | Priority-ordered list sorted by `quantity` ascending, suggested quantities, expiring-products countdown section |
+| `HomeScreen` | `contextProvider`, `inventoryProvider` | `HealthScore` ring (`CustomPainter` arc), context banner, sorted insight cards, expiring timeline, stats grid |
+| `AnalyticsScreen` | `inventoryProvider` | `fl_chart` `LineChart` (sales trend), `BarChart` (stock by category, local), `PieChart` (category distribution, local) |
+| `RestockScreen` | `inventoryProvider` | Priority-ordered list sorted by `quantity` ascending, suggested quantities, expiring-products countdown |
 | `NotificationsScreen` | `inventoryProvider` | Alerts grouped CRITICAL → WARNING → INFO, unread badge counts |
 | `ProductsScreen` | `inventoryProvider`, `trendProvider` (family) | Product list with `StockStatus` chips, `profitMargin` badge, lazy-loaded `ProductTrendBadge` |
-| `ScanScreen` | `inventoryProvider` | Adaptive: `ScanScreenMobile` (ML Kit + overlay) on Android/iOS; `ScanScreenWeb` (HID TextField) on Web |
-| `LoginScreen` | `authProvider` | Email/password form, error banner, inline loading indicator, password reset link |
-| `SignUpScreen` | `authProvider` | 7-field form with inline validation, terms checkbox, auto-navigate on success |
-| `SettingsScreen` | `authProvider`, `storeProvider`, `settingsProvider` | Profile section, store data (editable), notification toggles, export buttons, logout with confirmation dialog |
-| `AIAssistantScreen` | `aiAssistantProvider`, `inventoryProvider`, `contextProvider` | Chat interface, thinking bubble animation, suggested action chips (Luis) |
+| `ScanScreen` | `inventoryProvider` | Adaptive: `ScanScreenMobile` (ML Kit) on Android/iOS; `ScanScreenWeb` (HID TextField) on Web |
 
 ---
 
@@ -362,23 +369,26 @@ flowchart TD
     classDef output   fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
     OPEN["User opens AnalyticsScreen"]
-    BUILD["analyticsProvider.build()\nref.watch(inventoryProvider)\n← reactive: auto-rebuilds on every product change"]
+    BUILD["analyticsProvider.build()\nref.watch(inventoryProvider)\nauto-rebuilds on every product change"]
 
-    subgraph LOCAL["Always available — computed from local product cache"]
-        direction LR
-        LOCAL_STOCK["_buildStockLevelData(products)\ngroup by category.label\ncount inStock / lowStock / outOfStock"] ~~~ LOCAL_CAT["_buildCategoryDistribution(products)\ncount per category.label\npercentage = count / total × 100\nsorted desc by count"]
+    subgraph LOCAL["Always available — local product cache"]
+        direction TB
+        LOCAL_STOCK["_buildStockLevelData(products)\ngroup by category.label\ncount inStock / lowStock / outOfStock"]
+        LOCAL_CAT["_buildCategoryDistribution(products)\ncount per category.label\npercentage = count / total × 100\nsorted desc by count"]
     end
 
     FETCH["_fetchSalesTrend(range)\nGET /analytics/sales-trend?period=range"]
     DEC{"API response?"}
-    OK["200 OK\nparse SalesDataPoint list\ntries keys: data/items/results/sales/trends/records"]
+    OK["200 OK\nparse SalesDataPoint list\ntries: data / items / results\nsales / trends / records"]
     FAIL["failure / empty list\ndebugPrint('[Analytics] FALLBACK')"]
-    MOCK["MockData.generateSalesData(days: range.days)"]
-    STATE["AnalyticsState built\nsalesData · stockLevelData · categoryDistribution"]
+    MOCK["MockData.generateSalesData\n(days: range.days)"]
+    STATE["AnalyticsState built\nsalesData · stockLevelData\ncategoryDistribution"]
 
     subgraph CHARTS["fl_chart renders"]
-        direction LR
-        CH1["LineChart\nsales trend · Y-axis in M"] ~~~ CH2["BarChart\nstock by category\n3 bars: green/amber/red"] ~~~ CH3["PieChart\ncategory distribution\n10-colour palette · centerSpaceRadius 40"]
+        direction TB
+        CH1["LineChart — sales trend\nY-axis in M · area fill"]
+        CH2["BarChart — stock by category\n3 bars: green / amber / red"]
+        CH3["PieChart — category distribution\n10-colour palette · centerSpaceRadius 40"]
     end
 
     OPEN --> BUILD
@@ -397,14 +407,14 @@ flowchart TD
     class STATE,CH1,CH2,CH3 output
 ```
 
-Stock-level and category-distribution charts are computed entirely from the locally-cached product list, ensuring they are always renderable regardless of connectivity. Only the sales-trend chart requires a backend call, and it degrades gracefully to `MockData.generateSalesData()` with a labelled `[FALLBACK]` terminal log.
+Stock-level and category-distribution charts are computed from the locally-cached product list and are always renderable. Only the sales-trend chart requires a backend call, degrading gracefully to `MockData.generateSalesData()` with a labelled `[FALLBACK]` log.
 
 ---
 
 ### 2.4 BQ-to-Data-Source Mapping
 
-| Business Question | Primary Collections | Secondary |
-|-------------------|---------------------|-----------|
+| Business Question | Primary Source | Secondary |
+|-------------------|----------------|-----------|
 | BQ1 — API latency | `debugPrint` telemetry (`[API]` logs) | — |
 | BQ2 — Crash screens | `[FALLBACK]` logs from notifier catch blocks | — |
 | BQ3 — Restock delay | `alerts`, `stockMovements` | `products` |
@@ -443,31 +453,31 @@ flowchart TB
     classDef firebase fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
     classDef external fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
-    OWNER["Store Owner / Employee"]
+    OWNER["Store Owner\n/ Employee"]
 
     subgraph APP["Flutter Application"]
-        direction LR
-        VIEWS["Views\n(Screens + Widgets)\nConsumerWidget"]
-        NOTIFIERS_B["Notifiers\n(AsyncNotifier / Notifier)\nstate = AsyncData(fn(current))"]
+        direction TB
+        VIEWS["Views — Screens + Widgets\nConsumerWidget\nref.watch(provider)"]
+        NOTIFIERS_B["Notifiers — AsyncNotifier / Notifier\nstate = AsyncData(fn(current))\nimmutable state + copyWith()"]
         INFRA["Infrastructure\nApiService · PersistenceService"]
         VIEWS -->|"ref.watch(provider)"| NOTIFIERS_B
-        NOTIFIERS_B -->|"AsyncData / AsyncLoading / AsyncError"| VIEWS
+        NOTIFIERS_B -->|"AsyncData / AsyncLoading\n/ AsyncError"| VIEWS
         NOTIFIERS_B --> INFRA
     end
 
     subgraph FIREBASE["Firebase Platform"]
         direction LR
-        AUTH_F["Firebase Auth\nJWT issuance · refresh"] ~~~ CF["Cloud Functions\nExpress.js · us-central1"] ~~~ FS["Cloud Firestore\n/stores/{storeId}/"] ~~~ STORAGE["Firebase Storage\nPDF / CSV exports"]
+        AUTH_F["Firebase Auth\nJWT issuance · silent refresh"] ~~~ CF["Cloud Functions\nExpress.js · us-central1"] ~~~ FS["Cloud Firestore\n/stores/{storeId}/"] ~~~ STORAGE["Firebase Storage\nPDF / CSV exports"]
     end
 
     subgraph EXTERNAL["External Services"]
         direction LR
-        OFF["Open Food Facts API\nbarcode → product_name, brands, image"] ~~~ MLKIT["google_mlkit_barcode_scanning\non-device · 7 symbologies"] ~~~ LLM["LLM API\nAI Assistant — Luis"]
+        OFF["Open Food Facts API\nbarcode → name, brand, image"] ~~~ MLKIT["google_mlkit\n_barcode_scanning\non-device · 7 symbologies"] ~~~ LLM["LLM API\nAI Assistant — Luis"]
     end
 
     OWNER -->|"tap / input"| VIEWS
     INFRA -->|"HTTPS · Bearer JWT · X-Store-Id"| FIREBASE
-    INFRA -.->|"getExternal() · 8s · no auth"| OFF
+    INFRA -.->|"getExternal() · 8 s · no auth"| OFF
     INFRA -.->|"on-device ML · no network"| MLKIT
     INFRA -.->|"POST /ai/chat"| LLM
 
@@ -496,28 +506,31 @@ flowchart TB
     classDef backend      fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
     subgraph PRES["Presentation Layer — ConsumerWidget · ref.watch(provider)"]
-        direction LR
-        S1["LoginScreen"] ~~~ S2["SignUpScreen"] ~~~ S3["HomeScreen"] ~~~ S4["ProductsScreen"] ~~~ S5["ScanScreen"] ~~~ S6["RestockScreen"] ~~~ S7["AnalyticsScreen"] ~~~ S8["NotificationsScreen"] ~~~ S9["SettingsScreen"] ~~~ S10["AIAssistantScreen"]
+        direction TB
+        ROW1["LoginScreen ~~~ SignUpScreen ~~~ HomeScreen ~~~ ProductsScreen ~~~ ScanScreen"]
+        ROW2["RestockScreen ~~~ AnalyticsScreen ~~~ NotificationsScreen ~~~ SettingsScreen ~~~ AIAssistantScreen"]
     end
 
-    subgraph BIZ["Business Logic Layer — AsyncNotifier · state = AsyncData(fn(current))"]
-        direction LR
-        N1["AuthNotifier"] ~~~ N2["InventoryNotifier"] ~~~ N3["AnalyticsNotifier"] ~~~ N4["ContextNotifier"] ~~~ N5["StoreNotifier"] ~~~ N6["RestockLatencyProvider"] ~~~ N7["SettingsNotifier"] ~~~ N8["AIAssistantNotifier"] ~~~ N9["TrendNotifier"]
+    subgraph BIZ["Business Logic Layer — AsyncNotifier · immutable state · copyWith()"]
+        direction TB
+        BROW1["AuthNotifier ~~~ InventoryNotifier ~~~ AnalyticsNotifier ~~~ ContextNotifier ~~~ StoreNotifier"]
+        BROW2["RestockLatencyProvider ~~~ SettingsNotifier ~~~ AIAssistantNotifier ~~~ TrendNotifier"]
     end
 
     subgraph MOD["Model Layer — lib/models/ · fromBackendJson() · toBackendJson()"]
-        direction LR
-        M1["Product · User · InventoryAlert"] ~~~ M2["InventoryMovement · AnalyticsData"] ~~~ M3["AuditEvent · DashboardStats"] ~~~ M4["ProductTrendData · AIConversationMessage"]
+        direction TB
+        M1["Product · User · InventoryAlert · InventoryMovement"]
+        M2["AuditEvent · DashboardStats · ProductTrendData · AIConversationMessage"]
     end
 
     subgraph INFRA_L["Infrastructure Layer"]
         direction LR
-        I1["ApiService\nBearer JWT · 15s/8s timeout\nsingleton"] ~~~ I2["PersistenceService\nSharedPrefs · AuditEvent log\nsingleton"] ~~~ I3["OpenFoodFactsService\ngetExternal() · no auth"] ~~~ I4["LLMService\nPOST /ai/chat"]
+        I1["ApiService\nBearer JWT · 15 s / 8 s\nsingleton"] ~~~ I2["PersistenceService\nSharedPrefs · AuditEvent log\nsingleton"] ~~~ I3["OpenFoodFactsService\ngetExternal() · no auth"] ~~~ I4["LLMService\nPOST /ai/chat"]
     end
 
     subgraph BACK["Firebase Platform"]
         direction LR
-        B1["Firebase Auth"] ~~~ B2["Cloud Functions (Express)"] ~~~ B3["Cloud Firestore"] ~~~ B4["Firebase Storage"]
+        B1["Firebase Auth"] ~~~ B2["Cloud Functions\n(Express.js)"] ~~~ B3["Cloud Firestore"] ~~~ B4["Firebase Storage"]
     end
 
     PRES    -->|"ref.watch / ref.read.notifier.action()"| BIZ
@@ -525,9 +538,9 @@ flowchart TB
     BIZ     --> INFRA_L
     INFRA_L -->|"HTTPS + JWT"| BACK
 
-    class S1,S2,S3,S4,S5,S6,S7,S8,S9,S10 presentation
-    class N1,N2,N3,N4,N5,N6,N7,N8,N9 business
-    class M1,M2,M3,M4 model
+    class ROW1,ROW2 presentation
+    class BROW1,BROW2 business
+    class M1,M2 model
     class I1,I2,I3,I4 infra
     class B1,B2,B3,B4 backend
 ```
@@ -549,28 +562,38 @@ flowchart TB
     classDef modelc    fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
     subgraph VIEW["View — HomeScreen (ConsumerStatefulWidget)"]
-        direction LR
-        V1["ref.watch(contextProvider)\n→ rebuilds on ContextState change"] ~~~ V2["ref.watch(inventoryProvider)\n→ rebuilds on InventoryState change"] ~~~ V3["ref.read(inventoryProvider.notifier)\n.addProduct(p) — action dispatch"]
+        direction TB
+        V1["ref.watch(contextProvider)\nrebuilds on ContextState change"]
+        V2["ref.watch(inventoryProvider)\nrebuilds on InventoryState change"]
+        V3["ref.read(inventoryProvider.notifier)\n.addProduct(p) — action dispatch"]
     end
 
-    subgraph VM["ViewModel — InventoryNotifier (AsyncNotifier<InventoryState>)"]
-        direction LR
-        VM1["build()\nFuture.wait([fetchProducts,\nfetchAlerts, fetchDashboard])"] ~~~ VM2["addProduct(p)\ntry POST /products\ncatch → fallback → _update(fn)"] ~~~ VM3["restockNeeded\nproducts.where(qty ≤ minStock)\n.sortedBy(qty asc)"] ~~~ VM4["_generateAlerts(product)\ndedup by productId+type+!isRead\ninsert at index 0"] ~~~ VM5["_logAudit(action, entity)\n→ PersistenceService\nAuditEvent appended locally"] ~~~ VM6["_update(fn)\nstate = AsyncData\n(fn(state.value!))"]
+    subgraph VM["ViewModel — InventoryNotifier (AsyncNotifier)"]
+        direction TB
+        VM1["build()\nFuture.wait([fetchProducts, fetchAlerts, fetchDashboard])"]
+        VM2["addProduct(p)\ntry POST /products → catch → fallback → _update(fn)"]
+        VM3["restockNeeded\nproducts.where(qty ≤ minStock).sortedBy(qty asc)"]
+        VM4["_generateAlerts(product)\ndedup by productId + type + !isRead · insert at index 0"]
+        VM5["_logAudit(action, entity)\nPersistenceService — AuditEvent appended locally"]
+        VM6["_update(fn)\nstate = AsyncData(fn(state.value!))"]
     end
 
     subgraph MODEL["Model — Product (lib/models/product.dart)"]
-        direction LR
-        M1["fromBackendJson(json)\nfield mapping + type conversion\nsellingPrice → salePrice\ncurrentStock → quantity"] ~~~ M2["toBackendJson()\nserialisation for POST/PATCH"] ~~~ M3["profitMargin\n(salePrice - costPrice)\n/ costPrice × 100"] ~~~ M4["stockStatus\nquantity ≤ 0 → outOfStock\nquantity ≤ minStock → lowStock\nelse → inStock"] ~~~ M5["isExpiringSoon\n0 < remaining.inDays ≤ 30"]
+        direction TB
+        M1["fromBackendJson(json)\nsellingPrice → salePrice · currentStock → quantity\nisDeleted → isActive (inverted)"]
+        M2["profitMargin\n(salePrice − costPrice) / costPrice × 100"]
+        M3["stockStatus\nqty ≤ 0 → outOfStock · qty ≤ minStock → lowStock · else → inStock"]
+        M4["isExpiringSoon\n0 < remaining.inDays ≤ 30"]
     end
 
-    VIEW  -->|"observe (ref.watch)"| VM
-    VIEW  -->|"dispatch (ref.read.notifier)"| VM
+    VIEW  -->|"observe — ref.watch"| VM
+    VIEW  -->|"dispatch — ref.read.notifier"| VM
     VM    -->|"fromBackendJson / toBackendJson"| MODEL
     MODEL -->|"computed properties"| VM
 
     class V1,V2,V3 view
     class VM1,VM2,VM3,VM4,VM5,VM6 viewmodel
-    class M1,M2,M3,M4,M5 modelc
+    class M1,M2,M3,M4 modelc
 ```
 
 **Rationale:** Riverpod `AsyncNotifier` was selected over `ChangeNotifier` and `Bloc` because `ref.watch()` creates an explicit declarative dependency graph, `AsyncData / AsyncLoading / AsyncError` are handled declaratively with `.when()` at the View layer, and `ProviderScope(overrides: [...])` enables full dependency injection for testing without modifying any Notifier code.
@@ -604,9 +627,9 @@ sequenceDiagram
         App->>FB: signInWithEmailAndPassword()
         FB-->>App: FirebaseUser (fbUser)
         App->>FB: fbUser.getIdToken()
-        FB-->>App: idToken (JWT, Google-signed, short-lived)
+        FB-->>App: idToken (JWT · Google-signed · short-lived)
         App->>CF: POST /auth/login { uid: fbUser.uid }
-        Note over CF: validates uid → resolves storeId<br/>from Firestore custom claims
+        Note over CF: validates uid<br/>resolves storeId from Firestore custom claims
         CF-->>App: { uid, storeId, email, name, role }
         App->>SP: persist idToken · storeId · uid
         Note over App: ApiService.setAuth(idToken, storeId, uid)<br/>All requests: Authorization Bearer + X-Store-Id
@@ -621,7 +644,7 @@ sequenceDiagram
         FB-->>App: fresh idToken
         App->>SP: read cached storeId
         SP-->>App: storeId
-        Note over App: ApiService.setAuth(freshIdToken, storeId, uid)<br/>Full session active — no re-login prompt
+        Note over App: Full session active — no re-login prompt
     end
 ```
 
@@ -644,10 +667,10 @@ flowchart TD
     classDef web      fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
     classDef skip     fill:#F1EFE8,stroke:#5F5E5A,color:#111,stroke-width:2px
 
-    subgraph MOBILE["Mobile (Android / iOS) — ScanScreenMobile · scan_screen_mobile.dart"]
+    subgraph MOBILE["Mobile — ScanScreenMobile · scan_screen_mobile.dart"]
         direction TB
-        CAM["CameraController\nback · ResolutionPreset.high\nenableAudio: false · ImageFormatGroup.nv21"]
-        STREAM["startImageStream(_onCameraImage)\nWidgetsBindingObserver lifecycle"]
+        CAM["CameraController\nback lens · ResolutionPreset.high\nenableAudio: false · ImageFormatGroup.nv21"]
+        STREAM["startImageStream(_onCameraImage)\nWidgetsBindingObserver manages lifecycle"]
         G1{"_isProcessing?"}
         G2{"< 500 ms since last frame?"}
         INPUT["InputImage.fromBytes\n(planes[0].bytes, NV21 metadata)"]
@@ -655,9 +678,9 @@ flowchart TD
         G3{"rawValue ==\n_lastBarcode?"}
         STOP["stopImageStream()\nHapticManager.success()\nsetState(ScanState.analyzing)"]
         FIND{"findProductByBarcode(barcode)\nO(n) local search"}
-        OFF["OpenFoodFactsService.lookup(barcode)\ngetExternal() · 8s · no auth\n→ product_name, brands, image_url"]
+        OFF["OpenFoodFactsService.lookup(barcode)\ngetExternal() · 8 s · no auth\nproduct_name · brands · image_url"]
         SKIP1(["skip — concurrent frame"])
-        SKIP2(["skip — throttle"])
+        SKIP2(["skip — 500 ms throttle"])
         SKIP3(["skip — duplicate scan"])
 
         CAM --> STREAM --> G1
@@ -670,13 +693,16 @@ flowchart TD
         FIND -->|"not found"| OFF
     end
 
-    subgraph WEB["Web (Chrome) — ScanScreenWeb · scan_screen_web.dart"]
-        direction LR
-        TF["TextField (TextInputType.number)\nFocusNode auto-requested on mount"] ~~~ HID["USB / BT scanner → HID keyboard\n→ keystrokes to focused field"] ~~~ SAME["OpenFoodFactsService.lookup()\nidentical path to mobile"]
+    subgraph WEB["Web — ScanScreenWeb · scan_screen_web.dart"]
+        direction TB
+        TF["TextField (TextInputType.number)\nFocusNode auto-requested on mount"]
+        HID["USB / BT scanner → HID keyboard\nkeystrokes sent to focused field"]
+        SAME["OpenFoodFactsService.lookup()\nidentical path to mobile"]
+        TF --> HID --> SAME
     end
 
     DETAIL["ProductDetailScreen"]
-    ADD["AddProductScreen\n(pre-filled with Open Food Facts data)"]
+    ADD["AddProductScreen\npre-filled with Open Food Facts data"]
 
     FIND -->|"found"| DETAIL
     OFF --> ADD
@@ -708,31 +734,36 @@ flowchart TB
     classDef display fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
     classDef skip    fill:#F1EFE8,stroke:#5F5E5A,color:#111,stroke-width:2px
 
-    subgraph CLIENT["Client-Side — InventoryNotifier._generateAlerts() · inventory_provider.dart"]
+    subgraph CLIENT["Client-Side — InventoryNotifier._generateAlerts()"]
         direction TB
-        TRIGGER["Product state changes\n(addProduct · updateProduct · restockProduct · recordSale)"]
+        TRIGGER["Product state changes\naddProduct · updateProduct\nrestockProduct · recordSale"]
         DEDUP{"same productId + same type\n+ isRead = false already exists?"}
-        subgraph TYPES["Alert types generated (addIfMissing)"]
-            direction LR
-            LOW["AlertType.lowStock · high priority\nmessage: '{name} tiene solo {qty} uds (min: {minStock})'"] ~~~ OUT["AlertType.outOfStock · high priority\nmessage: '{name} se ha agotado completamente'"] ~~~ EXP["AlertType.expiringSoon · medium priority\nmessage: '{name} vence en {daysLeft} días'"]
+        subgraph TYPES["Alert types — addIfMissing()"]
+            direction TB
+            LOW["AlertType.lowStock · high priority\n'{name} tiene solo {qty} uds (min: {minStock})'"]
+            OUT["AlertType.outOfStock · high priority\n'{name} se ha agotado completamente'"]
+            EXP["AlertType.expiringSoon · medium priority\n'{name} vence en {daysLeft} días'"]
         end
         INSERT["alerts.insert(0, InventoryAlert(...))\nO(1) prepend — newest first"]
         SKIP_D(["skip — dedup guard"])
 
         TRIGGER --> DEDUP
-        DEDUP -->|"no — new alert"| TYPES
+        DEDUP -->|"no — new"| TYPES
         DEDUP -->|"yes"| SKIP_D
         TYPES --> INSERT
     end
 
     subgraph SERVER["Server-Side — Cloud Functions"]
-        direction LR
-        TRIG_STOCK["onStockChange (Firestore trigger)\n→ LOW_STOCK / OUT_OF_STOCK\nwhen currentStock field changes"] ~~~ CRON_EXP["checkExpirations (daily cron)\n→ EXPIRING_SOON\nexpirationDate ≤ now + 30d"] ~~~ CRON_DEAD["detectDeadStock (weekly cron)\n→ DEAD_STOCK\n0 saleRecords in last 30d"]
+        direction TB
+        TRIG_STOCK["onStockChange (Firestore trigger)\nLOW_STOCK / OUT_OF_STOCK\nwhen currentStock field changes"]
+        CRON_EXP["checkExpirations (daily cron)\nEXPIRING_SOON\nexpirationDate ≤ now + 30 d"]
+        CRON_DEAD["detectDeadStock (weekly cron)\nDEAD_STOCK\n0 saleRecords in last 30 d"]
     end
 
     subgraph DISPLAY["Display Layer"]
-        direction LR
-        NOTIF_SCREEN["NotificationsScreen\npriority == high → CRITICAL (red header)\npriority == medium → WARNING (amber header)\npriority == low → INFO (grey header)"] ~~~ HOME_BADGE["HomeScreen urgency badge\nhasUrgentAction = criticalProducts.isNotEmpty\n|| urgentAlerts.isNotEmpty\nAnimationController(2s).repeat(reverse:true)\nTween(0.97, 1.0) → Transform.scale"]
+        direction TB
+        NOTIF_SCREEN["NotificationsScreen\nhigh → CRITICAL (red header)\nmedium → WARNING (amber header)\nlow → INFO (grey header)"]
+        HOME_BADGE["HomeScreen urgency badge\nhasUrgentAction = criticalProducts.isNotEmpty\n|| urgentAlerts.isNotEmpty\nAnimationController(2 s).repeat(reverse: true)\nTween(0.97, 1.0) → Transform.scale"]
     end
 
     CLIENT --> DISPLAY
@@ -782,16 +813,16 @@ sequenceDiagram
     end
 
     rect rgb(83, 74, 183)
-        Note over IN,CF: BACKGROUND API SYNC (async Task — fire and forget)
-        IN->>API: POST /inventory/movements { productId, type:RESTOCK, quantity:5 }
+        Note over IN,CF: BACKGROUND API SYNC (async — fire and forget)
+        IN->>API: POST /inventory/movements { productId, type: RESTOCK, quantity: 5 }
         API->>CF: HTTPS · Bearer JWT · X-Store-Id
         alt success
             CF-->>API: 200 OK
-            API-->>IN: debugPrint("[Inventory] ✅ restockProduct synced to backend")
+            API-->>IN: debugPrint("[Inventory] ✅ restockProduct synced")
         else failure
             CF-->>API: error / timeout
             API-->>IN: debugPrint("[Inventory] ⚠️ API failed — local change preserved")
-            Note over IN: local change preserved — eventual consistency accepted
+            Note over IN: eventual consistency accepted
         end
     end
 ```
@@ -813,16 +844,19 @@ flowchart TD
     classDef route      fill:#FAEEDA,stroke:#854F0B,color:#111,stroke-width:2px
     classDef db         fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
 
-    CLIENT["Flutter Client — ApiService\nBearer JWT + X-Store-Id\nhttps://us-central1-inventaria-app-ae5ce.cloudfunctions.net/api"]
+    CLIENT["Flutter Client — ApiService\nBearer JWT + X-Store-Id\nus-central1-inventaria-app-ae5ce\n.cloudfunctions.net/api"]
 
-    subgraph MW["Middleware Chain (Chain of Responsibility)"]
+    subgraph MW["Middleware Chain — Chain of Responsibility"]
         direction LR
-        MW1["CORS middleware"] --> MW2["JSON body parser"] --> MW3["Auth middleware\nadmin.auth().verifyIdToken(token)"] --> MW4["Role guard\nOWNER / MANAGER / EMPLOYEE"]
+        MW1["CORS\nmiddleware"] --> MW2["JSON\nbody parser"] --> MW3["Auth middleware\nverifyIdToken(token)"] --> MW4["Role guard\nOWNER / MANAGER\n/ EMPLOYEE"]
     end
 
     subgraph ROUTES["Route Handlers"]
-        direction LR
-        R_AUTH["/auth\nlogin · register · logout · /me"] ~~~ R_PROD["/products\nGET · POST · PATCH · DELETE (soft: isDeleted)"] ~~~ R_INV["/inventory\n/movements · /adjust"] ~~~ R_ALERT["/alerts\nlist · mark-read · mark-all-read"] ~~~ R_ANA["/analytics\n/dashboard · /sales-trend · /stock-by-category"] ~~~ R_TREND["/analytics/product-trend/:id\nlinear regression — Luis"] ~~~ R_AI["/ai/chat\nconversational assistant — Luis"] ~~~ R_EXP["/exports\nPDF · CSV → Firebase Storage"] ~~~ R_RESTOCK["/restock/suggestions"] ~~~ R_BATCH["/batches\nexpiration tracking"]
+        direction TB
+        RROW1["/auth — login · register · logout · /me ~~~ /products — GET · POST · PATCH · DELETE"]
+        RROW2["/inventory — /movements · /adjust ~~~ /alerts — list · mark-read · mark-all-read"]
+        RROW3["/analytics — /dashboard · /sales-trend · /stock-by-category ~~~ /analytics/product-trend/:id — linear regression (Luis)"]
+        RROW4["/ai/chat — conversational assistant (Luis) ~~~ /exports — PDF · CSV → Storage ~~~ /restock/suggestions ~~~ /batches"]
     end
 
     subgraph FS["Cloud Firestore — /stores/{storeId}/"]
@@ -836,7 +870,7 @@ flowchart TD
 
     class CLIENT client
     class MW1,MW2,MW3,MW4 middleware
-    class R_AUTH,R_PROD,R_INV,R_ALERT,R_ANA,R_TREND,R_AI,R_EXP,R_RESTOCK,R_BATCH route
+    class RROW1,RROW2,RROW3,RROW4 route
     class C1,C2,C3,C4,C5 db
 ```
 
@@ -882,7 +916,7 @@ flowchart TD
 
 ### Overview
 
-This section documents all Sprint 2 features with precise implementation details, source files, and course-requirement traceability.
+This section documents all features implemented in Sprint 2 with precise implementation details, source files, and course-requirement traceability.
 
 ---
 
@@ -893,39 +927,13 @@ This section documents all Sprint 2 features with precise implementation details
 
 InventarIA uses the device camera for real-time barcode scanning through a platform-adaptive architecture that routes to two independent implementations sharing identical product-lookup logic.
 
-#### Mobile — `ScanScreenMobile` (`scan_screen_mobile.dart`)
+**Mobile (`ScanScreenMobile`):** `CameraController` initialises with `CameraLensDirection.back`, `ResolutionPreset.high`, `enableAudio: false`, and `ImageFormatGroup.nv21`. The `WidgetsBindingObserver` mixin manages lifecycle: `inactive → camera.dispose()`, `resumed → _initCamera()`.
 
-`CameraController` initialises with the rear-facing lens (`CameraLensDirection.back`), `ResolutionPreset.high`, `enableAudio: false`, and `ImageFormatGroup.nv21`. The `WidgetsBindingObserver` mixin manages lifecycle: `inactive → camera.dispose()`, `resumed → _initCamera()`.
+Frame pipeline: (1) `_isProcessing` guard, (2) 500 ms throttle, (3) `InputImage.fromBytes`, (4) `BarcodeScanner.processImage` (EAN-13/8, Code-128/39, QR, UPC-A/E), (5) duplicate-scan guard, (6) `stopImageStream()` + `HapticManager.success()`, (7) `findProductByBarcode()` local search, (8) `OpenFoodFactsService.lookup()` if not found, (9) navigate to `ProductDetailScreen` or `AddProductScreen`.
 
-Frames are processed through `google_mlkit_barcode_scanning`:
+**Scan overlay:** `_ScanOverlayPainter` draws a 260×260 cut-out with `PathFillType.evenOdd`. Corner brackets rendered in `AppColors.teaGreen` (`0xFFD6FFB7`). Torch toggle via `setFlashMode(FlashMode.torch)`.
 
-| Symbology | `BarcodeFormat` Constant |
-|-----------|--------------------------|
-| EAN-13 | `BarcodeFormat.ean13` |
-| EAN-8 | `BarcodeFormat.ean8` |
-| Code-128 | `BarcodeFormat.code128` |
-| Code-39 | `BarcodeFormat.code39` |
-| QR Code | `BarcodeFormat.qrCode` |
-| UPC-A | `BarcodeFormat.upca` |
-| UPC-E | `BarcodeFormat.upce` |
-
-**Frame pipeline:**
-
-1. `_isProcessing` guard → skip concurrent frame
-2. `DateTime.now().difference(_lastProcess).inMilliseconds < 500` → skip (throttle)
-3. `InputImage.fromBytes(planes[0].bytes, InputImageMetadata(...))` — builds ML Kit input from raw NV21 buffer
-4. `BarcodeScanner.processImage(inputImage)` → `List<Barcode>`
-5. `barcode.rawValue == _lastBarcode` → skip (duplicate-scan guard)
-6. `camera.stopImageStream()` · `HapticManager.success()` · `setState(ScanState.analyzing)`
-7. `InventoryNotifier.findProductByBarcode(barcode)` — O(n) local search over `inventoryProvider.products`
-8. If not found: `OpenFoodFactsService.lookup(barcode)` via `ApiService.getExternal()` (8 s timeout, no auth headers)
-9. Navigate: `ScanState.found → ProductDetailScreen` | `ScanState.notFound → AddProductScreen`
-
-**Scan overlay:** `_ScanOverlayPainter` (`CustomPainter`) draws a 260×260 transparent cut-out over a semi-opaque black mask using `PathFillType.evenOdd`. Four `_CornerPainter` instances render the scanner-corner brackets in `AppColors.teaGreen` (`0xFFD6FFB7`). Torch toggle: `CameraController.setFlashMode(FlashMode.torch)`.
-
-#### Web — `ScanScreenWeb` (`scan_screen_web.dart`)
-
-`TextField` with `TextInputType.number` and `FocusNode` auto-requested on mount. USB and Bluetooth barcode readers that enumerate as HID keyboards send keystrokes directly to the focused field. Identical `OpenFoodFactsService.lookup()` and product-lookup path.
+**Web (`ScanScreenWeb`):** `TextField(TextInputType.number)` with auto-focused `FocusNode`. USB/BT scanners enumerate as HID keyboards sending keystrokes to the focused field. Same `OpenFoodFactsService.lookup()` path.
 
 **Files:** `lib/screens/scan/scan_screen.dart` · `scan_screen_mobile.dart` · `scan_screen_web.dart`
 
@@ -937,8 +945,6 @@ Frames are processed through `google_mlkit_barcode_scanning`:
 **Author:** Daniel Torres
 
 *"For a user receiving a low-stock alert, how many days pass before they actually restock that specific product?"*
-
-#### Algorithm Diagram
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
@@ -953,35 +959,43 @@ flowchart TD
     classDef output   fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
     subgraph INPUTS["Inputs — RestockLatencyProvider"]
-        direction LR
-        ALERTS["LOW_STOCK / OUT_OF_STOCK alerts\nInventoryAlert.createdAt per productId"] ~~~ MOVEMENTS["InventoryMovements type RESTOCK\nInventoryMovement.createdAt per productId"]
+        direction TB
+        ALERTS["LOW_STOCK / OUT_OF_STOCK alerts\nInventoryAlert.createdAt per productId"]
+        MOVEMENTS["InventoryMovements type RESTOCK\nInventoryMovement.createdAt per productId"]
     end
 
     subgraph P1["Phase 1 — Historical Cycles"]
-        direction LR
-        P1A["For each alert: find first RESTOCK\n(movement.createdAt ≥ alert.createdAt)"] --> P1B["delta = restock.createdAt − alert.createdAt\n(inDays)"] --> P1C["lastCycleDays = most recent delta\naveragedays = mean(all valid deltas)"]
+        direction TB
+        P1A["For each alert: find first RESTOCK\nmovement.createdAt ≥ alert.createdAt"]
+        P1B["delta = restock.createdAt − alert.createdAt\n(inDays)"]
+        P1C["lastCycleDays = most recent delta\naverageDays = mean(all valid deltas)"]
+        P1A --> P1B --> P1C
     end
 
     subgraph P2["Phase 2 — Recommendation"]
         direction TB
-        P2A["deficitRatio = (minStock − quantity) / minStock\n(clamped 0..1)"]
-        P2B["ratioDays = round(7 − deficitRatio × 6)\n(clamped 1..7)"]
+        P2A["deficitRatio = (minStock − quantity) / minStock\nclamped 0..1"]
+        P2B["ratioDays = round(7 − deficitRatio × 6)\nclamped 1..7"]
         P2C{"SALE movements\nin last 14 days?"}
-        P2D["daily = totalSold(14d) / 14.0\nvelocityDays = floor(quantity / daily)\nclamped 0..30\nrecommendedDays = min(ratioDays, velocityDays)"]
-        P2E["recommendedDays = ratioDays\n(no velocity data)"]
+        P2D["daily = totalSold(14d) / 14.0\nvelocityDays = floor(qty / daily) clamped 0..30\nrecommendedDays = min(ratioDays, velocityDays)"]
+        P2E["recommendedDays = ratioDays\n(no velocity data available)"]
         P2A --> P2B --> P2C
         P2C -->|"yes"| P2D
         P2C -->|"no"| P2E
     end
 
     subgraph P3["Phase 3 — Time Decay"]
-        direction LR
-        P3A["elapsedHours = now − product.lastUpdated"] --> P3B{"elapsedHours ≥ 12?"}
-        P3B -->|"yes"| P3C["reduction = elapsedHours ÷ 12\nadjustedDays = max(0, days − reduction)\neach 12h removes 1 day from estimate"]
-        P3B -->|"no"| P3D["days unchanged"]
+        direction TB
+        P3A["elapsedHours = now − product.lastUpdated"]
+        P3B{"elapsedHours ≥ 12?"}
+        P3C["reduction = elapsedHours ÷ 12\nadjustedDays = max(0, days − reduction)\neach 12 h removes 1 day from estimate"]
+        P3D["days unchanged"]
+        P3A --> P3B
+        P3B -->|"yes"| P3C
+        P3B -->|"no"| P3D
     end
 
-    DISPLAY["'Reabastecer en X días'\nAlertCardRestockDaysV2 · ProductCardRestockDaysV2\nQty snapshot parsed from alert message string\nvia RegExp(r'tiene solo\\s+(\\d+)\\s+uds\\s+\\(min:\\s*(\\d+)\\)')"]
+    DISPLAY["'Reabastecer en X días'\nAlertCardRestockDaysV2 · ProductCardRestockDaysV2\nQty snapshot via RegExp from alert message string"]
 
     INPUTS --> P1 --> P2 --> P3 --> DISPLAY
 
@@ -992,24 +1006,7 @@ flowchart TD
     class DISPLAY output
 ```
 
-#### `InventoryMovement` model (`inventory_movement.dart`)
-
-| Backend string | `InventoryMovementType` |
-|----------------|------------------------|
-| `SALE` | `.sale` |
-| `RESTOCK` | `.restock` |
-| `ADJUST` / `ADJUSTMENT` | `.adjust` |
-| anything else | `.unknown` |
-
-`fromBackendJson()` resolves timestamps via `ApiService.parseDate()` which handles `createdAt`, `timestamp`, and `date` field names across ISO String, int epoch, and `{_seconds, _nanoseconds}` Firestore map formats.
-
-`AlertCardRestockDaysV2` parses the snapshot quantity from the alert message string via:
-
-```dart
-RegExp(r'tiene solo\s+(\d+)\s+uds\s+\(min:\s*(\d+)\)')
-```
-
-This freezes the estimate at send-time, decoupling the display from later product edits.
+`AlertCardRestockDaysV2` freezes the quantity snapshot at alert send-time via `RegExp(r'tiene solo\s+(\d+)\s+uds\s+\(min:\s*(\d+)\)')`, decoupling the display from later product edits.
 
 **Files:** `lib/providers/restock_latency_provider.dart` · `lib/models/inventory_movement.dart` · `lib/widgets/product_card_restock_days_v2.dart` · `lib/widgets/alert_card_restock_days_v2.dart`
 
@@ -1020,9 +1017,7 @@ This freezes the estimate at send-time, decoupling the display from later produc
 **Course requirement:** Implement a context-aware service that adapts behaviour based on real-time data conditions.
 **Author:** Brayan Estiven Salcedo
 
-`ContextNotifier` is a `Notifier<ContextState>` that watches both `inventoryProvider` and `authProvider` synchronously in `build()`. Every product change, alert update, or auth state change triggers a full `ContextState` recomputation — no manual invalidation required.
-
-#### HealthScore Computation Diagram
+`ContextNotifier` (`Notifier<ContextState>`) watches both `inventoryProvider` and `authProvider` synchronously in `build()`. Every product change, alert update, or auth state change triggers a full `ContextState` recomputation — no manual invalidation required.
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
@@ -1039,7 +1034,7 @@ flowchart LR
     classDef b5      fill:#F7C1C1,stroke:#791F1F,color:#111,stroke-width:2px
     classDef output  fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
-    subgraph INPUTS["Penalty Inputs (HealthScore.compute)"]
+    subgraph INPUTS["Penalty Inputs — HealthScore.compute()"]
         direction TB
         I1["outOfStock / total × 40\ndominant factor"]
         I2["lowStock / total × 25"]
@@ -1047,19 +1042,19 @@ flowchart LR
         I4["unreadAlerts / 10\n.clamp(0, 15)"]
     end
 
-    PENALTY["penalty = sum of all four terms"]
+    PENALTY["penalty =\nsum of all four terms"]
     SCORE["score = (100 − penalty)\n.clamp(0, 100).toInt()"]
 
     subgraph BANDS["Score Bands"]
         direction TB
-        B1["≥ 85 → Excelente · 0xFF30D158"]
-        B2["≥ 65 → Bueno · 0xFF34C759"]
-        B3["≥ 45 → Regular · 0xFFFF9F0A"]
-        B4["≥ 20 → Crítico · 0xFFFF453A"]
-        B5["< 20 → Alerta Máxima · 0xFFFF2D55"]
+        B1["≥ 85 → Excelente\n0xFF30D158"]
+        B2["≥ 65 → Bueno\n0xFF34C759"]
+        B3["≥ 45 → Regular\n0xFFFF9F0A"]
+        B4["≥ 20 → Crítico\n0xFFFF453A"]
+        B5["< 20 → Alerta Máxima\n0xFFFF2D55"]
     end
 
-    RING["HomeScreen\nCustomPainter.drawArc\n(rect, −π/2, 2π × score/100, false, arcPaint)"]
+    RING["HomeScreen\nCustomPainter.drawArc\n(rect, −π/2, 2π × score/100,\nfalse, arcPaint)"]
 
     INPUTS --> PENALTY --> SCORE --> BANDS --> RING
 
@@ -1073,21 +1068,15 @@ flowchart LR
     class RING output
 ```
 
-**`_buildInsights()` — insight engine:**
+**Insight engine (`_buildInsights`):**
 
-| Priority | Trigger condition | Title | Action route |
-|----------|------------------|-------|--------------|
+| Priority | Trigger | Title | Route |
+|----------|---------|-------|-------|
 | `urgent` | `criticalProducts.isNotEmpty` | Productos Agotados | `restock` |
-| `warning` | `warningProducts.isNotEmpty` | Stock Bajo — names product with lowest `quantity` | `products` |
-| `warning` | `expiringProducts.isNotEmpty` | Productos por Vencer — names soonest `expirationDate` | `products` |
-| `info` | `profitMargin < 10 && profitMargin > 0` | Oportunidad de Margen | `products` |
-| `positive` | all clear + `all.isNotEmpty` | Inventario Saludable | — |
-
-**`HomeScreen` rendering (`home_screen.dart`):**
-
-- Context banner: `[DeepSpaceBlue, #0A2547]` (healthy) → `[#1C1C2E, #2C1810]` + red border (critical)
-- Pulsing badge: `AnimationController(duration: 2s).repeat(reverse: true)` · `Tween<double>(0.97, 1.0)` as `Transform.scale`
-- Expiring timeline: `daysLeft <= 7 → Color(0xFFFF443A)` else `Color(0xFFFF9F0A)`
+| `warning` | `warningProducts.isNotEmpty` | Stock Bajo | `products` |
+| `warning` | `expiringProducts.isNotEmpty` | Productos por Vencer | `products` |
+| `info` | `profitMargin < 10 && > 0` | Oportunidad de Margen | `products` |
+| `positive` | all clear + `products.isNotEmpty` | Inventario Saludable | — |
 
 **Files:** `lib/providers/context_provider.dart` · `lib/screens/home/home_screen.dart` · `lib/screens/notifications/notifications_screen.dart`
 
@@ -1100,19 +1089,15 @@ flowchart LR
 
 `AnalyticsNotifier` declares `ref.watch(inventoryProvider)` in `build()` — both stock-level and category charts recompute automatically whenever products change, requiring zero user interaction.
 
-**`_buildStockLevelData(products)`:** iterates `products`, buckets each into a `_StockBucket(category.label)`, increments `inStock / lowStock / outOfStock` counter per bucket. Returns `List<StockLevelData>` — always available, never requires a network call.
-
-**`_buildCategoryDistribution(products)`:** maps `counts[p.category.label] = (counts[p.category.label] ?? 0) + 1` for each product, then converts to `CategoryDistribution(category, count, percentage = count/total*100)` sorted descending by count.
-
-**`_fetchSalesTrend(range)`:** calls `GET /analytics/sales-trend?period=range.value`, parses the response list (tries keys `data`, `items`, `results`, `sales`, `trends`, `records`), and falls back to `MockData.generateSalesData(days: range.days)` on any failure.
-
-**`AnalyticsScreen` charts (`analytics_screen.dart`):**
+- **`_buildStockLevelData`**: groups products by `category.label`, increments `inStock / lowStock / outOfStock` per bucket → `List<StockLevelData>`.
+- **`_buildCategoryDistribution`**: counts products per `category.label`, computes `percentage = count/total×100`, sorted descending → `List<CategoryDistribution>`.
+- **`_fetchSalesTrend`**: calls `GET /analytics/sales-trend?period=range.value`, falls back to `MockData.generateSalesData(days: range.days)` on failure.
 
 | Chart | Config |
 |-------|--------|
-| `fl_chart LineChart` | Sales trend; Y-axis in millions (`${v}M`); bottom axis `date.dayMonth`; area fill `DeepSpaceBlue → transparent` |
-| `fl_chart BarChart` | 3 bars per category (green/amber/red); safe label: `cat.length > 4 ? cat.substring(0,4) : cat`; empty-state guard |
-| `fl_chart PieChart` | 10-colour rotating palette; percentage labels on slices; `Wrap` legend below; `centerSpaceRadius: 40`; empty-state guard |
+| `fl_chart LineChart` | Y-axis in millions (`${v}M`); area fill `DeepSpaceBlue → transparent` |
+| `fl_chart BarChart` | 3 bars per category (green/amber/red); safe label truncation at 4 chars |
+| `fl_chart PieChart` | 10-colour palette; percentage labels; `centerSpaceRadius: 40`; empty-state guard |
 
 **Files:** `lib/providers/analytics_provider.dart` · `lib/screens/analytics/analytics_screen.dart` · `lib/models/analytics_data.dart`
 
@@ -1135,19 +1120,28 @@ flowchart TD
     classDef model   fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
     classDef widget  fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
-    PS["ProductsScreen · ProductDetailScreen\n(ProductCard with optional trendData param — additive, no structural change)"]
+    PS["ProductsScreen · ProductDetailScreen\nProductCard with optional trendData param\nadditive — no structural change to existing card"]
     TN["TrendNotifier\nFutureProvider.family keyed by productId\nref.keepAlive() → 15 min in-session cache"]
 
     subgraph CF_TREND["Cloud Function — GET /analytics/product-trend/:id?days=30"]
-        direction LR
-        CF1["Query stockMovements\nlast 30 days for productId"] --> CF2["Group by calendar day\n→ cumulativeQuantity · dailySales"] --> CF3["Linear regression\nleast squares → slopePerDay"] --> CF4["slope > 0.5 → UP\nslope < −0.5 → DOWN\nelse → STABLE"] --> CF5["changePercent\n(sum last 15d − sum first 15d)\n/ sum first 15d × 100"]
+        direction TB
+        CF1["Query stockMovements\nlast 30 days for productId"]
+        CF2["Group by calendar day\ncumulativeQuantity · dailySales"]
+        CF3["Linear regression (least squares)\nslopePerDay"]
+        CF4["slope > 0.5 → UP\nslope < −0.5 → DOWN\nelse → STABLE"]
+        CF5["changePercent\n(sum last 15d − sum first 15d)\n/ sum first 15d × 100"]
+        CF1 --> CF2 --> CF3 --> CF4 --> CF5
     end
 
-    PTD["ProductTrendData\nproductId · history\nslopePerDay · direction\nchangePercent · isSignificant (|%| > 10)"]
+    PTD["ProductTrendData\nproductId · slopePerDay · direction\nchangePercent · isSignificant (|%| > 10)"]
 
-    subgraph BADGE["ProductTrendBadge widget · product_trend_badge.dart"]
-        direction LR
-        W1["UP → '↑ +X%'\n0xFF34C759"] ~~~ W2["DOWN → '↓ −X%'\n0xFFFF443A"] ~~~ W3["STABLE → '→ stable'\n0xFF8E8E93"] ~~~ W4["isSignificant → border pulses\nAnimationController 1.5s"] ~~~ W5["loading → 40×20 skeleton"]
+    subgraph BADGE["ProductTrendBadge — product_trend_badge.dart"]
+        direction TB
+        W1["UP → '↑ +X%' · 0xFF34C759"]
+        W2["DOWN → '↓ −X%' · 0xFFFF443A"]
+        W3["STABLE → '→ stable' · 0xFF8E8E93"]
+        W4["isSignificant → border pulses\nAnimationController 1.5 s"]
+        W5["loading → 40×20 skeleton"]
     end
 
     PS -->|"productId"| TN
@@ -1183,21 +1177,26 @@ flowchart TD
     classDef cf      fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
     classDef model   fill:#FCEBEB,stroke:#A32D2D,color:#111,stroke-width:2px
 
-    SCREEN["AIAssistantScreen · ai_assistant_screen.dart\nListView.builder conversation history\nuser bubble (right · teaGreen 15% opacity)\nassistant bubble (left · surface2)\nthinking animation (3 dots · isLoading)\nsuggested action chips below responses\nclear history with AlertDialog confirmation"]
+    SCREEN["AIAssistantScreen\nListView.builder — conversation history\nuser bubble right · assistant bubble left\nthinking animation (3 dots · isLoading)\nsuggested action chips · clear history dialog"]
 
-    subgraph NOTIFIER["AIAssistantNotifier · ai_assistant_provider.dart"]
-        direction LR
-        N1["ref.watch(inventoryProvider)\nread-only observation"] ~~~ N2["ref.watch(contextProvider)\nread-only observation"] ~~~ N3["_buildInventoryContext(inv, ctx)\nproducts.length · criticalProducts\nwarningProducts · expiringProducts\nHealthScore · urgentAlerts\n→ system prompt in Spanish"]
+    subgraph NOTIFIER["AIAssistantNotifier — ai_assistant_provider.dart"]
+        direction TB
+        N1["ref.watch(inventoryProvider)\nread-only observation"]
+        N2["ref.watch(contextProvider)\nread-only observation"]
+        N3["_buildInventoryContext(inv, ctx)\nproducts.length · criticalProducts\nwarningProducts · expiringProducts\nHealthScore · urgentAlerts\nsystem prompt in Spanish"]
     end
 
-    LLM_SVC["LLMService · llm_service.dart\nPOST /ai/chat { messages, context }"]
+    LLM_SVC["LLMService — llm_service.dart\nPOST /ai/chat { messages, context }"]
 
     subgraph CF_AI["Cloud Function — POST /ai/chat"]
-        direction LR
-        CF1["conversation history\n+ inventory context string"] --> CF2["configured LLM provider"] --> CF3["Response\n{ reply: String, suggestedActions? }"]
+        direction TB
+        CF1["conversation history\n+ inventory context string"]
+        CF2["configured LLM provider"]
+        CF3["Response\n{ reply: String, suggestedActions? }"]
+        CF1 --> CF2 --> CF3
     end
 
-    MSG["AIConversationMessage · ai_conversation_message.dart\nid · role (user/assistant/system)\ncontent · timestamp\nsuggestedActions? · isLoading\nSession does not persist across restarts"]
+    MSG["AIConversationMessage\nid · role (user / assistant / system)\ncontent · timestamp · isLoading\nsuggestedActions?\nSession does not persist across restarts"]
 
     SCREEN -->|"user message"| NOTIFIER
     NOTIFIER --> LLM_SVC
@@ -1221,7 +1220,7 @@ flowchart TD
 **Course requirement:** Implement user authentication with session persistence.
 **Author:** Daniel Torres
 
-`AuthNotifier.build()` checks `_fbAuth.currentUser` on startup. If Firebase has an active session, calls `fbUser.getIdToken()` to obtain a fresh JWT, restores `storeId` from `SharedPreferences` (`inventaria_store_id` key), and calls `ApiService.setAuth(idToken, storeId, uid)` — no re-login prompt.
+`AuthNotifier.build()` checks `_fbAuth.currentUser` on startup. If Firebase has an active session, it calls `fbUser.getIdToken()` to obtain a fresh JWT, restores `storeId` from `SharedPreferences`, and calls `ApiService.setAuth(idToken, storeId, uid)` — no re-login prompt required.
 
 **Firebase error mapping (`_mapFirebaseError`):**
 
@@ -1265,13 +1264,13 @@ sequenceDiagram
     participant SP as SharedPreferences
 
     User->>SU: fill 7-field form + accept terms
-    Note over SU: name · email @ · password ≥8<br/>confirm match · storeName · isSignUpValid
+    Note over SU: name · email @ · password ≥ 8<br/>confirm match · storeName · isSignUpValid
 
     SU->>AN: signUp()
 
     rect rgb(15, 110, 86)
         Note over AN,CF: STEP 1 — Backend account creation
-        AN->>CF: POST /auth/register { name, email, password, storeName, storeAddress?, storePhone? }
+        AN->>CF: POST /auth/register { name, email, password,<br/>storeName, storeAddress?, storePhone? }
         Note over CF: creates Firebase Auth user<br/>+ Firestore store document
         CF-->>AN: { uid, storeId, email, name, role }
     end
@@ -1294,17 +1293,15 @@ sequenceDiagram
     SU->>SU: ref.listen → Navigator.pop → HomeScreen
 ```
 
-**`SignUpScreen` fields and validation:**
-
-| Field | Required | Backend Key | Inline Validation |
-|-------|----------|-------------|-------------------|
-| Nombre completo | Yes | `name` | Non-empty |
-| Correo electrónico | Yes | `email` | Contains `@` |
-| Contraseña | Yes | `password` | `length >= 8` — red caption on fail |
-| Confirmar contraseña | Yes | local only | `== password` — red caption on fail |
-| Nombre de la tienda | Yes | `storeName` | Non-empty |
-| Dirección de la tienda | Optional | `storeAddress` | None |
-| Teléfono de la tienda | Optional | `storePhone` | `TextInputType.phone` |
+| Field | Required | Inline Validation |
+|-------|----------|-------------------|
+| Nombre completo | Yes | Non-empty |
+| Correo electrónico | Yes | Contains `@` |
+| Contraseña | Yes | `length >= 8` |
+| Confirmar contraseña | Yes | `== password` |
+| Nombre de la tienda | Yes | Non-empty |
+| Dirección de la tienda | Optional | — |
+| Teléfono de la tienda | Optional | `TextInputType.phone` |
 
 **Files:** `lib/providers/auth_provider.dart` · `lib/screens/auth/signup_screen.dart`
 
@@ -1317,11 +1314,11 @@ sequenceDiagram
 
 Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 
-- **Profile section:** displays user name, email, and role. Inline editing synced via `PATCH /auth/me`.
-- **Store section:** name, address, phone — all editable. Optimistic update + background `PATCH /stores/{storeId}`.
-- **Notifications section:** three toggles persisted in `PersistenceService`: low-stock alerts, expiry alerts, daily summary push.
-- **Export section:** "Exportar PDF" and "Exportar CSV" call `POST /exports` and open the Firebase Storage download URL.
-- **Account section:** "Cerrar sesión" presents an `AlertDialog` before calling `AuthNotifier.logout()`.
+- **Profile:** user name, email, role — inline editing synced via `PATCH /auth/me`.
+- **Store:** name, address, phone — optimistic update + background `PATCH /stores/{storeId}`.
+- **Notifications:** three toggles persisted in `PersistenceService` (low-stock, expiry, daily summary).
+- **Export:** `POST /exports` → Firebase Storage download URL.
+- **Account:** `AlertDialog` confirmation before `AuthNotifier.logout()`.
 
 **Files:** `lib/screens/settings/settings_screen.dart` · `lib/providers/settings_provider.dart`
 
@@ -1331,8 +1328,6 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 
 **Course requirement:** Connect all features to a real production backend.
 **Author:** Brayan Estiven Salcedo
-
-**Endpoints consumed by the Flutter client:**
 
 | Endpoint | Method | Notifier | Purpose |
 |----------|--------|----------|---------|
@@ -1344,7 +1339,7 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 | `/products/{id}` | PATCH | `InventoryNotifier` | Update product |
 | `/products/{id}` | DELETE | `InventoryNotifier` | Soft delete (`isDeleted: true`) |
 | `/alerts` | GET | `InventoryNotifier` | Alert list |
-| `/analytics/dashboard` | GET | `InventoryNotifier` | KPI stats (`DashboardStats`) |
+| `/analytics/dashboard` | GET | `InventoryNotifier` | KPI stats |
 | `/analytics/sales-trend` | GET | `AnalyticsNotifier` | Sales time series |
 | `/analytics/product-trend/:id` | GET | `TrendNotifier` | Per-product trend (Luis) |
 | `/inventory/movements` | GET | `RestockLatencyProvider` | BQ3 movement history |
@@ -1360,16 +1355,13 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 
 | Course Requirement | Feature | Author | Status |
 |--------------------|---------|--------|--------|
-| Phone sensor | Camera scanner: ML Kit, 7 symbologies, 500 ms throttle, lifecycle management, scan overlay | Brayan | Done |
-| Type 2 BQ | Restock latency: alert-to-restock days, 14-day velocity, time decay, regex snapshot | Daniel | Done |
-| Context-aware service | HealthScore (weighted penalty 0–100), ContextualInsight engine, dynamic greeting, pulsing badge | Brayan | Done |
-| Smart feature | Auto analytics: salesTrend, profitMargin, stock×category, category distribution, reactive | Brayan | Done |
-| Product trend | Per-product trend badge: linear regression, up/down/stable, lazy loading, 15 min cache | Luis | Done |
-| AI assistant | Conversational chat with inventory context, suggested action chips, thinking animation | Luis | Done |
-| Authentication | Firebase Auth + JWT + X-Store-Id + session restore + error mapping + password reset | Daniel | Done |
-| Registration | 7-field form + backend POST + inline validation + auto-login on success | Brayan | Done |
-| Settings screen | Profile, store data, notification toggles, export, logout with confirmation | Brayan | Done |
-| Backend integration | ApiService: parallel fetch, fallback chain, `_extractList`, `parseDate` | Brayan | Done |
-
-
----
+| Phone sensor | Camera scanner: ML Kit, 7 symbologies, 500 ms throttle, lifecycle management, scan overlay | Brayan | ✅ Done |
+| Type 2 BQ (BQ3) | Restock latency: alert-to-restock days, 14-day velocity, time decay, regex snapshot | Daniel | ✅ Done |
+| Context-aware service | HealthScore (weighted penalty 0–100), ContextualInsight engine, dynamic greeting, pulsing badge | Brayan | ✅ Done |
+| Smart feature — analytics | Auto analytics: salesTrend%, profitMargin, stock×category, category distribution, reactive | Brayan | ✅ Done |
+| Smart feature — trend | Per-product trend badge: linear regression, up/down/stable, lazy loading, 15 min cache | Luis | ✅ Done |
+| Smart feature — AI | Conversational chat with inventory context, suggested action chips, thinking animation | Luis | ✅ Done |
+| Authentication | Firebase Auth + JWT + X-Store-Id + session restore + error mapping + password reset | Daniel | ✅ Done |
+| Registration | 7-field form + backend POST + inline validation + auto-login on success | Brayan | ✅ Done |
+| Settings screen | Profile, store data, notification toggles, export, logout with confirmation | Brayan | ✅ Done |
+| Backend integration | ApiService: parallel fetch, fallback chain, `_extractList`, `parseDate`, 15 s/8 s timeouts | Brayan | ✅ Done |
