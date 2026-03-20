@@ -88,7 +88,7 @@ flowchart TD
     E2 & E3 --> F2
     F1 --> G1 & G2
     F2 --> G3 & G4
-
+``````
 
 
 Componentes del Pipeline
