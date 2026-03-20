@@ -116,7 +116,71 @@ InventoryViewModel genera alertas context-aware y calcula sugerencias de reabast
 Charts framework (iOS 16+) renderiza gráficos interactivos: líneas de tendencia, barras por categoría, distribución pie
 Selector de periodo: el usuario puede elegir Semana/Mes/Trimestre/Año, y el pipeline recalcula todo automáticamente
 Exportación: generación de reportes CSV/Excel descargables via endpoint del backend
-Flujo de datos para BQ2 (Tendencia de ventas)
+
+##Flujo de datos para BQ2 (Tendencia de ventas)
+
+Usuario selecciona "Mes" en AnalyticsView
+    → AnalyticsViewModel.loadData(for: .month)
+    → AnalyticsRepository.fetchSalesTrend(range: "month")
+    → APIClient.request(.salesTrend, params: ["range": "month"])
+    → GET /api/analytics/sales-trend?range=month
+    → Backend agrega ventas diarias del último mes desde Firestore
+    → Response: [{ date, totalSales, orderCount }]
+    → [SalesTrendItemDTO].map { $0.toDomain() } → [SalesDataPoint]
+    → Cache updated via PersistenceService
+    → AnalyticsViewModel.salesData = dataPoints
+    → AnalyticsViewModel.salesTrend = ((secondHalf - firstHalf) / firstHalf) * 100
+    → AnalyticsView re-renders: Line chart + trend badge (↑12.5% or ↓3.2%)
 
 
+---
 
+## Pagina 3: Architectural Design
+
+```markdown
+# Architectural Design - Sprint 2
+
+## 1. Arquitectura general del sistema
+
+InventarIA sigue una arquitectura **cliente-servidor** con un frontend SwiftUI nativo y un backend en Firebase (Cloud Functions + Firestore + Auth). La comunicación es via REST API con autenticación basada en tokens JWT.
+
+### Diagrama de arquitectura de alto nivel
+
+```mermaid
+flowchart TB
+    subgraph "iOS App (SwiftUI)"
+        direction TB
+        V[Views Layer<br/>SwiftUI Views]
+        VM[ViewModel Layer<br/>ObservableObject + @Published]
+        R[Repository Layer<br/>Data Abstraction]
+        S[Services Layer<br/>Networking, Persistence, Camera, AI]
+    end
+
+    subgraph "Backend (Firebase)"
+        CF[Cloud Functions<br/>REST API - Node.js/Express]
+        FS[Cloud Firestore<br/>NoSQL Database]
+        FA[Firebase Auth<br/>Authentication]
+    end
+
+    subgraph "External Services"
+        VF[Apple Vision Framework<br/>On-device ML]
+        OAI[OpenAI Vision API<br/>Product Recognition]
+    end
+
+    V <-->|@EnvironmentObject<br/>@Published bindings| VM
+    VM --> R
+    R --> S
+    S <-->|HTTPS + JWT| CF
+    S <-->|Firebase SDK| FA
+    CF <--> FS
+    CF <--> FA
+    S --> VF
+    S -.->|Optional| OAI
+``````
+
+Rationale: Se eligió una arquitectura en capas (layered architecture) porque:
+
+1. Separation of Concerns: Cada capa tiene una responsabilidad única, facilitando el mantenimiento y testing
+2. Independencia de UI: Los ViewModels no conocen las vistas; las vistas solo observan propiedades publicadas
+3. Intercambiabilidad del backend: Los Repositories abstraen la fuente de datos; si se cambia el backend, solo se modifica el Repository sin tocar ViewModels ni Views
+4. Soporte offline: La capa de Repository decide si usar API o cache local, transparente para el ViewModel
