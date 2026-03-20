@@ -1,9 +1,12 @@
 # Sprint 2 — Architecture, Analytics & Features
 
-**InventarIA · Mobile Development · 2026**
+## Members
+- Borbon Holguin, Luis Alfredo  
+- Torres Lopez, Daniel Felipe  
+- Salcedo Suarez, Brayan Estiven  
 
----
-
+## Team
+**Team 27 - Flutter**
 ## Index
 
 1. [Business Questions (BQs)](#1-business-questions-bqs)
