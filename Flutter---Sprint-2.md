@@ -22,8 +22,8 @@ This section lists all fourteen Business Questions defined in Sprint 1 and carri
 > **Sprint 1 Feedback Note:** No structural changes were required to the BQ definitions. BQ3 was extended with a 14-day velocity algorithm (`_recommendFromQuantity`) that estimates days until stockout from recent sales movements, increasing its actionability beyond a simple day counter.
 
 > **Implementation status key — used in the tables below:**
-> - ✅ **Surfaced in UI** — the answer is actively displayed to the user in a screen or widget this sprint.
-> - 📊 **Data collected** — the necessary data is being captured (logs, audit events, Firestore fields) and will feed a dashboard in a future sprint.
+> -  **Surfaced in UI** — the answer is actively displayed to the user in a screen or widget this sprint.
+> - **Data collected** — the necessary data is being captured (logs, audit events, Firestore fields) and will feed a dashboard in a future sprint.
 
 ---
 
@@ -31,8 +31,8 @@ This section lists all fourteen Business Questions defined in Sprint 1 and carri
 
 | ID | Question | Rationale | Status |
 |----|----------|-----------|--------|
-| **BQ1** | What is the average response latency between the Flutter client sending an API request and receiving a parsed response from Firebase Cloud Functions? | `ApiService` logs every request entry (`[API] GET/POST <uri>`) and response (`[API] <statusCode> <uri>`) via `debugPrint`. A hard `Duration(seconds: 15)` timeout on all verbs establishes the SLA ceiling. Header-state diagnostics expose authentication failures before they propagate. | 📊 Data collected |
-| **BQ2** | Which app screens generate the most frequent crashes or unhandled errors during inventory updates? | Every `catch` block in `InventoryNotifier`, `AnalyticsNotifier`, and `ContextNotifier` emits a structured `[FALLBACK — <reason>]` log naming the failed operation and exception. This constitutes the client-side telemetry stream that maps error events to screen-level operations. | 📊 Data collected |
+| **BQ1** | What is the average response latency between the Flutter client sending an API request and receiving a parsed response from Firebase Cloud Functions? | `ApiService` logs every request entry (`[API] GET/POST <uri>`) and response (`[API] <statusCode> <uri>`) via `debugPrint`. A hard `Duration(seconds: 15)` timeout on all verbs establishes the SLA ceiling. Header-state diagnostics expose authentication failures before they propagate. | Data collected |
+| **BQ2** | Which app screens generate the most frequent crashes or unhandled errors during inventory updates? | Every `catch` block in `InventoryNotifier`, `AnalyticsNotifier`, and `ContextNotifier` emits a structured `[FALLBACK — <reason>]` log naming the failed operation and exception. This constitutes the client-side telemetry stream that maps error events to screen-level operations. | Data collected |
 
 ---
 
@@ -40,10 +40,10 @@ This section lists all fourteen Business Questions defined in Sprint 1 and carri
 
 | ID | Question | Rationale | Status |
 |----|----------|-----------|--------|
-| **BQ3** | For a user receiving a low-stock alert, how many days pass before they actually restock that specific product? | Surfaced in `RestockScreen` as *"Reabastecer en X días"*. `RestockLatencyProvider` pairs each `InventoryAlert.createdAt` (type `LOW_STOCK` or `OUT_OF_STOCK`) against the next `InventoryMovement` of type `RESTOCK` for the same `productId`, computing `lastCycleDays`, `averageDays`, and a velocity-adjusted `recommendedDays`. | ✅ Surfaced in UI |
-| **BQ4** | Which products approaching expiration does the user prioritize for action after receiving a notification? | `ContextNotifier._buildInsights()` generates an `expiringSoon` insight naming the product with the soonest `expirationDate` and its exact day count. `RestockScreen` renders a dedicated expiring-products section; the countdown badge transitions from amber (`0xFFFF9F0A`) to red (`0xFFFF453A`) when `daysLeft <= 7`. | ✅ Surfaced in UI |
-| **BQ5** | Which screens or actions does a specific user interact with most during peak business hours? | `ContextNotifier._greeting()` reads `DateTime.now().hour` and produces a time-contextual greeting, surfacing the highest-urgency contextual insight first. `AuditEvent` entries record tab-navigation timestamps for future aggregation. | 📊 Data collected |
-| **BQ6** | When a user manually corrects inventory, which products are adjusted and by how much? | `InventoryNotifier._logAudit()` appends an `AuditEvent` with fields `userId`, `action`, `entityType`, `entityId`, `entityName`, and `details` to `PersistenceService` on every write operation (`addProduct`, `updateProduct`, `restockProduct`, `recordSale`, `deleteProduct`). | ✅ Surfaced in UI |
+| **BQ3** | For a user receiving a low-stock alert, how many days pass before they actually restock that specific product? | Surfaced in `RestockScreen` as *"Reabastecer en X días"*. `RestockLatencyProvider` pairs each `InventoryAlert.createdAt` (type `LOW_STOCK` or `OUT_OF_STOCK`) against the next `InventoryMovement` of type `RESTOCK` for the same `productId`, computing `lastCycleDays`, `averageDays`, and a velocity-adjusted `recommendedDays`. |  Surfaced in UI |
+| **BQ4** | Which products approaching expiration does the user prioritize for action after receiving a notification? | `ContextNotifier._buildInsights()` generates an `expiringSoon` insight naming the product with the soonest `expirationDate` and its exact day count. `RestockScreen` renders a dedicated expiring-products section; the countdown badge transitions from amber (`0xFFFF9F0A`) to red (`0xFFFF453A`) when `daysLeft <= 7`. |  Surfaced in UI |
+| **BQ5** | Which screens or actions does a specific user interact with most during peak business hours? | `ContextNotifier._greeting()` reads `DateTime.now().hour` and produces a time-contextual greeting, surfacing the highest-urgency contextual insight first. `AuditEvent` entries record tab-navigation timestamps for future aggregation. | Data collected |
+| **BQ6** | When a user manually corrects inventory, which products are adjusted and by how much? | `InventoryNotifier._logAudit()` appends an `AuditEvent` with fields `userId`, `action`, `entityType`, `entityId`, `entityName`, and `details` to `PersistenceService` on every write operation (`addProduct`, `updateProduct`, `restockProduct`, `recordSale`, `deleteProduct`). |  Surfaced in UI |
 
 ---
 
@@ -51,10 +51,10 @@ This section lists all fourteen Business Questions defined in Sprint 1 and carri
 
 | ID | Question | Rationale | Status |
 |----|----------|-----------|--------|
-| **BQ7** | How does barcode scanning compare to manual entry in terms of inventory accuracy over 30 days? | Products registered via the ML Kit scanner carry a non-empty `barcode` field in Firestore (`product.barcode.isNotEmpty`). Downstream error signals — `stockMovements` of type `ADJUST`, duplicate-merge events — are segmentable by registration method. | 📊 Data collected |
-| **BQ8** | Which analytical features are accessed regularly and which are rarely used? | The five-tab `MainTabView` routes to `HomeScreen`, `ProductsScreen`, `ScanScreen`, `RestockScreen`, and `AnalyticsScreen`. Tab-navigation events captured in `AuditEvent` entries provide weekly engagement counts per feature. | 📊 Data collected |
-| **BQ9** | For stores acting on predictive restock suggestions, how does stockout frequency change? | `InventoryState.restockNeeded` filters `products.where(p => p.quantity <= p.minStock && p.isActive)`. After `restockProduct()` executes, `DashboardStats.outOfStockCount` and `activeAlerts` are compared before/after to measure stockout reduction. The `RestockScreen` surfaces these suggestions directly. | ✅ Surfaced in UI |
-| **BQ10** | Which pain points are most commonly encountered across accounts? | `PersistenceService.logAuditEvent()` records every significant user action locally. Aggregated `AuditEvent.action` frequency identifies where users spend the most time or trigger the most manual corrections. | 📊 Data collected |
+| **BQ7** | How does barcode scanning compare to manual entry in terms of inventory accuracy over 30 days? | Products registered via the ML Kit scanner carry a non-empty `barcode` field in Firestore (`product.barcode.isNotEmpty`). Downstream error signals — `stockMovements` of type `ADJUST`, duplicate-merge events — are segmentable by registration method. | Data collected |
+| **BQ8** | Which analytical features are accessed regularly and which are rarely used? | The five-tab `MainTabView` routes to `HomeScreen`, `ProductsScreen`, `ScanScreen`, `RestockScreen`, and `AnalyticsScreen`. Tab-navigation events captured in `AuditEvent` entries provide weekly engagement counts per feature. | Data collected |
+| **BQ9** | For stores acting on predictive restock suggestions, how does stockout frequency change? | `InventoryState.restockNeeded` filters `products.where(p => p.quantity <= p.minStock && p.isActive)`. After `restockProduct()` executes, `DashboardStats.outOfStockCount` and `activeAlerts` are compared before/after to measure stockout reduction. The `RestockScreen` surfaces these suggestions directly. |  Surfaced in UI |
+| **BQ10** | Which pain points are most commonly encountered across accounts? | `PersistenceService.logAuditEvent()` records every significant user action locally. Aggregated `AuditEvent.action` frequency identifies where users spend the most time or trigger the most manual corrections. | Data collected |
 
 ---
 
@@ -62,8 +62,8 @@ This section lists all fourteen Business Questions defined in Sprint 1 and carri
 
 | ID | Question | Rationale | Status |
 |----|----------|-----------|--------|
-| **BQ11** | What aggregated inventory demand trends can be shared with suppliers without exposing individual store data? | `AnalyticsNotifier._buildCategoryDistribution(products)` groups by `product.category.label`, computing `count` and `percentage = (count / total) × 100` with no store-identifying fields. The resulting `List<CategoryDistribution>` is rendered as a `PieChart` in `AnalyticsScreen`. | ✅ Surfaced in UI |
-| **BQ12** | Which product categories are consistently restocked fastest across multiple stores? | `AnalyticsNotifier._buildStockLevelData(products)` groups products by `category.label` and counts `StockStatus.inStock / lowStock / outOfStock` per group. Rendered as a `BarChart` in `AnalyticsScreen`. Cross-store aggregation at the Cloud Functions tier is planned for Sprint 3. | ✅ Surfaced in UI |
+| **BQ11** | What aggregated inventory demand trends can be shared with suppliers without exposing individual store data? | `AnalyticsNotifier._buildCategoryDistribution(products)` groups by `product.category.label`, computing `count` and `percentage = (count / total) × 100` with no store-identifying fields. The resulting `List<CategoryDistribution>` is rendered as a `PieChart` in `AnalyticsScreen`. |  Surfaced in UI |
+| **BQ12** | Which product categories are consistently restocked fastest across multiple stores? | `AnalyticsNotifier._buildStockLevelData(products)` groups products by `category.label` and counts `StockStatus.inStock / lowStock / outOfStock` per group. Rendered as a `BarChart` in `AnalyticsScreen`. Cross-store aggregation at the Cloud Functions tier is planned for Sprint 3. |  Surfaced in UI |
 
 ---
 
@@ -71,10 +71,8 @@ This section lists all fourteen Business Questions defined in Sprint 1 and carri
 
 | ID | Question | Rationale | Status |
 |----|----------|-----------|--------|
-| **BQ13** | At which points in the restocking workflow does the user spend the most time or abandon the flow? | The funnel is: low-stock alert generated → `NotificationsScreen` opened → `RestockScreen` opened → quantity adjusted → `restockProduct()` called. `AuditEvent` timestamps at each stage are persisted locally for dropout analysis. | 📊 Data collected |
-| **BQ14** | For users with frequent manual corrections, which automated recommendations could reduce correction frequency? | `ContextNotifier._buildInsights()` flags `profitMargin < 10 && profitMargin > 0` as an "Oportunidad de Margen" insight displayed on `HomeScreen`. The same pattern is extensible to products with recurring `ADJUST` movements. | ✅ Surfaced in UI |
-
----
+| **BQ13** | At which points in the restocking workflow does the user spend the most time or abandon the flow? | The funnel is: low-stock alert generated → `NotificationsScreen` opened → `RestockScreen` opened → quantity adjusted → `restockProduct()` called. `AuditEvent` timestamps at each stage are persisted locally for dropout analysis. | Data collected |
+| **BQ14** | For users with frequent manual corrections, which automated recommendations could reduce correction frequency? | `ContextNotifier._buildInsights()` flags `profitMargin < 10 && profitMargin > 0` as an "Oportunidad de Margen" insight displayed on `HomeScreen`. The same pattern is extensible to products with recurring `ADJUST` movements. |  Surfaced in UI |
 
 
 
@@ -108,7 +106,7 @@ flowchart TD
         direction LR
         P["products"] ~~~ A["alerts"] ~~~ M["movements"]
         D["dashboard"] ~~~ ST["sales-trend"]
-        SC["stock-by-cat\n⚠️ computed locally"] ~~~ CD["cat-dist\n⚠️ computed locally"]
+        SC["stock-by-cat\ncomputed locally"] ~~~ CD["cat-dist\ncomputed locally"]
     end
 
     subgraph ENDPOINTS["2 · REST Endpoints — Cloud Functions us-central1"]
@@ -167,7 +165,7 @@ flowchart TD
     class HOME,ANALYTICS,PRODUCTS,RESTOCK,NOTIF,SCAN ui
 ```
 
-> **⚠️ Local-only note:** `/analytics/stock-by-category` and `/analytics/category-distribution` exist in `api_constants.dart` but currently return `404` from the backend. Both datasets are computed entirely client-side inside `AnalyticsNotifier._buildStockLevelData(products)` and `_buildCategoryDistribution(products)` by iterating the locally-cached product list. Stock-level and category charts are therefore always available regardless of connectivity, at the cost of backend-level cross-store aggregation.
+> **Local-only note:** `/analytics/stock-by-category` and `/analytics/category-distribution` exist in `api_constants.dart` but currently return `404` from the backend. Both datasets are computed entirely client-side inside `AnalyticsNotifier._buildStockLevelData(products)` and `_buildCategoryDistribution(products)` by iterating the locally-cached product list. Stock-level and category charts are therefore always available regardless of connectivity, at the cost of backend-level cross-store aggregation.
 
 ---
 
@@ -818,10 +816,10 @@ sequenceDiagram
         API->>CF: HTTPS · Bearer JWT · X-Store-Id
         alt success
             CF-->>API: 200 OK
-            API-->>IN: debugPrint("[Inventory] ✅ restockProduct synced")
+            API-->>IN: debugPrint("[Inventory]  restockProduct synced")
         else failure
             CF-->>API: error / timeout
-            API-->>IN: debugPrint("[Inventory] ⚠️ API failed — local change preserved")
+            API-->>IN: debugPrint("[Inventory] API failed — local change preserved")
             Note over IN: eventual consistency accepted
         end
     end
@@ -904,7 +902,7 @@ flowchart TD
 | **Security** | JWT + store scoping | `Authorization: Bearer <idToken>` + `X-Store-Id` on every request; backend `verifyIdToken()` |
 | **Accuracy** | Pure computed properties | `profitMargin`, `stockStatus`, `isExpiringSoon` derived at runtime — never stored |
 | **Scalability** | Riverpod fine-grained reactivity | Only widgets watching a changed provider slice rebuild |
-| **Fault Tolerance** | Graceful degradation with audit trail | `[FALLBACK]` vs `✅` every fetch; `AuditEvent` local log; UI always renders |
+| **Fault Tolerance** | Graceful degradation with audit trail | `[FALLBACK]` vs `` every fetch; `AuditEvent` local log; UI always renders |
 | **Usability** | Alert prioritisation + deduplication | Grouped CRITICAL > WARNING > INFO; same-type+product guard prevents spam |
 | **Modifiability** | Strict layering | View never instantiates a Service; new metric = Notifier property + `ref.watch` |
 | **Portability** | Runtime platform detection | `kIsWeb` at runtime; same `pubspec.yaml` for Android / iOS / Web |
@@ -1355,13 +1353,15 @@ Providers watched: `authProvider`, `storeProvider`, `settingsProvider`.
 
 | Course Requirement | Feature | Author | Status |
 |--------------------|---------|--------|--------|
-| Phone sensor | Camera scanner: ML Kit, 7 symbologies, 500 ms throttle, lifecycle management, scan overlay | Brayan | ✅ Done |
-| Type 2 BQ (BQ3) | Restock latency: alert-to-restock days, 14-day velocity, time decay, regex snapshot | Daniel | ✅ Done |
-| Context-aware service | HealthScore (weighted penalty 0–100), ContextualInsight engine, dynamic greeting, pulsing badge | Brayan | ✅ Done |
-| Smart feature — analytics | Auto analytics: salesTrend%, profitMargin, stock×category, category distribution, reactive | Brayan | ✅ Done |
-| Smart feature — trend | Per-product trend badge: linear regression, up/down/stable, lazy loading, 15 min cache | Luis | ✅ Done |
-| Smart feature — AI | Conversational chat with inventory context, suggested action chips, thinking animation | Luis | ✅ Done |
-| Authentication | Firebase Auth + JWT + X-Store-Id + session restore + error mapping + password reset | Daniel | ✅ Done |
-| Registration | 7-field form + backend POST + inline validation + auto-login on success | Brayan | ✅ Done |
-| Settings screen | Profile, store data, notification toggles, export, logout with confirmation | Brayan | ✅ Done |
-| Backend integration | ApiService: parallel fetch, fallback chain, `_extractList`, `parseDate`, 15 s/8 s timeouts | Brayan | ✅ Done |
+| Phone sensor | Camera scanner: ML Kit, 7 symbologies, 500 ms throttle, lifecycle management, scan overlay | Brayan |  Done |
+| Type 2 BQ (BQ3) | Restock latency: alert-to-restock days, 14-day velocity, time decay, regex snapshot | Daniel |  Done |
+| Context-aware service | HealthScore (weighted penalty 0–100), ContextualInsight engine, dynamic greeting, pulsing badge | Brayan |  Done |
+| Smart feature — analytics | Auto analytics: salesTrend%, profitMargin, stock×category, category distribution, reactive | Brayan |  Done |
+| Smart feature — trend | Per-product trend badge: linear regression, up/down/stable, lazy loading, 15 min cache | Luis |  Done |
+| Smart feature — AI | Conversational chat with inventory context, suggested action chips, thinking animation | Luis |  Done |
+| Authentication | Firebase Auth + JWT + X-Store-Id + session restore + error mapping + password reset | Daniel |  Done |
+| Registration | 7-field form + backend POST + inline validation + auto-login on success | Brayan |  Done |
+| Settings screen | Profile, store data, notification toggles, export, logout with confirmation | Brayan |  Done |
+| Backend integration | ApiService: parallel fetch, fallback chain, `_extractList`, `parseDate`, 15 s/8 s timeouts | Brayan |  Done |
+| Data visualisation | fl_chart: LineChart + BarChart (safe truncation) + PieChart (10-colour) + empty-state guards | Brayan |  Done |
+| Alert system | Dual-sourced (client + server), dedup, 3 client-side types, priority grouping, urgency badge | Brayan |  Done |
