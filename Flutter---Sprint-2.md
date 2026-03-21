@@ -1090,8 +1090,7 @@ sequenceDiagram
 ## Ethics Video
 
 
-
-Below you will find the **Ethics Video – Sprint 1**, where the team presents the ethical analysis developed during the sprint, structured around responsibility, social impact, environmental sustainability, and product-level ethical implications.
+Below you will find the **Ethics Video – Sprint 2**, where the team presents the ethical analysis developed during the sprint, structured around responsibility, social impact, environmental sustainability, and product-level ethical implications.
 
 
 
