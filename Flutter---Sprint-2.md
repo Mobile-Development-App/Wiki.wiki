@@ -253,16 +253,17 @@ Stock-level and category charts always render from local data. Only the sales-tr
 | BQ11 — Supplier trends | products aggregated by category | — |
 | BQ12 — Restock velocity | stockMovements (RESTOCK) | products |
 | BQ14 — Auto-corrections | stockMovements (ADJUST frequency) | AuditEvent |
-
 ## 3. Architectural Design (AD)
 
 ### Overview
 
-InventarIA adopts a layered MVVM architecture with strict unidirectional dependency flow. The Flutter client uses MVVM + Repository + DTO patterns through Riverpod `AsyncNotifier`. The backend is built on Firebase Cloud Functions exposing a RESTful Express.js API over Cloud Firestore.
+InventarIA was designed following a layered MVVM architecture with strict unidirectional dependency flow. The Flutter client implements MVVM + Repository + DTO patterns through Riverpod `AsyncNotifier`. The backend was built on Firebase Cloud Functions exposing a RESTful Express.js API over Cloud Firestore.
 
 ---
 
 ### 3.1 System Context Diagram
+
+The following diagram shows the proposed system context, defining the three zones of trust and dependency that structure the entire architecture: the Flutter application, the Firebase platform, and the external services.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -308,17 +309,15 @@ flowchart TB
     class OFF,MLKIT,LLM external
 ```
 
-**Rationale:** The diagram distinguishes three concentric zones of trust and dependency: the Flutter application (green), the Firebase platform (amber), and the external services (purple). This separation is intentional and drives key architectural decisions.
+**Rationale:** Firebase was selected as the primary backend platform for three compounding reasons. First, Firebase Auth handles the full JWT lifecycle — issuance, signing, and silent refresh — without any custom server implementation, which eliminates token rotation logic as a source of security vulnerabilities. Second, Firestore's document model maps naturally to the store-scoped multi-tenant structure encoded in the `/stores/{storeId}/` path: each store is a self-contained document subtree, making data isolation a structural guarantee rather than a query-time filter that could be misconfigured. Third, Cloud Functions auto-scale with demand, removing the DevOps overhead of managing servers for a workload that is inherently bursty — store owners open the app in short bursts, not continuously.
 
-Firebase was chosen as the primary backend platform for three compounding reasons. First, Firebase Auth handles the full JWT lifecycle — issuance, signing, and silent refresh — without any custom server implementation, as shown by the `JWT issuance · silent refresh` annotation on the `AUTH_F` node; this means the team never has to manage token rotation logic, a common source of security vulnerabilities. Second, Firestore's document model maps directly to the store-scoped multi-tenant structure visible in the `/stores/{storeId}/` path on the `FS` node: each store is a self-contained document subtree, making data isolation a structural guarantee rather than a query-time filter that could be misconfigured. Third, Cloud Functions auto-scale with demand, eliminating the DevOps overhead of managing servers for what is fundamentally an intermittent workload — store owners open the app in bursts, not continuously.
-
-The diagram also reveals why external services are connected with **dashed** lines rather than solid ones: their availability is not guaranteed, and the application must function without them. ML Kit (`on-device ML · no network`) processes barcodes entirely on the device, so it works regardless of internet connectivity. Open Food Facts is an enrichment layer — if it fails, the user can still register a product manually. This reflects the offline-first principle that governs the entire architecture.
-
-The `X-Store-Id` header on every HTTPS call — visible in the `INFRA → FIREBASE` arrow — enforces multi-tenancy at the transport layer, ensuring no request can accidentally query another store's data even in the presence of a misconfigured backend query. The trade-off accepted here is Firebase vendor lock-in, which is acceptable given the project scope and the significant reduction in infrastructure complexity it provides.
+External services were connected through dashed lines deliberately: their availability is not guaranteed and the application must function without them. ML Kit operates entirely on-device (`on-device · no network`), so barcode scanning works with no internet connection. Open Food Facts is an enrichment layer — if it fails, the user can still register a product manually. The `X-Store-Id` header carried on every HTTPS call enforces multi-tenancy at the transport layer, ensuring no request can accidentally cross store boundaries even in the presence of a misconfigured backend query. The trade-off of Firebase vendor lock-in was accepted given the project scope and the significant reduction in infrastructure complexity it provides.
 
 ---
 
 ### 3.2 Layered Architecture Diagram
+
+The following diagram shows the implemented four-layer architecture and the unidirectional dependency flow enforced across the entire Flutter client.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -371,17 +370,17 @@ flowchart TB
     class B1,B2,B3,B4 backend
 ```
 
-**Rationale:** The diagram makes a critical constraint explicit through the direction of its arrows: every dependency flows strictly downward, and no layer may skip a level. This is not a stylistic convention — it is the primary mechanism that controls complexity as the application grows.
+All arrows flow strictly downward and no layer may skip a level. This constraint has a direct, practical consequence: a `LoginScreen` or `ProductsScreen` holds no reference to `ApiService`. When the HTTP client is swapped, upgraded, or replaced with a test double, zero screen code changes — the modification is fully contained within the Infrastructure layer and transparent to all ten screens above it.
 
-The most immediate practical consequence is the gap between the Presentation layer and the Infrastructure layer: a `LoginScreen` or `ProductsScreen` holds no direct reference to `ApiService`. This means that when the HTTP client is swapped, upgraded, or replaced with a test double, zero screen code changes — the modification is contained entirely within the Infrastructure layer and is automatically transparent to all ten screens above it.
+The Business Logic layer holds all Notifiers where mutable application state lives. The layer beneath them — the Model layer — contains only `fromBackendJson()` / `toBackendJson()` methods and pure computed properties, with no state of its own. This separation provides a concrete correctness benefit: if the backend renames a field (e.g., `sellingPrice` → `salePrice`), only the DTO mapping method is updated, and all Notifier logic operating on `salePrice` remains completely untouched. Without this boundary, a backend schema change would cascade through Notifiers and into Views.
 
-The Business Logic layer holds all Notifiers, where mutable application state lives. The layer beneath them — the Model layer — contains only `fromBackendJson()` / `toBackendJson()` methods and pure computed properties, with no state of its own. This separation provides a concrete benefit: if the backend renames a field (e.g., `sellingPrice` → `salePrice`, as shown in Section 3.3), only the DTO mapping method changes, and all Notifier logic operating on `salePrice` remains untouched. Without this boundary, a backend schema change would cascade through Notifiers and potentially into Views.
-
-The Infrastructure layer hosts the four service singletons, each annotated with its specific responsibilities. The dual timeout values on `ApiService` (`15 s / 8 s`) — where the shorter timeout applies to the unauthenticated Open Food Facts calls — are configuration decisions that belong exclusively here. Notifiers invoke services; they do not hardcode endpoints or timeouts. Finally, the Firebase Platform is rendered as a separate, external tier rather than absorbed into Infrastructure because Firebase Auth, Cloud Functions, Firestore, and Storage are independently replaceable units — a future migration to a self-hosted backend would affect only the Infrastructure layer's outbound calls.
+The dual timeout values annotated on `ApiService` (`15 s / 8 s`) — where the shorter timeout applies to unauthenticated Open Food Facts calls — are configuration decisions that belong exclusively in the Infrastructure layer. Notifiers invoke services; they never hardcode endpoints or timeouts. The Firebase Platform was rendered as a separate, external tier because its four components — Auth, Cloud Functions, Firestore, and Storage — are independently replaceable units. A future migration to a self-hosted backend would affect only the outbound calls from the Infrastructure layer.
 
 ---
 
 ### 3.3 MVVM Pattern
+
+The following diagram shows the implemented MVVM pattern using `InventoryNotifier` and `HomeScreen` as the canonical example, detailing the responsibility assigned to each of the three layers.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -427,19 +426,19 @@ flowchart TB
     class M1,M2,M3,M4 modelc
 ```
 
-**Rationale:** The diagram exposes a design decision that is easy to underestimate: the View contains no logic, and the Model contains no mutable state. Every behavioural decision lives exclusively inside `InventoryNotifier`.
+**Rationale:** The View contains no logic, and the Model contains no mutable state. Every behavioural decision is implemented inside `InventoryNotifier`. This separation was enforced throughout the entire codebase, not only in this example.
 
-The View panel shows `ref.watch` calls to two independent providers (`contextProvider` and `inventoryProvider`). This means `HomeScreen` rebuilds only when one of those two slices of state changes — not on every state mutation anywhere in the app. This is a direct consequence of choosing Riverpod `AsyncNotifier` over `ChangeNotifier` or `Bloc`: `ref.watch()` creates an explicit, compiler-verifiable dependency graph, so the framework — not the developer — determines which widgets need to rebuild and when.
+`HomeScreen` declares `ref.watch` calls to two independent providers — `contextProvider` and `inventoryProvider`. This means the screen rebuilds only when one of those two specific slices of state changes, not on every mutation anywhere in the application. This is a direct consequence of choosing Riverpod `AsyncNotifier` over `ChangeNotifier` or Bloc: `ref.watch()` creates an explicit, declarative dependency graph where the framework — not the developer — determines which widgets rebuild and when, eliminating an entire class of unnecessary re-render bugs.
 
-The ViewModel panel exposes the full responsibility of `InventoryNotifier`. The `build()` method uses `Future.wait` to fetch products, alerts, and dashboard data in parallel, rather than sequentially — a deliberate performance decision visible directly in the diagram. The `addProduct` method shows the optimistic update strategy: a `try/catch` wraps the API call, and regardless of its outcome, `_update(fn)` applies the state change locally. The `_generateAlerts` and `_logAudit` private methods demonstrate that alert generation and audit logging are Notifier responsibilities, not View or Service responsibilities.
+`InventoryNotifier` implements `build()` with `Future.wait` to fetch products, alerts, and dashboard data in parallel rather than sequentially. The `addProduct` method encodes the optimistic update strategy: a `try/catch` wraps the API call and regardless of its outcome, `_update(fn)` applies the state change locally. Alert generation and audit logging are Notifier responsibilities — they are never delegated to Views or Infrastructure services.
 
-The Model panel shows that `profitMargin`, `stockStatus`, and `isExpiringSoon` are computed properties derived at runtime from the product's raw fields. They are never stored in Firestore. This is a correctness guarantee: there is no risk of a stored `stockStatus` going stale after a restock operation, because the value is always computed fresh from the current `quantity`. The `fromBackendJson` mapping — which inverts `isDeleted` to `isActive` and renames `sellingPrice` to `salePrice` — confirms that the domain model is fully isolated from backend naming conventions.
-
-Riverpod `AsyncNotifier` was selected over `ChangeNotifier` and `Bloc` because `ProviderScope` overrides allow any provider to be replaced with a test double in unit tests without modifying a single line of Notifier code, and `AsyncData` / `AsyncLoading` / `AsyncError` states are handled declaratively at the View layer with `.when()`, eliminating manual loading-flag management.
+`profitMargin`, `stockStatus`, and `isExpiringSoon` were implemented as pure computed properties derived at runtime from raw fields, never stored in Firestore. This eliminates the risk of a stored `stockStatus` going stale after a restock, because the value is always recalculated from the current `quantity`. The `fromBackendJson` mapping — which inverts `isDeleted` to `isActive` and renames `sellingPrice` to `salePrice` — confirms that the domain model is fully isolated from backend naming conventions. Riverpod `AsyncNotifier` was selected because `ProviderScope` overrides allow any provider to be replaced with a test double in unit tests without modifying a single line of Notifier code.
 
 ---
 
 ### 3.4 Authentication Flow
+
+The following diagram shows the implemented authentication lifecycle, split into two independent flows: the initial login and the silent session restore on app restart.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -486,15 +485,17 @@ sequenceDiagram
     end
 ```
 
-**Rationale:** The diagram separates the authentication lifecycle into two distinct flows — Login and Session Restore — because they solve fundamentally different problems and their failure modes differ entirely.
+The two flows were separated because they solve fundamentally different problems with different failure modes. Combining them into a single flow would have obscured which steps are strictly required for security and which exist purely for usability.
 
-In the Login flow, the critical design decision is visible in steps 4 and 5: the app calls `fbUser.getIdToken()` rather than caching the UID alone. The ID Token is a short-lived, Google-signed JWT that the backend can verify cryptographically on every request without a round-trip to Firebase — a check that cannot be spoofed by a client-side manipulation. Step 6 (`POST /auth/login { uid }`) shows that Cloud Functions use the UID solely to resolve the `storeId` from Firestore; the actual security boundary is the JWT, not the UID. The `storeId` persisted in step 8 becomes the `X-Store-Id` header on every subsequent request, enforcing multi-tenancy at the infrastructure level rather than relying on application-layer filtering.
+In the Login flow, `fbUser.getIdToken()` is called rather than caching the UID alone. The ID Token is a short-lived, Google-signed JWT that Cloud Functions verify cryptographically on every request — a check that cannot be spoofed by any client-side manipulation. The `POST /auth/login` call uses the UID solely to resolve the `storeId` from Firestore; the actual security boundary is the JWT, not the UID. The `storeId` persisted in `SharedPreferences` becomes the `X-Store-Id` header attached to every subsequent request, enforcing multi-tenancy at the infrastructure level rather than relying on application-layer query filters.
 
-The Session Restore flow addresses a usability problem: store owners should never see a login screen simply because they reopened the app. Steps 11–16 show that the Firebase SDK silently refreshes an expired token with no user interaction. The app reads the cached `storeId` from `SharedPreferences` and reconstructs the full session without any network call beyond token refresh. This is only possible because the token is stored, not the password. If the token is absent or revocation has occurred, `currentUser` returns `null` and the app redirects to login — a clean, secure fallback that requires no additional session-invalidation logic.
+The Session Restore flow addresses a usability requirement: store owners must never encounter a login screen simply because they reopened the app. The Firebase SDK silently refreshes an expired token with no user interaction, and the app reconstructs the full session by reading the cached `storeId` from `SharedPreferences` — with no network call beyond the token refresh itself. If the token is absent or has been revoked, `currentUser` returns `null` and the app redirects to the login screen, providing a clean and secure fallback that requires no custom session-invalidation logic.
 
 ---
 
 ### 3.5 Barcode Scanning Architecture
+
+The following diagram shows the implemented scanning architecture, including the three-gate guard system applied on mobile and the alternative HID input path implemented for the web platform.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -558,17 +559,17 @@ flowchart TD
     class SKIP1,SKIP2,SKIP3 skip
 ```
 
-**Rationale:** The diagram encodes a two-tier identification strategy and a three-gate guard system that together solve the performance and correctness challenges of real-time barcode scanning on mobile hardware.
+**Rationale:** A two-tier identification strategy was implemented to maximise recognition speed for known products and minimise data-entry friction for new ones. Tier 1 uses on-device ML Kit — free, approximately 200 ms per frame, covering 7 symbologies — and requires no network call when the barcode matches a product already in local inventory. Tier 2 falls through to `OpenFoodFactsService.lookup`, which pre-fills `AddProductScreen` with the product name, brand, and image, eliminating manual entry for the vast majority of consumer packaged goods.
 
-The three guard nodes (`_isProcessing?`, `< 500 ms since last frame?`, `rawValue == _lastBarcode?`) are not defensive boilerplate — each one addresses a specific failure mode. The concurrency guard (`_isProcessing?`) prevents a second ML Kit invocation from starting while the first is still running; without it, mid-range Android devices experience frame-processing queues that build up and cause visible lag. The 500 ms throttle ensures ML Kit processes at most two frames per second, reducing CPU load by roughly 80% compared to processing every camera frame at 30 fps. The duplicate guard (`rawValue == _lastBarcode?`) prevents the same barcode from triggering two navigations if the camera lingers on the same product.
+The three guard nodes are not defensive boilerplate — each addresses a specific failure mode observed in real mobile scanning scenarios. The concurrency guard (`_isProcessing?`) prevents a second ML Kit invocation from starting while the first is still running; without it, mid-range Android devices build up a frame-processing queue that causes visible UI lag. The 500 ms throttle reduces CPU load by roughly 80% compared to processing every camera frame at 30 fps, which on sustained scanning sessions causes thermal throttling on budget hardware. The duplicate guard (`rawValue == _lastBarcode?`) prevents the same barcode from triggering two navigations if the camera lingers on the product after recognition.
 
-The two-tier product identification strategy is visible in the `FIND` decision node: if the barcode matches a product already in local inventory, the user is taken directly to `ProductDetailScreen` with zero network calls. Only when the barcode is unknown does the flow proceed to `OpenFoodFactsService.lookup`, which pre-fills `AddProductScreen` with the product name, brand, and image — eliminating manual data entry for the majority of consumer goods. This tiered approach maximises identification speed for known products and minimises friction for new ones.
-
-The Web subgraph demonstrates the Strategy pattern applied to platform differences: on the web, barcode scanners appear as HID keyboard devices and type digits into a focused `TextField`. The product-lookup logic after that point is identical to mobile — `OpenFoodFactsService.lookup` is called with the same parameters, and the same result screens are shown. This means the scanning feature requires no code duplication; only the input mechanism differs.
+The Strategy pattern was applied to platform differences: on web, barcode scanners present as HID keyboard devices and type digits into a focused `TextField`. After that input point, the product-lookup logic is identical to mobile — `OpenFoodFactsService.lookup` is called with the same parameters and the same result screens are shown. The same `pubspec.yaml` covers both platforms, and no logic is duplicated.
 
 ---
 
 ### 3.6 Alert Generation Architecture
+
+The following diagram shows the implemented dual-source alert generation system, where client-side and server-side alerts converge at the display layer independently.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -620,17 +621,19 @@ flowchart TB
     class SKIP_D skip
 ```
 
-**Rationale:** The diagram makes explicit that alerts are generated from two independent sources — client and server — and converge only at the Display layer. This dual-source architecture is not redundancy; each source covers conditions the other cannot observe.
+**Rationale:** Alerts were implemented from two independent sources because each covers conditions the other cannot observe, and collapsing them into a single mechanism would leave critical inventory events undetected under common usage scenarios.
 
-Client-side alert generation, shown in the green subgraph, is triggered synchronously whenever `InventoryNotifier` processes a product state change — whether `addProduct`, `updateProduct`, `restockProduct`, or `recordSale`. Because this runs inside the Notifier with no network call, alerts appear instantly regardless of connectivity. A store owner who registers a restock offline sees the `lowStock` alert disappear immediately — they do not wait for a sync to confirm the update. The `alerts.insert(0, alert)` O(1) prepend ensures that the most recent alert is always at the top of the list without requiring a full sort.
+Client-side generation runs synchronously inside `InventoryNotifier._generateAlerts()` whenever a product state change is processed — `addProduct`, `updateProduct`, `restockProduct`, or `recordSale`. Because this executes with no network dependency, alerts appear instantly regardless of connectivity. A store owner registering a restock while offline sees the `lowStock` alert clear immediately — they do not wait for a sync to confirm the change. The `alerts.insert(0, alert)` O(1) prepend guarantees the most recent alert always appears at the top without requiring a full list sort.
 
-Server-side alert generation, shown in the red subgraph, covers three categories that the client cannot observe: `onStockChange` triggers fire when another device modifies stock for the same store, `checkExpirations` runs as a daily cron to catch products whose expiry date passes while the app is closed, and `detectDeadStock` runs weekly to surface products with zero sales in 30 days — a condition that requires historical sales data that the client does not hold locally. Without server-side alerts, a product expiring overnight would generate no notification until the app is opened and its `isExpiringSoon` computed property is evaluated.
+Server-side generation covers three categories the client cannot observe on its own. The `onStockChange` trigger fires when another device modifies stock for the same store — a scenario invisible to a single client's local state. `checkExpirations` runs as a daily cron and catches products whose expiry date passes while the app is closed; without this, a product expiring overnight would generate no notification until the next app launch. `detectDeadStock` runs weekly and surfaces products with zero sales in 30 days, a condition that requires historical sales aggregation that the client does not hold locally.
 
-The deduplication guard (`same productId + type + isRead=false exists?`) is critical in both paths. Stock levels frequently fluctuate around a threshold — for example, a product sold from 6 to 5 units when the minimum is 5 triggers a `lowStock` alert, but a subsequent manual adjustment from 5 to 6 and back to 5 should not generate a second alert while the first is still unread. Without the dedup guard, this oscillation would flood the `NotificationsScreen` with identical alerts, degrading trust in the notification system. The Display layer then maps alert priority to the user-facing severity labels `CRITICAL`, `WARNING`, and `INFO`, keeping the priority model independent of the display vocabulary.
+The deduplication guard is critical in both paths. Stock levels frequently oscillate around a threshold — a product sold from 6 to 5 units when the minimum is 5 triggers a `lowStock` alert, but a subsequent adjustment from 5 back to 6 and then to 5 again should not generate a second alert while the first is unread. Without the dedup guard, this normal operational fluctuation would flood `NotificationsScreen` with identical alerts and erode user trust in the notification system. The display layer then maps alert priority to `CRITICAL`, `WARNING`, and `INFO`, keeping the priority model independent of the display vocabulary.
 
 ---
 
 ### 3.7 Optimistic Update Pattern
+
+The following diagram shows the implemented optimistic update flow applied to the restock operation, exposing the separation between the immediate local update and the asynchronous backend sync.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -676,17 +679,17 @@ sequenceDiagram
     end
 ```
 
-**Rationale:** The diagram separates the timeline into two coloured regions to make a key guarantee visible: the user's screen updates before any network call is initiated. This is not an implementation shortcut — it is a deliberate design choice driven by the real operational context of the target users.
+ The optimistic update pattern was applied to all write operations — `addProduct`, `updateProduct`, `recordSale`, and `restockProduct` — because store owners and employees register stock changes under time pressure, often while serving customers. A UI that blocks on a network round-trip before reflecting a user action introduces 200–800 ms of latency on a reliable connection, and an indefinite wait or error screen on a poor one.
 
-Store owners and employees register restocks, record sales, and adjust stock levels under time pressure, often while serving customers. A UI that blocks on a network round-trip before reflecting a user action introduces 200–800 ms of latency on a good mobile connection, and indefinite delay or an error screen on a poor one. The green region (steps 3–6) shows that `product.copyWith()` is applied immediately to the local state, `state = AsyncData(...)` is emitted, and `RestockScreen` re-renders — all within a single synchronous Dart event loop tick.
+`product.copyWith()` is applied to the local state within a single synchronous Dart event loop tick, `state = AsyncData(...)` is emitted, and `RestockScreen` re-renders — all before any network call is initiated. This is the guarantee that makes the application feel instant regardless of network conditions.
 
-The purple region (steps 7–13) shows the background sync as a fire-and-forget call. The `alt/else` branch is the most important part: on failure, the `else` branch notes that the local change is preserved. This means the Notifier does not roll back the optimistic state on sync failure. The reasoning is that in an inventory context, a locally registered restock almost certainly happened — the physical goods exist — so rolling back the UI would show incorrect stock data and potentially trigger false low-stock alerts. The audit log entry written in step 5 (`_logAudit("Reabastecimiento", "+5")`) provides a permanent, tamper-evident record of the intent regardless of whether the sync succeeds, enabling manual reconciliation if needed.
-
-This pattern is applied consistently to all write operations — `addProduct`, `updateProduct`, `recordSale`, and `restockProduct` — making the entire application feel instant regardless of network conditions.
+The `else` branch of the background sync is the most consequential design decision in this flow: on sync failure, the local change is not rolled back. In an inventory context, a locally registered restock almost certainly reflects physical reality — the goods exist on the shelf. Rolling back the UI would display incorrect stock data and potentially trigger false low-stock alerts for items that are actually available. The audit log entry written before the sync (`_logAudit("Reabastecimiento", "+5")`) provides a permanent, tamper-evident record of the intended operation regardless of sync outcome, enabling manual reconciliation if needed.
 
 ---
 
 ### 3.8 Backend API Architecture
+
+The following diagram shows the implemented backend structure, including the Express.js middleware chain, the route groupings, and the Firestore collection layout.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -728,13 +731,11 @@ flowchart TD
     class C1,C2,C3,C4,C5 db
 ```
 
-**Rationale:** The diagram reveals two structural decisions that determine how the backend scales in complexity and security: the middleware chain and the route grouping.
+The middleware chain was implemented following the Chain of Responsibility pattern with a fixed ordering that is not arbitrary. CORS executes first because a rejected cross-origin request must never reach business logic. JSON parsing precedes authentication because the auth middleware needs to read structured headers. Auth (`verifyIdToken`) precedes the role guard because the role guard reads claims from the decoded token that the auth middleware attaches to the request context. If any middleware in the chain rejects a request, execution stops — no handler code runs. This means authentication and authorisation failures are handled in one place, not scattered across individual route handlers, and every new endpoint automatically inherits the full security chain with no additional code.
 
-The middleware chain follows the Chain of Responsibility pattern with an enforced ordering that is not arbitrary. CORS must execute first because a rejected cross-origin request should never reach business logic. JSON parsing must precede authentication because the auth middleware needs to read the request body or headers as structured data. Auth (`verifyIdToken`) must precede the role guard because the role guard reads claims from the decoded token that the auth middleware attaches to the request context. If any middleware in the chain rejects a request, the chain stops — no handler code executes. This means authentication and authorisation failures are handled centrally, not scattered across individual route handlers. Adding a new endpoint automatically inherits the full security chain with no additional code.
+The route groups were designed to reflect different operational characteristics rather than grouping endpoints arbitrarily by resource. The `/analytics` group — `/dashboard`, `/sales-trend`, `/product-trend/:id` — consists entirely of read operations over aggregated data, making it independently cacheable at the Cloud Functions level without affecting transactional endpoints. The `/inventory` and `/products` groups handle writes that must reach Firestore immediately. The `/exports` group encapsulates PDF and CSV generation, which are long-running compute tasks that need to be isolated from the latency-sensitive operational endpoints to avoid timeout interference. This separation means future performance optimisations can target each group independently.
 
-The route grouping reflects a deliberate separation between read-heavy and write-heavy workloads. The `/analytics` group — `/dashboard`, `/sales-trend`, `/product-trend/:id` — is composed entirely of read operations against aggregated data, making it independently cacheable at the Cloud Functions level or via a CDN layer if needed. The `/inventory` and `/products` groups handle transactional writes that must reach Firestore immediately and cannot be cached. The `/exports` group encapsulates PDF and CSV generation, which are long-running operations that should be isolated from the latency-sensitive operational endpoints. This separation means future performance optimisations can target each group independently without affecting the others.
-
-The Firestore schema at the bottom — five collections all nested under `/stores/{storeId}/` — confirms that every query in every route handler is automatically scoped to a single store. There is no application-level filter that could be forgotten; the path itself enforces the multi-tenancy boundary.
+The five Firestore collections are all nested under `/stores/{storeId}/`, which means every query executed by any route handler is automatically scoped to a single store. There is no application-level filter that could be forgotten or misconfigured — the document path itself enforces the multi-tenancy boundary across the entire backend.
 
 ---
 
@@ -769,7 +770,6 @@ The Firestore schema at the bottom — five collections all nested under `/store
 | **Modifiability** | Strict layering | View never instantiates a Service; new metric = Notifier property + ref.watch |
 | **Portability** | Runtime platform detection | kIsWeb at runtime; same pubspec.yaml for Android / iOS / Web |
 | **Testability** | Riverpod dependency injection | ProviderScope overrides replace any provider without modifying Notifier code |
-
 ## 4. Implemented Features (IF)
 
 | # | Feature | Author | Course Requirement |
