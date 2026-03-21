@@ -907,7 +907,7 @@ ContextNotifier watches both the inventory and auth providers synchronously. Eve
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
-    'fontSize': '14px', 'fontFamily': 'Arial',
+    'fontSize': '20px', 'fontFamily': 'Arial',
     'primaryTextColor': '#111111', 'lineColor': '#6B7280'
 }}}%%
 flowchart LR
