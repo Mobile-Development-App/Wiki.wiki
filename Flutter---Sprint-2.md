@@ -654,7 +654,7 @@ flowchart TB
     class SKIP_D skip
 ```
 
-**Rationale:** Alerts were implemented from two independent sources because each covers conditions the other cannot observe, and collapsing them into a single mechanism would leave critical inventory events undetected under common usage scenarios.
+Alerts were implemented from two independent sources because each covers conditions the other cannot observe, and collapsing them into a single mechanism would leave critical inventory events undetected under common usage scenarios.
 
 Client-side generation runs synchronously inside `InventoryNotifier._generateAlerts()` whenever a product state change is processed — `addProduct`, `updateProduct`, `restockProduct`, or `recordSale`. Because this executes with no network dependency, alerts appear instantly regardless of connectivity. A store owner registering a restock while offline sees the `lowStock` alert clear immediately — they do not wait for a sync to confirm the change. The `alerts.insert(0, alert)` O(1) prepend guarantees the most recent alert always appears at the top without requiring a full list sort.
 
