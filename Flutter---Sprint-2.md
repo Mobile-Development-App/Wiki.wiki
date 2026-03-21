@@ -803,6 +803,12 @@ The five Firestore collections are all nested under `/stores/{storeId}/`, which 
 | **Modifiability** | Strict layering | View never instantiates a Service; new metric = Notifier property + ref.watch |
 | **Portability** | Runtime platform detection | kIsWeb at runtime; same pubspec.yaml for Android / iOS / Web |
 | **Testability** | Riverpod dependency injection | ProviderScope overrides replace any provider without modifying Notifier code |
+
+---
+
+### 3.11 Class Diagram: Singleton pattern
+<img width="1292" height="645" alt="image" src="https://github.com/user-attachments/assets/95836f8e-c054-4213-a9e2-5c221281092c" />
+
 ## 4. Implemented Features (IF)
 
 | # | Feature | Author | Course Requirement |
