@@ -377,10 +377,45 @@ The Business Logic layer holds all Notifiers where mutable application state liv
 The dual timeout values annotated on `ApiService` (`15 s / 8 s`) — where the shorter timeout applies to unauthenticated Open Food Facts calls — are configuration decisions that belong exclusively in the Infrastructure layer. Notifiers invoke services; they never hardcode endpoints or timeouts. The Firebase Platform was rendered as a separate, external tier because its four components — Auth, Cloud Functions, Firestore, and Storage — are independently replaceable units. A future migration to a self-hosted backend would affect only the outbound calls from the Infrastructure layer.
 
 ---
-
 ### 3.3 MVVM Pattern
 
-The following diagram shows the implemented MVVM pattern using `InventoryNotifier` and `HomeScreen` as the canonical example, detailing the responsibility assigned to each of the three layers.
+InventarIA was implemented following the MVVM (Model–View–ViewModel) architectural pattern, which separates the user interface (View) from the business logic (Model) through a mediator layer (ViewModel). The following diagram shows the high-level structure of the pattern as applied across the entire Flutter application, mapping each concrete component to its corresponding layer.
+```mermaid
+%%{init: {'theme':'base', 'themeVariables': {
+    'fontSize': '13px', 'fontFamily': 'Arial',
+    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
+}}}%%
+flowchart LR
+    classDef view      fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:1.5px
+    classDef viewmodel fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:1.5px
+    classDef model     fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:1.5px
+
+    USER(["👤 User"])
+
+    subgraph VIEW["View"]
+        V["LoginScreen · HomeScreen · ProductsScreen\nScanScreen · RestockScreen · AnalyticsScreen\nNotificationsScreen · SettingsScreen"]
+    end
+
+    subgraph VMBOX["ViewModel"]
+        VM["AuthNotifier · InventoryNotifier\nAnalyticsNotifier · ContextNotifier\nStoreNotifier · SettingsNotifier"]
+    end
+
+    subgraph MBOX["Model"]
+        M["Product · User · Order"]
+    end
+
+    USER -->|"tap / input"| V
+    V -->|"UI events"| VM
+    VM -.->|"state changes"| V
+    VM -->|"send data"| M
+    M -.->|"model events"| VM
+
+    class V view
+    class VM viewmodel
+    class M model
+```
+
+The following diagram drills into the canonical implementation of this pattern using `InventoryNotifier` and `HomeScreen`, detailing the specific responsibilities assigned to each layer and how they interact at the code level.
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
     'fontSize': '14px', 'fontFamily': 'Arial',
@@ -425,16 +460,13 @@ flowchart TB
     class VM1,VM2,VM3,VM4,VM5,VM6 viewmodel
     class M1,M2,M3,M4 modelc
 ```
+The high-level diagram establishes a non-negotiable boundary: the View layer — composed of all eight screens and their widgets — never holds business logic, and the Model layer — `Product`, `User`, and `Order` — never holds mutable state. Every decision about what data to fetch, how to transform it, and when to update the UI is the exclusive responsibility of the ViewModel layer, implemented through Riverpod `AsyncNotifier`. This boundary was enforced consistently across the entire codebase, not only in the example below.
 
-**Rationale:** The View contains no logic, and the Model contains no mutable state. Every behavioural decision is implemented inside `InventoryNotifier`. This separation was enforced throughout the entire codebase, not only in this example.
+The detailed diagram confirms how this separation materialises in practice. `HomeScreen` declares `ref.watch` calls to two independent providers — `contextProvider` and `inventoryProvider`. This means the screen rebuilds only when one of those two specific slices of state changes, not on every mutation anywhere in the application. This is a direct consequence of choosing Riverpod `AsyncNotifier` over `ChangeNotifier` or Bloc: `ref.watch()` creates an explicit, declarative dependency graph where the framework — not the developer — determines which widgets rebuild and when, eliminating an entire class of unnecessary re-render bugs and making the reactive flow traceable at a glance.
 
-`HomeScreen` declares `ref.watch` calls to two independent providers — `contextProvider` and `inventoryProvider`. This means the screen rebuilds only when one of those two specific slices of state changes, not on every mutation anywhere in the application. This is a direct consequence of choosing Riverpod `AsyncNotifier` over `ChangeNotifier` or Bloc: `ref.watch()` creates an explicit, declarative dependency graph where the framework — not the developer — determines which widgets rebuild and when, eliminating an entire class of unnecessary re-render bugs.
+`InventoryNotifier` implements `build()` with `Future.wait` to fetch products, alerts, and dashboard data in parallel rather than sequentially — a performance decision that cuts initial load time proportionally to the number of concurrent requests. The `addProduct` method encodes the optimistic update strategy: a `try/catch` wraps the API call and regardless of its outcome, `_update(fn)` applies the state change locally and immediately. Alert generation (`_generateAlerts`) and audit logging (`_logAudit`) are ViewModel responsibilities — they are never delegated to Views or Infrastructure services — which keeps each layer focused on a single concern.
 
-`InventoryNotifier` implements `build()` with `Future.wait` to fetch products, alerts, and dashboard data in parallel rather than sequentially. The `addProduct` method encodes the optimistic update strategy: a `try/catch` wraps the API call and regardless of its outcome, `_update(fn)` applies the state change locally. Alert generation and audit logging are Notifier responsibilities — they are never delegated to Views or Infrastructure services.
-
-`profitMargin`, `stockStatus`, and `isExpiringSoon` were implemented as pure computed properties derived at runtime from raw fields, never stored in Firestore. This eliminates the risk of a stored `stockStatus` going stale after a restock, because the value is always recalculated from the current `quantity`. The `fromBackendJson` mapping — which inverts `isDeleted` to `isActive` and renames `sellingPrice` to `salePrice` — confirms that the domain model is fully isolated from backend naming conventions. Riverpod `AsyncNotifier` was selected because `ProviderScope` overrides allow any provider to be replaced with a test double in unit tests without modifying a single line of Notifier code.
-
----
+`profitMargin`, `stockStatus`, and `isExpiringSoon` were implemented as pure computed properties derived at runtime from raw fields and never stored in Firestore. This eliminates the risk of a stale `stockStatus` persisting after a restock operation, because the value is always recalculated from the current `quantity`. The `fromBackendJson` mapping — which inverts `isDeleted` to `isActive` and renames `sellingPrice` to `salePrice` — confirms that the domain model is fully isolated from backend naming conventions: a backend schema change requires modifying only the DTO mapping, leaving all ViewModel logic untouched. Riverpod `AsyncNotifier` was selected because `ProviderScope` overrides allow any provider to be replaced with a test double in unit tests without modifying a single line of Notifier code, making the entire ViewModel layer independently testable.
 
 ### 3.4 Authentication Flow
 
