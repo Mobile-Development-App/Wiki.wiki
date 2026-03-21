@@ -159,8 +159,23 @@ All collections are scoped to `/stores/{storeId}/`, enforcing multi-tenant isola
 
 #### Stage 3 — Network Layer (ApiService)
 
-ApiService is a singleton wrapping the HTTP package. It injects three headers on every authenticated call: a Firebase ID Token as a Bearer JWT, the store identifier, and the content type. All verbs carry a 15-second timeout; the external barcode lookup uses 8 seconds with no auth headers. Every call emits a structured debug log on entry and on response, forming the telemetry stream for BQ1 and BQ2.
+ApiService is a singleton wrapping the HTTP package. A single instance — `ApiService.shared` — is shared across every provider and screen in the application, ensuring that the auth context (idToken, storeId, uid) is always consistent regardless of which part of the app initiates a request. It injects three headers on every authenticated call: a Firebase ID Token as a Bearer JWT, the store identifier (`X-Store-Id`), and the content type. All verbs carry a 15-second timeout; the external barcode lookup (`getExternal`) uses 8 seconds with no auth headers. Every call emits a structured debug log on entry and on response, forming the telemetry stream for BQ1 and BQ2.
 
+`PersistenceService.shared` mirrors this pattern for local storage: a single SharedPreferences-backed instance manages the audit log, store and employee caches, and the seeded-data flag, guaranteeing that audit entries written by `InventoryNotifier` and read by the home screen always reference the same underlying store.
+
+---
+
+### 3.11 Class Diagram — Singleton Pattern
+
+The following class diagram shows the structural relationship between the two core Singleton services and the providers that depend on them.
+
+<img width="1292" height="645" alt="image" src="https://github.com/user-attachments/assets/95836f8e-c054-4213-a9e2-5c221281092c" />
+
+`ApiService` and `PersistenceService` are both implemented as Singletons (accessed via `.shared`), meaning the application instantiates each exactly once for its entire lifecycle. This is not simply a convenience — it is a correctness requirement. Because `ApiService` holds the live auth state (`_idToken`, `_storeId`, `_uid`) and builds the `_headers` map from those values, any second instance would be unaware of a token refresh performed by `AuthNotifier`, producing stale or unauthenticated requests. The Singleton guarantee eliminates this class of race condition entirely.
+
+`ApiService` exposes five public HTTP verbs (`get`, `post`, `patch`, `delete`, `getExternal`) plus `setAuth`, `restoreAuth`, and `clearAuth` for session lifecycle management. `PersistenceService` wraps SharedPreferences behind typed methods — `logAuditEvent`, `loadStores`, `saveStores`, `loadEmployees`, `seedInitialDataIfNeeded` — so no consumer ever interacts with raw JSON strings or SharedPreferences keys directly. This is the Facade pattern applied on top of the Singleton.
+
+The providers (`inventory_provider`, `auth_provider`, `store_provider`, `analytics_provider`) and `scan_screen` sit one layer above and depend exclusively on the Singleton interfaces, never constructing their own service instances. This means that swapping `ApiService` for a test double requires only a `ProviderScope` override — zero changes to any provider or screen code. The result is an architecture where Singletons provide reliable, globally consistent access to core services, and the Riverpod provider layer keeps state modular, reactive, and independently testable.
 #### Stage 4 — DTO Mapping
 
 | Backend Field | Domain Field | Transformation |
@@ -804,20 +819,6 @@ The five Firestore collections are all nested under `/stores/{storeId}/`, which 
 | **Portability** | Runtime platform detection | kIsWeb at runtime; same pubspec.yaml for Android / iOS / Web |
 | **Testability** | Riverpod dependency injection | ProviderScope overrides replace any provider without modifying Notifier code |
 
----
-
-### 3.11 Class Diagram: Singleton pattern
-<img width="1292" height="645" alt="image" src="https://github.com/user-attachments/assets/95836f8e-c054-4213-a9e2-5c221281092c" />
-
-The diagram shows how I implemented the Singleton pattern together with provider-based state management in my Flutter project, mainly for inventory, stores, and authentication flows. In this setup, ApiService and PersistenceService are Singletons, so the app always uses one shared instance of each (ApiService.shared and PersistenceService.shared). ApiService handles communication with the backend, keeps the auth context (token, storeId, and uid), builds headers, and exposes common HTTP methods (get, post, patch, delete, and getExternal). This helps me keep API calls and session behavior consistent across providers and screens.
-
-At the same time, PersistenceService manages local storage using SharedPreferences, including audit logs, local caches for stores/employees, and the seeded-data flag. On top of that, providers like InventoryProvider, AuthProvider, StoreProvider, and analytics-related providers work as the bridge between UI and services, so I can update state and move data around without re-initializing dependencies. Overall, this structure makes the app easier to scale and maintain: Singletons give me reliable global access to core services, and the provider layer keeps everything modular, reactive, and easy to extend when adding new features.
-
-### 3.12 Architecture description (MVVM + components):
-<img width="735" height="650" alt="image" src="https://github.com/user-attachments/assets/09fb9676-679f-476d-82b7-10b96821bf52" />
-
-This diagram shows the MVVM architecture used in the Flutter project. The View layer contains screens that render UI and delegate actions to the ViewModel layer (implemented with Providers). These Providers coordinate presentation logic and state updates, and interact with the Model layer for domain entities such as Product, Store, Employee, and AuditEvent.
-At the service layer, ApiService.shared and PersistenceService.shared are implemented as Singletons to provide consistent access to remote and local data sources. ApiService communicates with the backend API, while PersistenceService manages local persistence through SharedPreferences. This separation improves maintainability, testability, and scalability by keeping UI, state logic, domain data, and infrastructure responsibilities clearly decoupled.
 ## 4. Implemented Features (IF)
 
 | # | Feature | Author | Course Requirement |
