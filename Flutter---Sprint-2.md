@@ -460,7 +460,8 @@ flowchart TB
     class VM1,VM2,VM3,VM4,VM5,VM6 viewmodel
     class M1,M2,M3,M4 modelc
 ```
-The high-level diagram establishes a non-negotiable boundary: the View layer — composed of all eight screens and their widgets — never holds business logic, and the Model layer — `Product`, `User`, and `Order` — never holds mutable state. Every decision about what data to fetch, how to transform it, and when to update the UI is the exclusive responsibility of the ViewModel layer, implemented through Riverpod `AsyncNotifier`. This boundary was enforced consistently across the entire codebase, not only in the example below.
+
+**Rationale:** The high-level diagram establishes a non-negotiable boundary: the View layer — composed of all eight screens and their widgets — never holds business logic, and the Model layer — `Product`, `User`, and `Order` — never holds mutable state. Every decision about what data to fetch, how to transform it, and when to update the UI is the exclusive responsibility of the ViewModel layer, implemented through Riverpod `AsyncNotifier`. This boundary was enforced consistently across the entire codebase, not only in the example below.
 
 The detailed diagram confirms how this separation materialises in practice. `HomeScreen` declares `ref.watch` calls to two independent providers — `contextProvider` and `inventoryProvider`. This means the screen rebuilds only when one of those two specific slices of state changes, not on every mutation anywhere in the application. This is a direct consequence of choosing Riverpod `AsyncNotifier` over `ChangeNotifier` or Bloc: `ref.watch()` creates an explicit, declarative dependency graph where the framework — not the developer — determines which widgets rebuild and when, eliminating an entire class of unnecessary re-render bugs and making the reactive flow traceable at a glance.
 
