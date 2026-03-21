@@ -813,6 +813,11 @@ The diagram shows how I implemented the Singleton pattern together with provider
 
 At the same time, PersistenceService manages local storage using SharedPreferences, including audit logs, local caches for stores/employees, and the seeded-data flag. On top of that, providers like InventoryProvider, AuthProvider, StoreProvider, and analytics-related providers work as the bridge between UI and services, so I can update state and move data around without re-initializing dependencies. Overall, this structure makes the app easier to scale and maintain: Singletons give me reliable global access to core services, and the provider layer keeps everything modular, reactive, and easy to extend when adding new features.
 
+### 3.12 Architecture description (MVVM + components):
+<img width="735" height="650" alt="image" src="https://github.com/user-attachments/assets/09fb9676-679f-476d-82b7-10b96821bf52" />
+
+This diagram shows the MVVM architecture used in the Flutter project. The View layer contains screens that render UI and delegate actions to the ViewModel layer (implemented with Providers). These Providers coordinate presentation logic and state updates, and interact with the Model layer for domain entities such as Product, Store, Employee, and AuditEvent.
+At the service layer, ApiService.shared and PersistenceService.shared are implemented as Singletons to provide consistent access to remote and local data sources. ApiService communicates with the backend API, while PersistenceService manages local persistence through SharedPreferences. This separation improves maintainability, testability, and scalability by keeping UI, state logic, domain data, and infrastructure responsibilities clearly decoupled.
 ## 4. Implemented Features (IF)
 
 | # | Feature | Author | Course Requirement |
