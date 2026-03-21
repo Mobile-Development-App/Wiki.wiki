@@ -33,11 +33,7 @@
 | **BQ12** | Which product categories are consistently restocked fastest across multiple stores? | Type 4 | Grouping products by category and counting in-stock, low-stock, and out-of-stock items per group reveals which lines need the most attention. Cross-store aggregation is planned for Sprint 3. | AnalyticsScreen — BarChart (stock by category) |
 | **BQ14** | For users with frequent manual corrections, which automated recommendations could reduce correction frequency? | Mixed | The insight engine flags products with a profit margin below 10% as an actionable "Oportunidad de Margen" card on the home screen, reducing the need for manual price corrections downstream. | HomeScreen — ContextualInsight card |
 
----
 
-### Remaining BQs — Data Collection in Progress
-
-BQ1, BQ2, BQ5, BQ7, BQ8, BQ10, and BQ13 have their data pipelines in place this sprint (API logs, AuditEvent entries, Firestore fields). Their answers will be surfaced in a Sprint 3 analytics dashboard.
 
 ---
 
@@ -46,6 +42,10 @@ BQ1, BQ2, BQ5, BQ7, BQ8, BQ10, and BQ13 have their data pipelines in place this 
 ### Overview
 
 InventarIA implements a hybrid analytics pipeline combining server-side aggregation (Firebase Cloud Functions) with client-side reactive computation (Riverpod AsyncNotifier). The pipeline flows through seven stages: Firestore collections → REST endpoints → network layer → domain models → notifiers → derived state → Flutter screens. Two paths — stock-by-category and category-distribution — bypass the network and are computed locally from the cached product list, guaranteeing those charts always render.
+
+This analytics pipeline follows the standard data lifecycle—data collection, ingestion, integration, storage, computation, and visualization—adapted to a hybrid architecture. Firestore serves as the multi-tenant data source, Cloud Functions and REST endpoints handle backend aggregation, DTO mapping structures the data, Riverpod Notifiers provide reactive state management, computed properties generate derived analytics metrics, and Flutter screens deliver the final visualization to users.
+<img width="1191" height="401" alt="business questions drawio (1)" src="https://github.com/user-attachments/assets/8da75199-7195-455f-99b0-7ce9f17cf40f" />
+
 
 ### 2.1 End-to-End Pipeline Diagram
 
