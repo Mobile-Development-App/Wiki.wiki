@@ -907,10 +907,13 @@ ContextNotifier watches both the inventory and auth providers synchronously. Eve
 
 ```mermaid
 %%{init: {'theme':'base', 'themeVariables': {
-    'fontSize': '20px', 'fontFamily': 'Arial',
-    'primaryTextColor': '#111111', 'lineColor': '#6B7280'
+    'fontSize': '18px',
+    'fontFamily': 'Arial',
+    'primaryTextColor': '#111111',
+    'lineColor': '#6B7280'
 }}}%%
 flowchart LR
+
     classDef input   fill:#E6F1FB,stroke:#185FA5,color:#111,stroke-width:2px
     classDef compute fill:#E1F5EE,stroke:#0F6E56,color:#111,stroke-width:2px
     classDef b1      fill:#EAF3DE,stroke:#27500A,color:#111,stroke-width:2px
@@ -920,28 +923,36 @@ flowchart LR
     classDef b5      fill:#F7C1C1,stroke:#791F1F,color:#111,stroke-width:2px
     classDef output  fill:#EEEDFE,stroke:#534AB7,color:#111,stroke-width:2px
 
+    %% 🔹 INPUTS (vertical solo dentro del bloque)
     subgraph INPUTS["Penalty Inputs"]
         direction TB
         I1["outOfStock / total × 40"]
         I2["lowStock / total × 25"]
         I3["expiring / total × 20"]
         I4["unreadAlerts / 10 · clamp(0,15)"]
+
+        %% truco para forzar columna SIN afectar afuera
+        I1 --> I2 --> I3 --> I4
     end
 
     PENALTY["penalty = sum of four terms"]
     SCORE["score = (100 − penalty).clamp(0,100)"]
 
+    %% 🔹 BANDS también vertical pero bloque completo sigue horizontal
     subgraph BANDS["Score Bands"]
         direction TB
-        B1["≥ 85 → Excelente · 0xFF30D158"]
-        B2["≥ 65 → Bueno · 0xFF34C759"]
-        B3["≥ 45 → Regular · 0xFFFF9F0A"]
-        B4["≥ 20 → Crítico · 0xFFFF453A"]
-        B5["< 20 → Alerta Máxima · 0xFFFF2D55"]
+        B1["≥ 85 → Excelente"]
+        B2["≥ 65 → Bueno"]
+        B3["≥ 45 → Regular"]
+        B4["≥ 20 → Crítico"]
+        B5["< 20 → Alerta Máxima"]
+
+        B1 --> B2 --> B3 --> B4 --> B5
     end
 
     RING["HomeScreen\nCustomPainter arc\n−π/2 → 2π × score/100"]
 
+    %% 🔹 flujo principal horizontal
     INPUTS --> PENALTY --> SCORE --> BANDS --> RING
 
     class I1,I2,I3,I4 input
