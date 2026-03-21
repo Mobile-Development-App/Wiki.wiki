@@ -734,6 +734,12 @@ flowchart TD
 
 ---
 
+### 3.11 Architecture of the InventarIA
+
+<img width="1536" height="1024" alt="ChatGPT Image 20 mar 2026, 10_03_05 p m" src="https://github.com/user-attachments/assets/123873c5-48e8-4ade-b573-e7f3f1114c9d" />
+This diagram represents the architecture of the InventarIA application using the Model–View–ViewModel (MVVM) pattern implemented in Flutter.
+
+The architecture is divided into four main layers: View, ViewModel, Model, and Data Layer, each with specific responsibilities and clear data flow between them.
 ## 4. Implemented Features (IF)
 
 | # | Feature | Author | Course Requirement |
