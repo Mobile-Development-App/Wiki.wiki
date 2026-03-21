@@ -746,10 +746,7 @@ flowchart TD
 | F | AI Assistant — conversational chat with inventory context | Luis | Smart feature |
 | G | Authentication — Firebase Auth, JWT, session restore, error mapping | Daniel | Authentication |
 | H | Registration — 7-field form, backend creation, auto-login | Brayan | Registration |
-| I | Settings screen — profile, store data, notifications, export, logout | Brayan | Settings |
-| J | Full backend integration — 15 endpoints, parallel fetch, fallback chain | Brayan | Backend integration |
 
----
 
 ### A. Camera — Barcode Scanner
 
@@ -1019,38 +1016,4 @@ sequenceDiagram
 
     AN-->>SU: isAuthenticated → HomeScreen
 ```
-
-Inline validation covers all required fields before submission. On success, ref.listen navigates automatically without an extra tap.
-
-**Files:** auth_provider.dart · signup_screen.dart
-
----
-
-### I. Settings Screen
-
-**Author:** Brayan Estiven Salcedo
-
-Profile and store sections apply changes optimistically and sync in the background. Three notification toggles are persisted locally. The export section generates a PDF or CSV via the backend and opens the Firebase Storage download URL. Logout requires an AlertDialog confirmation.
-
-**Files:** settings_screen.dart · settings_provider.dart
-
----
-
-### J. Full Backend Integration
-
-**Author:** Brayan Estiven Salcedo
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| /auth/login | POST | JWT exchange |
-| /auth/register | POST | Account + store creation |
-| /products | GET / POST | Product catalogue + add |
-| /products/{id} | PATCH / DELETE | Update / soft delete |
-| /alerts | GET | Alert list |
-| /analytics/dashboard | GET | KPI stats |
-| /analytics/sales-trend | GET | Sales time series |
-| /analytics/product-trend/:id | GET | Per-product trend |
-| /inventory/movements | GET / POST | BQ3 history + record movements |
-| /ai/chat | POST | AI assistant |
-| /exports | POST | PDF / CSV export |
 
