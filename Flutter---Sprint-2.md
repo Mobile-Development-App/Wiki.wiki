@@ -809,6 +809,10 @@ The five Firestore collections are all nested under `/stores/{storeId}/`, which 
 ### 3.11 Class Diagram: Singleton pattern
 <img width="1292" height="645" alt="image" src="https://github.com/user-attachments/assets/95836f8e-c054-4213-a9e2-5c221281092c" />
 
+The diagram shows how I implemented the Singleton pattern together with provider-based state management in my Flutter project, mainly for inventory, stores, and authentication flows. In this setup, ApiService and PersistenceService are Singletons, so the app always uses one shared instance of each (ApiService.shared and PersistenceService.shared). ApiService handles communication with the backend, keeps the auth context (token, storeId, and uid), builds headers, and exposes common HTTP methods (get, post, patch, delete, and getExternal). This helps me keep API calls and session behavior consistent across providers and screens.
+
+At the same time, PersistenceService manages local storage using SharedPreferences, including audit logs, local caches for stores/employees, and the seeded-data flag. On top of that, providers like InventoryProvider, AuthProvider, StoreProvider, and analytics-related providers work as the bridge between UI and services, so I can update state and move data around without re-initializing dependencies. Overall, this structure makes the app easier to scale and maintain: Singletons give me reliable global access to core services, and the provider layer keeps everything modular, reactive, and easy to extend when adding new features.
+
 ## 4. Implemented Features (IF)
 
 | # | Feature | Author | Course Requirement |
