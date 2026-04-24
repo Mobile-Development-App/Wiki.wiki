@@ -105,6 +105,8 @@ In Flutter, concurrency is handled using the following mechanisms:
 - **Isolates:**  
   Used for computationally intensive tasks. Isolates run on separate threads and do not share memory with the main thread, communicating through message passing.
 
+<img width="1500" height="280" alt="diagram (2)" src="https://github.com/user-attachments/assets/e7dc857e-6fff-4626-ba24-51f052a14d8a" />
+
 
 ### 4.2 Use Cases
 
