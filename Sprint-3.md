@@ -92,3 +92,37 @@ For persistent local storage, we have chosen **sqflite**, an SQLite database imp
 | Pending Operations Queue | Create, edit, delete operations pending sync | Supports Offline-First strategy and ensures data consistency |
 | Offline Notifications | Alerts/messages shown without connectivity | Keeps user informed even without internet |
 | Database Choice (sqflite) | SQLite-based local storage | Provides persistence, high performance, relational structure, and strong Flutter support |
+
+---
+## 4. Multi-threading / Concurrency Strategy
+
+### 4.1 Approach
+In Flutter, concurrency is handled using the following mechanisms:
+
+- **async/await:**  
+  Used for asynchronous operations that must not block the main (UI) thread, such as network requests, database operations, and file handling.
+
+- **Isolates:**  
+  Used for computationally intensive tasks. Isolates run on separate threads and do not share memory with the main thread, communicating through message passing.
+
+
+### 4.2 Use Cases
+
+| Use Case | Implementation |
+|----------|--------------|
+| API Calls | async/await |
+| Local Database Operations (sqflite) | async/await |
+| Image Processing | Isolates (when resource-intensive) |
+| Background Data Synchronization | async/await (+ Isolates for large volumes) |
+| Advanced Search & Filtering | Isolates (for large datasets) |
+
+
+### 4.3 Problems Solved
+
+The implemented concurrency strategy addresses the following key challenges:
+
+- **UI Blocking:**Prevents the interface from freezing during long-running operations by executing tasks asynchronously or in separate threads.
+
+- **Performance:**Improves responsiveness by allowing operations to run in parallel or in the background.
+
+- **User Experience:**Ensures a smooth and fluid interaction, which is critical for the perceived quality of the application.
