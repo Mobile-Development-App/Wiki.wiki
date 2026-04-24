@@ -82,40 +82,13 @@ The application prioritizes the availability of local data and ensures that user
 ### 3.1 Technology Used
 For persistent local storage, we have chosen **sqflite**, an SQLite database implementation for Flutter.
 
-### 3.2 Data Stored Locally
+### 3.2 Data & Justification
 
-- **User data:**  
-  Profile information and application preferences.
-
-- **Authentication tokens:**  
-  Used to maintain the user session across app usage.
-
-- **Application data:**  
-  Core data required for the app to function, including:
-  - Listings of items  
-  - Item details  
-  - Categories  
-
-- **Pending operations queue:**  
-  Write operations (create, edit, delete) that must be synchronized with the server once connectivity is restored.
-
-- **Offline notifications:**  
-  Messages or alerts that need to be displayed to the user even without connectivity.
-
-
-### 3.3 Justification
-
-- **Persistence:**  
-  sqflite provides durable storage that survives application and device restarts.
-
-- **Query capabilities:**  
-  Supports complex SQL queries, enabling efficient filtering, sorting, and advanced local search functionality.
-
-- **Performance:**  
-  SQLite is lightweight and fast, making it well-suited for mobile environments.
-
-- **Flutter ecosystem:**  
-  sqflite is a mature and well-supported solution within the Flutter ecosystem.
-
-- **Data structure:**  
-  Enables a relational data model, which is ideal for managing interconnected entities.
+| Data Type | Description | Justification |
+|----------|------------|--------------|
+| User Data | Profile information and application preferences | Enables personalized experience and persistence across sessions |
+| Authentication Tokens | Maintains user session | Avoids repeated logins and supports offline continuity |
+| Application Data | Items, item details, categories | Core data required for app functionality and offline access |
+| Pending Operations Queue | Create, edit, delete operations pending sync | Supports Offline-First strategy and ensures data consistency |
+| Offline Notifications | Alerts/messages shown without connectivity | Keeps user informed even without internet |
+| Database Choice (sqflite) | SQLite-based local storage | Provides persistence, high performance, relational structure, and strong Flutter support |
