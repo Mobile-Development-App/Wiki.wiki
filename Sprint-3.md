@@ -126,3 +126,43 @@ The implemented concurrency strategy addresses the following key challenges:
 - Performance: Improves responsiveness by allowing operations to run in parallel or in the background.
 
 - User Experience: Ensures a smooth and fluid interaction, which is critical for the perceived quality of the application.
+---
+## 5. Caching Strategy
+
+### 5.1 Cache Type
+
+| Type | Description |
+|------|------------|
+| In-memory | Used for frequently accessed data during the current session |
+| On-disk | Used for data that must persist between sessions and reduce network requests |
+
+
+### 5.2 Cached Data
+
+The application caches the following types of data:
+
+- **API Data:** Responses such as item listings, item details, and categories (e.g., home screen data).
+
+- **Images:** User profile pictures, item thumbnails, and detailed images.
+
+- **Configuration & Preferences:** Data that does not change frequently and is required for consistent app behavior.
+
+### 5.3 Cache Policies
+
+#### Expiration (TTL - Time To Live)
+
+| Cache Type | Policy |
+|------------|--------|
+| In-memory | Short expiration (e.g., 5–10 minutes) or invalidated on specific events |
+| On-disk | Longer expiration (e.g., 1 hour to 24 hours), depending on data criticality |
+
+
+#### Invalidation
+
+Cache invalidation is handled through the following strategies:
+
+- **Manual / On Event:** Data is invalidated after successful write operations (create, edit, delete).  
+
+- **Expiration Policy:** Cached data is automatically removed once its TTL has expired.
+
+- **On Logout:** All user-related cached data is cleared to ensure privacy and proper data loading for the next session.
