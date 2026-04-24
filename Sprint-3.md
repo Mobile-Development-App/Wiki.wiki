@@ -121,8 +121,8 @@ In Flutter, concurrency is handled using the following mechanisms:
 
 The implemented concurrency strategy addresses the following key challenges:
 
-- **UI Blocking:**Prevents the interface from freezing during long-running operations by executing tasks asynchronously or in separate threads.
+- UI Blocking: Prevents the interface from freezing during long-running operations by executing tasks asynchronously or in separate threads.
 
-- **Performance:**Improves responsiveness by allowing operations to run in parallel or in the background.
+- Performance: Improves responsiveness by allowing operations to run in parallel or in the background.
 
-- **User Experience:**Ensures a smooth and fluid interaction, which is critical for the perceived quality of the application.
+- User Experience: Ensures a smooth and fluid interaction, which is critical for the perceived quality of the application.
