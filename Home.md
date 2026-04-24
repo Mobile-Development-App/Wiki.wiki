@@ -30,7 +30,7 @@
 
 
 
-## Sprint 2
+## Sprint 3
 | Micro-Sprint | Due Date |
 |---|---|
 | [[Sprint 3]] | April 25th, 5:00 AM |
