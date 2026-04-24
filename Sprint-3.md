@@ -41,8 +41,6 @@ We have adopted a robust **Offline-First** approach, complemented by a **Retry Q
 
 The application prioritizes the availability of local data and ensures that user operations can continue uninterrupted, even without an internet connection. Data is synchronized with the server as soon as connectivity is restored.
 
----
-
 ### 2.2 Scenarios Considered
 
 - **No internet:**  
@@ -53,8 +51,6 @@ The application prioritizes the availability of local data and ensures that user
 
 - **Data conflicts:**  
   Multiple users (or the same user on different devices) modify the same data, or data is modified both locally and on the server before synchronization.
-
----
 
 ### 2.3 App Behavior
 
@@ -76,9 +72,7 @@ The application prioritizes the availability of local data and ensures that user
   - Attempt to refresh from the server if the connection allows it and the cache is stale.
 
 #### Data Conflicts
-- A **Last Write Wins (LWW)** strategy is implemented for simple conflicts, where the most recent version (based on timestamp) prevails.
+- A Last Write Wins (LWW) strategy is implemented for simple conflicts, where the most recent version (based on timestamp) prevails.
 - For more complex conflicts:
-  - Server-side resolution logic could be implemented, or  
-  - The user could be notified for manual resolution.  
+  - Server-side resolution logic could be implemented, or the user could be notified for manual resolution.  
 
-> Currently, **Last Write Wins** is prioritized for simplicity.
