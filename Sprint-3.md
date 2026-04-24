@@ -27,7 +27,7 @@ The Business Questions (BQs) addressed in this sprint 3 focus on user experience
 ## Implemented Business Questions
 | Nº  | Business Question | Type | Rationale |
 |-----|------------------|------|-----------|
-| BQ1 | What is the average processing latency between inventory event reception and database persistence in InventarIA? | Type 2 | This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information. |
+| BQ1 | What is the average processing latency between inventory event reception and database persistence in InventarIA? | Type 1 | This evaluates system performance and data latency, ensuring the app provides reliable and timely inventory information. |
 | BQ3 | For a user receiving a low-stock alert, how many days pass before they restock the specific product? | Type 2 | Provides actionable insight for each user to improve alert timing and prevent stockouts. |
 | BQ4 | For a user notified of a product nearing expiration, which items do they mark as prioritized for sale or removal in the app? | Type 2 | The user can take immediate action to reduce waste; the app directly supports this daily decision. |
 | BQ5 | Which screens or actions does a user engage with most during their peak business hours? | Type 2 | Shows the user which features are most efficient for them in daily operations and can guide shortcuts or tips. |
