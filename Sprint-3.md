@@ -33,3 +33,52 @@ The Business Questions (BQs) addressed in this sprint 3 focus on user experience
 | BQ5 | Which screens or actions does a user engage with most during their peak business hours? | Type 2 | Shows the user which features are most efficient for them in daily operations and can guide shortcuts or tips. |
 | BQ7 | How does the use of barcode scanning versus manual entry affect a user’s inventory accuracy over the last 30 days? | Type 2 | Informs feature improvements and recommendations to enhance accuracy for users. |
 | BQ8 | Which analytical features (alerts, reports, recommendations) does a user access most in a week, and which do they rarely use? | Type 2 | Guides targeted improvements and simplifies user workflow based on actual usage. |
+---
+## 2. Eventual Connectivity Strategy
+
+### 2.1 Strategy Description
+We have adopted a robust **Offline-First** approach, complemented by a **Retry Queue** mechanism for operations requiring connectivity.
+
+The application prioritizes the availability of local data and ensures that user operations can continue uninterrupted, even without an internet connection. Data is synchronized with the server as soon as connectivity is restored.
+
+---
+
+### 2.2 Scenarios Considered
+
+- **No internet:**  
+  The device has no active network connection (Wi-Fi or mobile data).
+
+- **Intermittent connection:**  
+  The network connection is unstable, with frequent drops and reconnections.
+
+- **Data conflicts:**  
+  Multiple users (or the same user on different devices) modify the same data, or data is modified both locally and on the server before synchronization.
+
+---
+
+### 2.3 App Behavior
+
+#### No internet
+- The application operates entirely with locally stored data.
+- Create, edit, and delete operations are logged in a **Retry Queue**.
+- A clear visual indication is displayed to inform the user that the system is operating offline.
+- Features that strictly depend on real-time data may:
+  - Display outdated data, or  
+  - Be temporarily disabled.
+
+#### Intermittent Connection
+- The application attempts to synchronize pending operations in the **Retry Queue** when a connection is detected.
+- If synchronization fails:
+  - The operation remains in the queue.
+  - It is retried using an **exponential backoff strategy**.
+- Data reads:
+  - Prioritize the local cache.
+  - Attempt to refresh from the server if the connection allows it and the cache is stale.
+
+#### Data Conflicts
+- A **Last Write Wins (LWW)** strategy is implemented for simple conflicts, where the most recent version (based on timestamp) prevails.
+- For more complex conflicts:
+  - Server-side resolution logic could be implemented, or  
+  - The user could be notified for manual resolution.  
+
+> Currently, **Last Write Wins** is prioritized for simplicity.
