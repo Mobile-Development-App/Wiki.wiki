@@ -40,6 +40,8 @@ The Business Questions (BQs) addressed in this sprint 3 focus on user experience
 We have adopted a robust **Offline-First** approach, complemented by a **Retry Queue** mechanism for operations requiring connectivity.
 
 The application prioritizes the availability of local data and ensures that user operations can continue uninterrupted, even without an internet connection. Data is synchronized with the server as soon as connectivity is restored.
+<img width="1500" height="135" alt="diagram" src="https://github.com/user-attachments/assets/9787e210-2a0d-4f70-968e-1ce41da78d1c" />
+
 
 ### 2.2 Scenarios Considered
 
