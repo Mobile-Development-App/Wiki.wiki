@@ -1,17 +1,228 @@
 <html>
 <body>
-<html><head></head><body><hr><h1>Sprint 3 — InventarIA Wiki</h1><h2>Members</h2><p><strong>Team 27 · Flutter</strong></p><ul><li><p>Borbon Holguin, Luis Alfredo</p></li><li><p>Torres Lopez, Daniel Felipe</p></li><li><p>Salcedo Suarez, Brayan Estiven</p></li></ul><p><strong>Team 27 · Swift / iOS</strong></p><ul><li><p>Angel Peñaranda</p></li><li><p>Juan Felipe Ledesma</p></li><li><p>Santiago Orduz</p></li></ul><hr><h2>Table of Contents</h2><ol><li><p>Business Questions (BQs)</p></li><li><p>Eventual Connectivity Strategy</p></li><li><p>Local Storage Strategy</p></li><li><p>Multi-threading / Concurrency Strategy</p></li><li><p>Cache Strategy</p></li></ol><hr><h2>1. Business Questions (BQs)</h2><p>The Business Questions (BQs) in Sprint 3 are designed to evaluate <strong>system performance, user behavior, and operational decision-making</strong>. These questions extend the analytical baseline defined in Sprint 2 and are computed entirely on-device using instrumented data pipelines and usage tracking.</p><hr><h3>1.1 Sprint 2 — Business Questions (Context)</h3><p>Sprint 2 established the analytical foundation by defining metrics over inventory state and user interaction patterns.</p>
-No. | Business Question | Type | Data Source
--- | -- | -- | --
-BQ1 | Average latency between receiving an inventory event and database persistence | Type 1 | In-memory pipeline logs
-BQ2 | Total inventory valuation | Type 2 | Product catalog × cost
-BQ3 | Time between low-stock alert and restock | Type 2 | Alerts vs updates
-BQ4 | Product prioritization near expiration | Type 2 | Alerts + actions
-BQ5 | Most used screens/actions | Type 2 | Usage tracking
-BQ6 | Peak activity time | Type 2 | Event timestamps
-BQ7 | Scan vs manual accuracy | Type 2 | Tracking logs
-BQ8 | Feature usage frequency | Type 2 | Analytics events
+<html>
+<head></head>
+<body>
 
-<p>Type 1 BQs measure <strong>system-level performance</strong>, while Type 2 BQs capture <strong>user behavior and business insights</strong>.</p><hr><h3>1.2 Sprint 3 — Flutter BQ Implementation</h3><p>The Flutter application extends these BQs by introducing <strong>pipeline instrumentation and behavioral analytics tracking</strong>.</p><ul><li><p><strong>BQ1 (Latency)</strong> is computed using in-memory logs that measure the duration of each processing stage (ingestion, storage, processing, computation). This allows precise identification of bottlenecks in the data pipeline.</p></li><li><p><strong>BQ3 (Restock delay)</strong> is derived by correlating timestamps of low-stock alerts with subsequent product updates, enabling insight into user responsiveness.</p></li><li><p><strong>BQ4 (Expiration prioritization)</strong> analyzes how users react to near-expiry alerts, identifying which products are acted upon first.</p></li><li><p><strong>BQ5 (Peak usage behavior)</strong> aggregates screen navigation events to determine which features are most relevant during high-activity periods.</p></li><li><p><strong>BQ7 (Accuracy comparison)</strong> evaluates differences between barcode scanning and manual entry by analyzing correction patterns over time.</p></li><li><p><strong>BQ8 (Feature usage)</strong> measures engagement with analytical features, identifying underutilized or critical functionalities.</p></li></ul><hr><h3>1.3 Flutter BQ Architecture (What was built and why)</h3><p>The Flutter implementation is structured into three clearly separated layers:</p><p><strong>1. Pipeline Logging Layer</strong><br>This layer captures fine-grained execution metrics for every stage of data processing.<br>It was implemented to support <strong>Type 1 BQs</strong>, enabling quantitative evaluation of system performance without relying on external monitoring tools.</p><p><strong>2. Usage Tracking Layer</strong><br>This layer records user interactions such as:</p><ul><li><p>Screen navigation</p></li><li><p>Product edits</p></li><li><p>Alerts triggered</p></li><li><p>Scanning vs manual input</p></li></ul><p>This was necessary to support <strong>Type 2 BQs</strong>, ensuring that all behavioral insights are derived from real user activity.</p><p><strong>3. Data Processing Layer</strong><br>This layer aggregates raw logs into meaningful metrics.<br>It transforms low-level events into:</p><ul><li><p>Time intervals (BQ3)</p></li><li><p>Frequency distributions (BQ5, BQ8)</p></li><li><p>Comparative metrics (BQ7)</p></li></ul><p>This separation ensures <strong>scalability, testability, and clear responsibility boundaries</strong>.</p><hr><h3>1.4 Flutter Team Contributions (Detailed)</h3><ul><li><p><strong>Luis Alfredo Borbon</strong><br>Designed and implemented the pipeline logging system. This includes capturing latency across multiple stages and structuring logs to allow deterministic computation of BQ1. His work ensures that performance metrics are reproducible and analyzable.</p></li><li><p><strong>Daniel Felipe Torres</strong><br>Implemented the usage tracking infrastructure, including event logging and screen tracking. This enables all behavioral analytics (BQ5, BQ7, BQ8) and ensures that user interactions are consistently captured across the app.</p></li><li><p><strong>Brayan Estiven Salcedo Suarez</strong><br>Implemented the data processing and aggregation logic. He transformed raw logs into actionable insights (BQ3 and BQ4), ensuring correctness in time-based computations and consistency between tracking and analytics outputs.</p></li></ul><hr><h3>1.5 Swift / iOS BQ Implementation</h3><p>The iOS application implements the same BQs but exposes them as <strong>on-device analytical cards</strong>, computed using structured concurrency.</p><p>Each BQ is backed by a dedicated analyzer that processes local data sources and updates the UI reactively.</p><p>Key design decisions:</p><ul><li><p><strong>Concurrent analyzers</strong> allow multiple BQs to be computed in parallel</p></li><li><p><strong>On-device computation</strong> ensures offline availability</p></li><li><p><strong>Cache integration</strong> avoids recomputation of expensive queries</p></li></ul><hr><h3>1.6 Swift Team Contributions</h3><ul><li><p><strong>Juan Felipe Ledesma</strong>: concurrent analyzers and dashboard integration</p></li><li><p><strong>Angel Peñaranda</strong>: domain-specific analytical models</p></li><li><p><strong>Santiago Orduz</strong>: data pipeline and aggregation services</p></li></ul><hr><h2>2. Eventual Connectivity Strategy</h2><h3>2.1 Strategy Overview</h3><p>Both applications implement an <strong>Offline-First architecture</strong>, ensuring that the system remains fully functional without network connectivity.</p><p>Key principles:</p><ul><li><p>Local operations must always succeed immediately</p></li><li><p>Server synchronization is eventual</p></li><li><p>Data consistency is preserved through ordering and conflict resolution</p></li></ul><hr><h3>2.2 Flutter Implementation (What was built and why)</h3><p>The Flutter app implements:</p><p><strong>1. Connectivity Monitoring</strong><br>A reactive service detects network state changes and notifies the system.<br>This avoids polling and ensures immediate reaction to connectivity transitions.</p><p><strong>2. Persistent Retry Queue</strong><br>All failed or offline operations are stored persistently.<br>This guarantees <strong>durability</strong>, meaning no user action is lost even if the app is closed.</p><p><strong>3. FIFO Synchronization</strong><br>Operations are replayed in strict chronological order.<br>This is critical to preserve correctness (e.g., a product must be created before it is updated).</p><p><strong>4. Optimistic Updates</strong><br>Local state is updated immediately before server confirmation.<br>This ensures a responsive UI and avoids blocking the user.</p><p><strong>5. Conflict Resolution (LWW)</strong><br>Conflicts are resolved using <strong>Last Write Wins</strong>, with the server as the source of truth.<br>This simplifies consistency while maintaining predictable behavior.</p><hr><h3>2.3 Flutter Team Contributions</h3><ul><li><p><strong>Luis Alfredo Borbon</strong>: connectivity detection and event propagation</p></li><li><p><strong>Daniel Felipe Torres</strong>: retry queue and synchronization guarantees</p></li><li><p><strong>Brayan Estiven Salcedo Suarez</strong>: optimistic updates and integration with state management</p></li></ul><hr><h3>2.4 Swift Implementation</h3><p>The iOS app mirrors the same architecture using:</p><ul><li><p>Reactive connectivity streams</p></li><li><p>Persistent offline queue</p></li><li><p>Automatic replay on reconnection</p></li></ul><p>Additionally, cache invalidation is triggered after synchronization to ensure analytical correctness.</p><hr><h2>3. Local Storage Strategy</h2><h3>3.1 Overview</h3><p>The system uses <strong>multiple storage mechanisms</strong>, each chosen based on access patterns and data structure.</p><p>This avoids overloading a single storage solution and improves performance.</p><hr><h3>3.2 Flutter Implementation (What was built and why)</h3><p><strong>Structured Storage</strong><br>Used for API cache and offline operations.<br>Chosen for efficient handling of complex objects and high write frequency.</p><p><strong>Key-Value Storage</strong><br>Used for tokens, BQ results, and audit logs.<br>Chosen for constant-time access and simplicity.</p><p><strong>Image Caching</strong><br>Delegated to the operating system.<br>This avoids reinventing caching logic and leverages optimized native behavior.</p><hr><h3>3.3 Flutter Team Contributions</h3><ul><li><p><strong>Luis Alfredo Borbon</strong>: structured storage and cache integration</p></li><li><p><strong>Daniel Felipe Torres</strong>: key-value persistence and logging</p></li><li><p><strong>Brayan Estiven Salcedo Suarez</strong>: integration with analytics and BQs</p></li></ul><hr><h3>3.4 Swift Implementation</h3><p>The iOS app uses <strong>domain-specific storage</strong>, where each feature owns its data:</p><ul><li><p>Offline queue</p></li><li><p>Analytics logs</p></li><li><p>BQ-specific stores</p></li></ul><p>This improves modularity and reduces coupling.</p><hr><h2>4. Multi-threading / Concurrency Strategy</h2><h3>4.1 Overview</h3><p>The goal is to ensure:</p><ul><li><p>Non-blocking UI</p></li><li><p>Efficient computation</p></li><li><p>Parallel execution of independent tasks</p></li></ul><hr><h3>4.2 Flutter Implementation (What was built and why)</h3><p><strong>Asynchronous I/O</strong><br>All network and storage operations are non-blocking.<br>This prevents UI freezes.</p><p><strong>Parallel Data Loading</strong><br>Multiple data sources are loaded simultaneously.<br>This reduces total waiting time.</p><p><strong>Background Processing</strong><br>Heavy computations are executed outside the main thread.<br>This ensures smooth user interaction even with large datasets.</p><hr><h3>4.3 Flutter Team Contributions</h3><ul><li><p><strong>Luis Alfredo Borbon</strong>: concurrency architecture design</p></li><li><p><strong>Daniel Felipe Torres</strong>: parallel execution of data loading</p></li><li><p><strong>Brayan Estiven Salcedo Suarez</strong>: background analytics processing</p></li></ul><hr><h3>4.4 Swift Implementation</h3><p>Uses structured concurrency:</p><ul><li><p>Parallel tasks</p></li><li><p>Detached computations</p></li><li><p>Background analytics</p></li></ul><p>This guarantees that all heavy operations run outside the UI thread.</p><hr><h2>5. Cache Strategy</h2><h3>5.1 Overview</h3><p>A <strong>two-layer cache (L1 + L2)</strong> is used:</p><ul><li><p>L1: in-memory (fast access)</p></li><li><p>L2: persistent storage (durable)</p></li></ul><p>This follows a <strong>Cache-Aside pattern</strong>, allowing explicit control over invalidation.</p><hr><h3>5.2 Flutter Implementation (What was built and why)</h3><p><strong>In-Memory Cache (L1)</strong><br>Stores frequently accessed data for immediate retrieval.<br>Reduces latency to O(1).</p><p><strong>Persistent Cache (L2)</strong><br>Ensures data survives app restarts.<br>Reduces network dependency.</p><p><strong>TTL Policies</strong><br>Different resources have different expiration times depending on volatility.<br>This balances freshness vs performance.</p><p><strong>Cache Invalidation</strong><br>Triggered on writes and context changes.<br>Ensures consistency between UI and backend.</p><hr><h3>5.3 Flutter Team Contributions</h3><ul><li><p><strong>Luis Alfredo Borbon</strong>: in-memory caching design</p></li><li><p><strong>Daniel Felipe Torres</strong>: persistent cache implementation</p></li><li><p><strong>Brayan Estiven Salcedo Suarez</strong>: cache consistency and integration with BQs</p></li></ul><hr><h3>5.4 Swift Implementation</h3><ul><li><p>Actor-based in-memory cache</p></li><li><p>Persistent BQ cache</p></li><li><p>Repository-level caching</p></li><li><p>Unified invalidation signals</p></li></ul><hr></body></html>
+<hr>
+<h1>Sprint 3 — InventarIA Wiki</h1>
+
+<h2>Members</h2>
+
+<p><strong>Team 27 · Flutter</strong></p>
+<ul>
+<li>Borbon Holguin, Luis Alfredo</li>
+<li>Torres Lopez, Daniel Felipe</li>
+<li>Salcedo Suarez, Brayan Estiven</li>
+</ul>
+
+<p><strong>Team 27 · Swift / iOS</strong></p>
+<ul>
+<li>Angel Peñaranda</li>
+<li>Juan Felipe Ledesma</li>
+<li>Santiago Orduz</li>
+</ul>
+
+<hr>
+
+<h2>Table of Contents</h2>
+<ol>
+<li>Business Questions (BQs)</li>
+<li>Eventual Connectivity Strategy</li>
+<li>Local Storage Strategy</li>
+<li>Multi-threading / Concurrency Strategy</li>
+<li>Cache Strategy</li>
+</ol>
+
+<hr>
+
+<h2>1. Business Questions (BQs)</h2>
+
+<p>
+The Business Questions (BQs) in Sprint 3 are designed to evaluate
+<strong>system performance, user behavior, and operational decision-making</strong>.
+These questions extend the analytical baseline defined in Sprint 2 and are
+computed entirely on-device using instrumented data pipelines and usage tracking.
+</p>
+
+<hr>
+
+<h3>1.1 Sprint 2 — Business Questions (Context)</h3>
+
+<p>
+Sprint 2 established the analytical foundation by defining metrics over inventory
+state and user interaction patterns.
+</p>
+
+<table border="1" cellspacing="0" cellpadding="6">
+<thead>
+<tr>
+<th>No.</th>
+<th>Business Question</th>
+<th>Type</th>
+<th>Data Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BQ1</td>
+<td>Average latency between receiving an inventory event and database persistence</td>
+<td>Type 1</td>
+<td>In-memory pipeline logs</td>
+</tr>
+<tr>
+<td>BQ2</td>
+<td>Total inventory valuation</td>
+<td>Type 2</td>
+<td>Product catalog × cost</td>
+</tr>
+<tr>
+<td>BQ3</td>
+<td>Time between low-stock alert and restock</td>
+<td>Type 2</td>
+<td>Alerts vs updates</td>
+</tr>
+<tr>
+<td>BQ4</td>
+<td>Product prioritization near expiration</td>
+<td>Type 2</td>
+<td>Alerts + actions</td>
+</tr>
+<tr>
+<td>BQ5</td>
+<td>Most used screens/actions</td>
+<td>Type 2</td>
+<td>Usage tracking</td>
+</tr>
+<tr>
+<td>BQ6</td>
+<td>Peak activity time</td>
+<td>Type 2</td>
+<td>Event timestamps</td>
+</tr>
+<tr>
+<td>BQ7</td>
+<td>Scan vs manual accuracy</td>
+<td>Type 2</td>
+<td>Tracking logs</td>
+</tr>
+<tr>
+<td>BQ8</td>
+<td>Feature usage frequency</td>
+<td>Type 2</td>
+<td>Analytics events</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Type 1 BQs measure <strong>system-level performance</strong>, while Type 2 BQs capture
+<strong>user behavior and business insights</strong>.
+</p>
+
+<hr>
+
+<h3>1.2 Sprint 3 — Flutter BQ Implementation</h3>
+
+<p>
+The Flutter application extends these BQs by introducing
+<strong>pipeline instrumentation and behavioral analytics tracking</strong>.
+</p>
+
+<ul>
+<li><strong>BQ1 (Latency)</strong>: computed using in-memory logs across pipeline stages.</li>
+<li><strong>BQ3 (Restock delay)</strong>: derived from alert and update timestamps.</li>
+<li><strong>BQ4 (Expiration prioritization)</strong>: analyzes user reactions to near-expiry alerts.</li>
+<li><strong>BQ5 (Peak usage behavior)</strong>: aggregates navigation events.</li>
+<li><strong>BQ7 (Accuracy comparison)</strong>: compares scan vs manual corrections.</li>
+<li><strong>BQ8 (Feature usage)</strong>: measures engagement with analytics features.</li>
+</ul>
+
+<hr>
+
+<h3>1.3 Flutter BQ Architecture (What was built and why)</h3>
+
+<p><strong>1. Pipeline Logging Layer</strong><br>
+Captures execution metrics for each processing stage to support performance analysis.</p>
+
+<p><strong>2. Usage Tracking Layer</strong><br>
+Records interactions such as navigation, edits, alerts, and input methods.</p>
+
+<p><strong>3. Data Processing Layer</strong><br>
+Transforms raw logs into metrics like time intervals, distributions, and comparisons.</p>
+
+<hr>
+
+<h3>1.4 Flutter Team Contributions (Detailed)</h3>
+
+<ul>
+<li><strong>Luis Alfredo Borbon</strong>: pipeline logging and latency metrics</li>
+<li><strong>Daniel Felipe Torres</strong>: usage tracking and event logging</li>
+<li><strong>Brayan Estiven Salcedo Suarez</strong>: data aggregation and analytics</li>
+</ul>
+
+<hr>
+
+<h3>1.5 Swift / iOS BQ Implementation</h3>
+
+<p>
+The iOS application exposes BQs as <strong>on-device analytical cards</strong>,
+computed using structured concurrency.
+</p>
+
+<ul>
+<li>Concurrent analyzers</li>
+<li>Offline computation</li>
+<li>Cache integration</li>
+</ul>
+
+<hr>
+
+<h3>1.6 Swift Team Contributions</h3>
+
+<ul>
+<li>Juan Felipe Ledesma: analyzers and dashboard</li>
+<li>Angel Peñaranda: analytical models</li>
+<li>Santiago Orduz: data pipeline</li>
+</ul>
+
+<hr>
+
+<h2>2. Eventual Connectivity Strategy</h2>
+
+<p><strong>Offline-First architecture</strong> ensuring full functionality without connectivity.</p>
+
+<ul>
+<li>Immediate local operations</li>
+<li>Eventual synchronization</li>
+<li>Conflict resolution</li>
+</ul>
+
+<hr>
+
+<h2>3. Local Storage Strategy</h2>
+
+<p>Multiple storage mechanisms optimized per use case.</p>
+
+<hr>
+
+<h2>4. Multi-threading / Concurrency Strategy</h2>
+
+<ul>
+<li>Non-blocking UI</li>
+<li>Parallel execution</li>
+<li>Background processing</li>
+</ul>
+
+<hr>
+
+<h2>5. Cache Strategy</h2>
+
+<p><strong>Two-layer cache:</strong> in-memory (L1) + persistent (L2).</p>
+
+<hr>
+
+</body>
+</html>
 </body>
 </html>
