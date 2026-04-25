@@ -545,8 +545,8 @@ BQ results are cached per-card after each computation. The cache is invalidated 
 ## Ethics Video
 
 
-Below you will find the **Ethics Video – Sprint 2**, where the team presents the ethical analysis developed during the sprint, structured around responsibility, social impact, environmental sustainability, and product-level ethical implications.
+Below you will find the **Ethics Video – Sprint 3**, where the team presents the ethical analysis developed during the sprint, structured around responsibility, social impact, environmental sustainability, and product-level ethical implications.
 
 
 
-[![Ethics Video – Sprint 2](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/eMkNZmO4UOU)* 
+[![Ethics Video – Sprint 3](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/eMkNZmO4UOU)* 
