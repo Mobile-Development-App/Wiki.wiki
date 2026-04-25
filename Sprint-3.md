@@ -138,6 +138,8 @@ Sprint 3 BQs focus on system performance, user retention, operational efficiency
 ### BQ1 — Data Pipeline Detail (Type 1)
 
 BQ1 measures real end-to-end latency using `PipelineLogger`, a singleton that records each stage with its duration via `Stopwatch`.
+<img width="747" height="401" alt="business questions drawio" src="https://github.com/user-attachments/assets/828ebaf6-64c0-46d5-8138-1d9268cf2f37" />
+
 
 | Stage | What is Measured |
 |-------|-----------------|
