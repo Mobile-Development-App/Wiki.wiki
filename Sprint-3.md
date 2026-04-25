@@ -236,7 +236,10 @@ La app iOS implementa el comportamiento offline-first descrito en 2.1–2.5 a tr
 | **Conexión intermitente** | El stream de `ConnectivityService` dispara los handlers de replay registrados al arranque, que drenan la cola FIFO con la API real. |
 | **Conflictos de datos** | LWW por timestamp; el backend es fuente de verdad y el caché del repositorio se invalida vía `.inventoryDidChange` tras cada write exitoso. |
 
-**Contribuciones del equipo Swift.** **Santiago Orduz** es dueño exclusivo de la plomería offline-first de iOS: `ConnectivityService`, `OfflineQueueService` + `QueuedOperation`, la integración que cablea las escrituras offline a través de la cola, la paridad completa update/delete, y el bootstrapping de los handlers de replay al arranque. **Juan Felipe Ledesma** integró el stream de conectividad en `BusinessQuestionsView` para que el dashboard exponga su estado offline al usuario, y alineó la invalidación de la caché de BQ con la señal `.inventoryDidChange` emitida tras el replay. **Angel Peñaranda** actuó como integrador del equipo para el trabajo offline-first, revisando y mergeando los PRs que aterrizaron los servicios de Santiago en `main`.
+**Contribuciones del equipo Swift.** 
+* **Santiago Orduz** es dueño exclusivo de la plomería offline-first de iOS: `ConnectivityService`, `OfflineQueueService` + `QueuedOperation`, la integración que cablea las escrituras offline a través de la cola, la paridad completa update/delete, y el bootstrapping de los handlers de replay al arranque. 
+* **Juan Felipe Ledesma** integró el stream de conectividad en `BusinessQuestionsView` para que el dashboard exponga su estado offline al usuario, y alineó la invalidación de la caché de BQ con la señal `.inventoryDidChange` emitida tras el replay. 
+* **Angel Peñaranda** actuó como integrador del equipo para el trabajo offline-first, revisando y mergeando los PRs que aterrizaron los servicios de Santiago en `main`.
 
 ---
 
@@ -299,7 +302,10 @@ La app iOS persiste, en el dispositivo, los datos necesarios para (a) preservar 
 
 A diferencia del lado Flutter, donde el almacenamiento local se concentra en dos tecnologías (Hive + SharedPreferences), en iOS los stores son **dominio-específicos**: cada analizador de BQ tiene su propio store optimizado para su patrón de acceso. Esto evita acoplar `RestockCycleStore` (escrituras frecuentes, pequeñas) con la cola de operaciones offline (escrituras críticas, payloads grandes).
 
-**Contribuciones del equipo Swift.** **Angel Peñaranda** implementó `RestockCycleStore` y los modelos de datos de expiración on-device (`ExpirationUrgency`, `ExpirationAction`, `ExpirationInsightsDashboard`). **Santiago Orduz** implementó la persistencia detrás de `OfflineQueueService` y el log de eventos `PipelineLogger` + `AnalyticsLogService`, además del enhancement de caché en `ProductRepository`. **Juan Felipe Ledesma** consume estos stores desde `BusinessQuestionsViewModel` e `InventoryViewModel`, y asegura que la caché de valoración de BQ se mantenga consistente con el store on-device vía la señal `.inventoryDidChange`.
+**Contribuciones del equipo Swift.** 
+* **Angel Peñaranda** implementó `RestockCycleStore` y los modelos de datos de expiración on-device (`ExpirationUrgency`, `ExpirationAction`, `ExpirationInsightsDashboard`). 
+* **Santiago Orduz** implementó la persistencia detrás de `OfflineQueueService` y el log de eventos `PipelineLogger` + `AnalyticsLogService`, además del enhancement de caché en `ProductRepository`. 
+* **Juan Felipe Ledesma** consume estos stores desde `BusinessQuestionsViewModel` e `InventoryViewModel`, y asegura que la caché de valoración de BQ se mantenga consistente con el store on-device vía la señal `.inventoryDidChange`.
 
 ---
 
@@ -429,7 +435,10 @@ La app Swift usa **Swift Structured Concurrency** (`async / await`, `Task`, `Tas
 
 Esta arquitectura satisface el requisito del Sprint 3 de implementar **al menos una estrategia de concurrencia por app móvil**: en la app Swift, cada agregación de BQ y cada emisión de evento de analytics corre fuera del main thread por construcción.
 
-**Contribuciones del equipo Swift.** **Juan Felipe Ledesma** implementó los analizadores concurrentes de BQ2 / BQ6 dentro de `BusinessQuestionsViewModel`, el refresh paralelo en el `onAppear` de la pantalla, y la integración desligada de `UsageTrackingService` en `InventoryViewModel.addProduct`. **Santiago Orduz** implementó `DataProcessingService` con sus agregaciones desligadas, y la emisión desligada de eventos de analytics desde los call sites de escaneo, navegación y entrada a BQ. **Angel Peñaranda** implementó `InventoryInsightsViewModel`, que corre los refreshes de BQ3 y BQ4 concurrentemente y se despacha en paralelo con el resto de los view-models de BQ al aparecer la pantalla y al hacer pull-to-refresh.
+**Contribuciones del equipo Swift.** 
+* **Juan Felipe Ledesma** implementó los analizadores concurrentes de BQ2 / BQ6 dentro de `BusinessQuestionsViewModel`, el refresh paralelo en el `onAppear` de la pantalla, y la integración desligada de `UsageTrackingService` en `InventoryViewModel.addProduct`. 
+* **Santiago Orduz** implementó `DataProcessingService` con sus agregaciones desligadas, y la emisión desligada de eventos de analytics desde los call sites de escaneo, navegación y entrada a BQ. 
+* **Angel Peñaranda** implementó `InventoryInsightsViewModel`, que corre los refreshes de BQ3 y BQ4 concurrentemente y se despacha en paralelo con el resto de los view-models de BQ al aparecer la pantalla y al hacer pull-to-refresh.
 
 ---
 
@@ -586,4 +595,7 @@ La app Swift implementa caché en múltiples niveles para evitar recomputar anal
 | `BQCacheService` (in-memory + persistente) | Invalidada en `.inventoryDidChange`; la capa persistente sobrevive reinicios para que el dashboard de BQ se renderice instantáneamente en cold launch |
 | Caché de `ProductRepository` | Refrescada en writes, cada hit/miss loggeado a través de `PipelineLogger` |
 
-**Contribuciones del equipo Swift.** **Juan Felipe Ledesma** implementó el `LRUCache` actor genérico in-memory y ató la invalidación de la caché de BQ a la señal `.inventoryDidChange` para que las tarjetas de BQ nunca muestren números que contradicen la lista de inventario. **Santiago Orduz** implementó el `BQCacheService` de dos capas y el enhancement de caché en `ProductRepository` junto con su pipeline logging. **Angel Peñaranda** consume estas cachés desde `InventoryInsightsViewModel`, que sirve BQ3 y BQ4 desde la capa in-memory primero y cae al store y los analizadores subyacentes solo cuando es necesario.
+**Contribuciones del equipo Swift.** 
+* **Juan Felipe Ledesma** implementó el `LRUCache` actor genérico in-memory y ató la invalidación de la caché de BQ a la señal `.inventoryDidChange` para que las tarjetas de BQ nunca muestren números que contradicen la lista de inventario. 
+* **Santiago Orduz** implementó el `BQCacheService` de dos capas y el enhancement de caché en `ProductRepository` junto con su pipeline logging. 
+* **Angel Peñaranda** consume estas cachés desde `InventoryInsightsViewModel`, que sirve BQ3 y BQ4 desde la capa in-memory primero y cae al store y los analizadores subyacentes solo cuando es necesario.
