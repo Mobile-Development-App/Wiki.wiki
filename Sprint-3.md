@@ -202,6 +202,8 @@ Both platforms adopt an **Offline-First** approach supplemented by a **persisten
 | **`ConnectivityService`** | Singleton wrapping `connectivity_plus`. Uses a broadcast `StreamController` so multiple listeners — the UI provider and the queue watcher — can subscribe without interference. Emits only on real state transitions to avoid duplicates. |
 | **`connectivityProvider`** | A `StreamProvider.autoDispose<bool>` that delivers current state synchronously before delegating to the stream. Auto-disposes when no widgets are active, eliminating subscription memory leaks. |
 | **`offlineQueueWatcherProvider`** | Listens for reconnection events and drains the queue automatically. Uses `ref.onDispose` to cancel its `StreamSubscription` safely when unmounted. |
+<img width="1545" height="688" alt="diagrama" src="https://github.com/user-attachments/assets/5a10683a-be25-46d1-88d1-dad2f8e260df" />
+
 
 ### Optimistic Updates
 
