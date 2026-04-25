@@ -27,13 +27,12 @@ Swift / iOS | Angel Peñaranda · Juan Felipe Ledesma · Santiago Orduz
 
 ## Table of Contents
 
-1. [[Delivered Features](https://claude.ai/chat/1bec8fd6-c557-4cfc-aa3e-470f121fa9a9#1-delivered-features)](#1-delivered-features)
-2. [[Business Questions (BQs)](https://claude.ai/chat/1bec8fd6-c557-4cfc-aa3e-470f121fa9a9#2-business-questions-bqs)](#2-business-questions-bqs)
-3. [[Eventual Connectivity Strategy](https://claude.ai/chat/1bec8fd6-c557-4cfc-aa3e-470f121fa9a9#3-eventual-connectivity-strategy)](#3-eventual-connectivity-strategy)
-4. [[Local Storage Strategy](https://claude.ai/chat/1bec8fd6-c557-4cfc-aa3e-470f121fa9a9#4-local-storage-strategy)](#4-local-storage-strategy)
-5. [[Multi-threading / Concurrency Strategy](https://claude.ai/chat/1bec8fd6-c557-4cfc-aa3e-470f121fa9a9#5-multi-threading--concurrency-strategy)](#5-multi-threading--concurrency-strategy)
-6. [[Cache Strategy](https://claude.ai/chat/1bec8fd6-c557-4cfc-aa3e-470f121fa9a9#6-cache-strategy)](#6-cache-strategy)
-
+1. [Delivered Features](#1-delivered-features)
+2. [Business Questions (BQs)](#2-business-questions-bqs)
+3. [Eventual Connectivity Strategy](#3-eventual-connectivity-strategy)
+4. [Local Storage Strategy](#4-local-storage-strategy)
+5. [Multi-threading / Concurrency Strategy](#5-multi-threading--concurrency-strategy)
+6. [Cache Strategy](#6-cache-strategy)
 ---
 
 # 1. Delivered Features
