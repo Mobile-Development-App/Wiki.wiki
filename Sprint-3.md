@@ -67,7 +67,7 @@ This section lists all functionalities shipped across Sprint 2 and Sprint 3, per
 | **Persistent Offline Queue** | A Hive-backed FIFO queue that survives app kills and drains in strict creation-before-update order on reconnection. |
 | **Two-Layer Cache (L1 + L2)** | In-memory LRU cache (L1) backed by Hive/SharedPreferences (L2) with per-resource TTLs and event-driven invalidation. |
 | **BQ Dashboard** | A dedicated screen displaying all Business Question cards, refreshed concurrently and computed on-device. |
-| **BQ Cache Service** | Persists Claude-computed BQ results with a 12-hour TTL, isolated under a dedicated key prefix. |
+| **BQ Cache Service** | Persists API-computed BQ results with a 12-hour TTL, isolated under a dedicated key prefix. |
 | **Pipeline Latency Logger** | `PipelineLogger` singleton measuring ingestion, storage, processing, and computation stage durations for BQ1. |
 | **Usage Tracking Service** | Tracks screen views, alert responses, barcode vs. manual entry events, and feature access frequency. |
 | **Contextual Insight Card — BQ14** | Home screen card ("Oportunidad de Margen") that flags products with profit margin below 10%, reducing manual correction frequency. |
@@ -290,7 +290,7 @@ Operations are sorted by `enqueuedAt` before execution, guaranteeing that a crea
 | Service | Key Pattern | Contents |
 |---------|-------------|----------|
 | `PersistenceService` | `inventaria_*` | Stores, employees, audit trail (≤ 1,000 events), seed flag |
-| `BQCacheService` | `inventaria_bq_cache_*` | Claude-computed BQ results with 12-hour TTL |
+| `BQCacheService` | `inventaria_bq_cache_*` | API-computed BQ results with 12-hour TTL |
 | `ApiService` | Single dedicated key | JWT authentication token |
 
 ### Persisted Data Summary
@@ -459,7 +459,7 @@ flowchart TD
     C -- HIT --> D([⬆️ Promote to L1])
     D --> Z
 
-    C -- MISS --> E([🌐 Call API / Claude])
+    C -- MISS --> E([🌐 Call API])
     E --> F([💾 Write to L1 + L2])
     F --> Z
 
@@ -495,7 +495,7 @@ Built with a `LinkedHashMap` from `dart:collection`. Marking an entry as "recent
 | Store | Contents |
 |-------|----------|
 | Hive `api_cache` | API responses (products, alerts, dashboard) — survives restarts |
-| SharedPreferences `inventaria_bq_cache_*` | Claude-computed BQ results — survives restarts |
+| SharedPreferences `inventaria_bq_cache_*` | API-computed BQ results — survives restarts |
 
 An L2 hit promotes the entry to L1 so subsequent accesses are served entirely from memory. A miss in both layers triggers an API call and writes the result to L1 and L2 simultaneously.
 
@@ -506,7 +506,7 @@ An L2 hit promotes the entry to L1 so subsequent accesses are served entirely fr
 | Products | 5 minutes | Frequently updated; short TTL keeps data fresh |
 | Alerts | 3 minutes | Time-sensitive; requires high freshness |
 | Dashboard | 10 minutes | Aggregated; changes less frequently |
-| BQ results | 12 hours | Computationally expensive via Claude API; recalculated sparingly |
+| BQ results | 12 hours | Computationally expensive via API; recalculated sparingly |
 
 ### Cache Invalidation
 
