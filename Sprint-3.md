@@ -422,6 +422,19 @@ The Swift app uses **Swift Structured Concurrency** (`async/await`, `Task`, `Tas
 ---
 
 ## 🟦 Flutter — Cache
+### Image Loading Flow (UI-Level Cache Behavior)
+
+The following diagram represents the flow of how product images are loaded and displayed in the mobile application, incorporating caching and fallback mechanisms.
+
+The process starts with a `Product` entity as input. The system first validates whether the product contains a valid image URL. If no URL is available, the UI immediately displays a category icon as a fallback, avoiding unnecessary network requests.
+
+If a valid URL exists, the application attempts to load the image using a cached network image mechanism. During the initial load, a loading indicator (spinner) is displayed to improve user experience.
+
+Once the loading process completes, two outcomes are possible: if the image is successfully retrieved, it is rendered on screen and stored locally for future reuse; if an error occurs (e.g., network failure or invalid URL), the system falls back to displaying the category icon instead.
+
+This flow ensures robustness, minimizes perceived latency through caching, and guarantees that the UI never displays broken or empty image states.
+<img width="1408" height="768" alt="product_cache" src="https://github.com/user-attachments/assets/66311ee6-c56c-4ae4-975e-d33b57ddbd0d" />
+
 
 ### Architecture Overview
 
