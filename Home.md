@@ -34,5 +34,8 @@
 | Micro-Sprint | Due Date |
 |---|---|
 | [[Sprint 3]] | April 25th, 5:00 AM |
-| [[Sprint 4]] | May 23rd, 5:00 AM |
 
+## Sprint 4
+| Micro-Sprint | Due Date |
+|---|---|
+| [[Sprint 4]] | May 23rd, 5:00 AM |
