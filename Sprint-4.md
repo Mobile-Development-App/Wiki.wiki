@@ -145,7 +145,9 @@ open InventarIA.xcodeproj
 </code></pre>
 <p>Build target: <strong>iPhone 17 simulator</strong> or a real device (free provisioning, bundle ID <code>com.juanfelipeinventaria.app</code>).</p>
 <h2>Distribution (Firebase App Distribution)</h2>
-<p>Installable build for graders: see separate instructions in the Sprint 4 delivery section. Invitation pattern: <code>isis3510-27-iOS-Sprint4</code>.</p></body></html><!--EndFragment-->
+<p>Installable build for graders: see separate instructions in the Sprint 4 delivery section. Invitation pattern: <code>isis3510-27-iOS-Sprint4</code>.</p>
+<hr>
+<p><a href="https://youtu.be/4V5hEJe37Ig"><img src="https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg" alt="Ethics Video – Sprint 4"></a></p></body></html><!--EndFragment-->
 </body>
 </html># Sprint 4 — InventarIA Wiki · Team 27
 
@@ -160,15 +162,15 @@ open InventarIA.xcodeproj
 
 ## Table of Contents
 
-1. [Value Proposition](#1-value-proposition)
-2. [Delivered Features](#2-delivered-features)
-3. [Business Questions (BQs)](#3-business-questions-bqs)
-4. [Eventual Connectivity Strategy](#4-eventual-connectivity-strategy)
-5. [Local Storage Strategy](#5-local-storage-strategy)
-6. [Multi-threading / Concurrency Strategy](#6-multi-threading--concurrency-strategy)
-7. [Cache Strategy](#7-cache-strategy)
-8. [Micro-optimization Strategy](#8-micro-optimization-strategy)
-9. [How to Run](#9-how-to-run)
+1. [[Value Proposition](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#1-value-proposition)](#1-value-proposition)
+2. [[Delivered Features](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#2-delivered-features)](#2-delivered-features)
+3. [[Business Questions (BQs)](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#3-business-questions-bqs)](#3-business-questions-bqs)
+4. [[Eventual Connectivity Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#4-eventual-connectivity-strategy)](#4-eventual-connectivity-strategy)
+5. [[Local Storage Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#5-local-storage-strategy)](#5-local-storage-strategy)
+6. [[Multi-threading / Concurrency Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#6-multi-threading--concurrency-strategy)](#6-multi-threading--concurrency-strategy)
+7. [[Cache Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#7-cache-strategy)](#7-cache-strategy)
+8. [[Micro-optimization Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#8-micro-optimization-strategy)](#8-micro-optimization-strategy)
+9. [[How to Run](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#9-how-to-run)](#9-how-to-run)
 
 ---
 
@@ -369,11 +371,9 @@ The prompt presents 6 predefined tags (e.g., "Bulk import", "Export to PDF", "Mu
 | **BQ10** | **How much money is lost to shrinkage, by category and by cause?** | **4** | **`WasteReportCard`** |
 | **BQ11** | **How many orders and how much committed value are there per supplier?** | **4** | **`SupplierPerformanceCard`** |
 
-
 ---
 
 # 4. Eventual Connectivity Strategy
-<img width="800" height="400" alt="connectiby" src="https://github.com/user-attachments/assets/d3c9f012-87cc-48e1-85dd-de4dd7adc18c" />
 
 Both platforms maintain the **Offline-First** strategy established in Sprint 3.
 
@@ -477,7 +477,6 @@ SwiftData handles structured relational data. The actor-based JSON stores for Sp
 ---
 
 # 6. Multi-threading / Concurrency Strategy
-<img width="1408" height="768" alt="Multi-threading" src="https://github.com/user-attachments/assets/6a89e0e2-7772-488a-9a35-09c92010d682" />
 
 ## 🟦 Flutter — Concurrency
 
@@ -530,9 +529,6 @@ SwiftData handles structured relational data. The actor-based JSON stores for Sp
 ---
 
 # 7. Cache Strategy
-<img width="901" height="418" alt="cache" src="https://github.com/user-attachments/assets/6a3ed9dc-7c5b-4b3e-b30c-d018d24ad423" />
-
-
 
 ## 🟦 Flutter — Cache
 
@@ -775,8 +771,10 @@ open InventarIA.xcodeproj
 
 Build target: **iPhone 17 simulator** or a real device (free provisioning, bundle ID `com.juanfelipeinventaria.app`).
 
+## Distribution (Firebase App Distribution)
 
+Installable build for graders: see separate instructions in the Sprint 4 delivery section. Invitation pattern: `isis3510-27-iOS-Sprint4`.
 
-
+---
 
 [![Ethics Video – Sprint 4](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/4V5hEJe37Ig)
