@@ -779,4 +779,4 @@ Build target: **iPhone 17 simulator** or a real device (free provisioning, bundl
 
 
 
-[![Ethics Video – Sprint 4(https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/4V5hEJe37Ig)
+[![Ethics Video – Sprint 4](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/4V5hEJe37Ig)
