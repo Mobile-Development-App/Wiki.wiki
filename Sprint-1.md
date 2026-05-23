@@ -428,5 +428,5 @@ Each team member presents and supports the section they were responsible for, fo
 
 
 
-[![Ethics Video – Sprint 1](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/jhsk2PdflPQ)
+[![Ethics Video – Sprint 1](https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/4V5hEJe37Ig)
 
