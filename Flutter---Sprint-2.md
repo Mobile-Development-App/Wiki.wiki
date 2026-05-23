@@ -2,18 +2,16 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Sprint 4 — InventarIA Wiki · Team 27</h1>
 <h2>Index</h2>
-<ol>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#1-value-proposition">Value Proposition</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#2-delivered-features">Delivered Features</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#3-business-questions-bqs">Business Questions (BQs)</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#4-eventual-connectivity-strategy">Eventual Connectivity Strategy</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#5-local-storage-strategy">Local Storage Strategy</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#6-multi-threading--concurrency-strategy">Multi-threading / Concurrency Strategy</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#7-cache-strategy">Cache Strategy</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#8-micro-optimization-strategy">Micro-optimization Strategy</a></li>
-<li><a href="https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#9-how-to-run">How to Run</a></li>
-</ol>
-<hr>
+ 
+1. [Value Proposition](#1-value-proposition)
+2. [Delivered Features](#2-delivered-features)
+3. [Business Questions (BQs)](#3-business-questions-bqs)
+4. [Eventual Connectivity Strategy](#4-eventual-connectivity-strategy)
+5. [Local Storage Strategy](#5-local-storage-strategy)
+6. [Multi-threading / Concurrency Strategy](#6-multi-threading--concurrency-strategy)
+7. [Cache Strategy](#7-cache-strategy)
+8. [Micro-optimization Strategy](#8-micro-optimization-strategy)
+9. [How to Run](#9-how-to-run)
 <h2>Team Members</h2>
 
 Platform | Members
