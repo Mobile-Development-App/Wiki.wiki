@@ -1,14 +1,6 @@
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Sprint 4 — InventarIA Wiki · Team 27</h1>
-<h2>Team Members</h2>
-
-Platform | Members
--- | --
-Flutter | Luis Alfredo Borbon Holguin · Daniel Felipe Torres Lopez · Brayan Estiven S<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Sprint 4 — InventarIA Wiki · Team 27</h1>
-<h2>Team Members</h2>
 
 Platform | Members
 -- | --
