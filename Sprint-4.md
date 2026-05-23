@@ -223,6 +223,8 @@ The prompt presents 6 predefined tags (e.g., "Bulk import", "Export to PDF", "Mu
 ---
 
 # 4. Eventual Connectivity Strategy
+<img width="589" height="289" alt="connectiby" src="https://github.com/user-attachments/assets/8a8c59c8-ec9f-4626-9cc8-2defddefb6ec" />
+
 
 Both platforms maintain the **Offline-First** strategy established in Sprint 3.
 
@@ -326,6 +328,8 @@ SwiftData handles structured relational data. The actor-based JSON stores for Sp
 ---
 
 # 6. Multi-threading / Concurrency Strategy
+<img width="1408" height="689" alt="Multi-threading" src="https://github.com/user-attachments/assets/f61a89ff-d90c-4686-9711-f92a1ec11755" />
+
 
 ## 🟦 Flutter — Concurrency
 
@@ -378,6 +382,8 @@ SwiftData handles structured relational data. The actor-based JSON stores for Sp
 ---
 
 # 7. Cache Strategy
+<img width="901" height="418" alt="cache" src="https://github.com/user-attachments/assets/a024cb07-23d3-4409-949b-9e063f377636" />
+
 
 ## 🟦 Flutter — Cache
 
