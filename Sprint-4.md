@@ -775,6 +775,8 @@ open InventarIA.xcodeproj
 
 Build target: **iPhone 17 simulator** or a real device (free provisioning, bundle ID `com.juanfelipeinventaria.app`).
 
-## Distribution (Firebase App Distribution)
 
-Installable build for graders: see separate instructions in the Sprint 4 delivery section. Invitation pattern: `isis3510-27-iOS-Sprint4`.
+
+
+
+[![Ethics Video – Sprint 4(https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg)](https://youtu.be/4V5hEJe37Ig)
