@@ -477,8 +477,7 @@ SwiftData handles structured relational data. The actor-based JSON stores for Sp
 ---
 
 # 6. Multi-threading / Concurrency Strategy
-
----
+<img width="1408" height="768" alt="Multi-threading" src="https://github.com/user-attachments/assets/6a89e0e2-7772-488a-9a35-09c92010d682" />
 
 ## 🟦 Flutter — Concurrency
 
