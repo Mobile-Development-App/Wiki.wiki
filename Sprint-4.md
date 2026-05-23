@@ -160,15 +160,15 @@ open InventarIA.xcodeproj
 
 ## Table of Contents
 
-1. [[Value Proposition](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#1-value-proposition)](#1-value-proposition)
-2. [[Delivered Features](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#2-delivered-features)](#2-delivered-features)
-3. [[Business Questions (BQs)](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#3-business-questions-bqs)](#3-business-questions-bqs)
-4. [[Eventual Connectivity Strategy](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#4-eventual-connectivity-strategy)](#4-eventual-connectivity-strategy)
-5. [[Local Storage Strategy](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#5-local-storage-strategy)](#5-local-storage-strategy)
-6. [[Multi-threading / Concurrency Strategy](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#6-multi-threading--concurrency-strategy)](#6-multi-threading--concurrency-strategy)
-7. [[Cache Strategy](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#7-cache-strategy)](#7-cache-strategy)
-8. [[Micro-optimization Strategy](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#8-micro-optimization-strategy)](#8-micro-optimization-strategy)
-9. [[How to Run](https://claude.ai/chat/ef34b546-6547-4c49-bb96-ffa5433a678b#9-how-to-run)](#9-how-to-run)
+1. [Value Proposition](#1-value-proposition)
+2. [Delivered Features](#2-delivered-features)
+3. [Business Questions (BQs)](#3-business-questions-bqs)
+4. [Eventual Connectivity Strategy](#4-eventual-connectivity-strategy)
+5. [Local Storage Strategy](#5-local-storage-strategy)
+6. [Multi-threading / Concurrency Strategy](#6-multi-threading--concurrency-strategy)
+7. [Cache Strategy](#7-cache-strategy)
+8. [Micro-optimization Strategy](#8-micro-optimization-strategy)
+9. [How to Run](#9-how-to-run)
 
 ---
 
@@ -369,9 +369,11 @@ The prompt presents 6 predefined tags (e.g., "Bulk import", "Export to PDF", "Mu
 | **BQ10** | **How much money is lost to shrinkage, by category and by cause?** | **4** | **`WasteReportCard`** |
 | **BQ11** | **How many orders and how much committed value are there per supplier?** | **4** | **`SupplierPerformanceCard`** |
 
+
 ---
 
 # 4. Eventual Connectivity Strategy
+<img width="589" height="289" alt="connectiby" src="https://github.com/user-attachments/assets/d3c9f012-87cc-48e1-85dd-de4dd7adc18c" />
 
 Both platforms maintain the **Offline-First** strategy established in Sprint 3.
 
@@ -529,8 +531,9 @@ SwiftData handles structured relational data. The actor-based JSON stores for Sp
 ---
 
 # 7. Cache Strategy
+<img width="901" height="418" alt="cache" src="https://github.com/user-attachments/assets/6a3ed9dc-7c5b-4b3e-b30c-d018d24ad423" />
 
----
+
 
 ## 🟦 Flutter — Cache
 
