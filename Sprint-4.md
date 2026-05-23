@@ -373,7 +373,7 @@ The prompt presents 6 predefined tags (e.g., "Bulk import", "Export to PDF", "Mu
 ---
 
 # 4. Eventual Connectivity Strategy
-<img width="589" height="289" alt="connectiby" src="https://github.com/user-attachments/assets/d3c9f012-87cc-48e1-85dd-de4dd7adc18c" />
+<img width="800" height="400" alt="connectiby" src="https://github.com/user-attachments/assets/d3c9f012-87cc-48e1-85dd-de4dd7adc18c" />
 
 Both platforms maintain the **Offline-First** strategy established in Sprint 3.
 
