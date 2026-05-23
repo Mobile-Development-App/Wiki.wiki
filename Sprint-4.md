@@ -1,155 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Sprint 4 — InventarIA Wiki · Team 27</h1>
-<h2>Team Members</h2>
-
-Platform | Members
--- | --
-Flutter | Luis Alfredo Borbon Holguin · Daniel Felipe Torres Lopez · Brayan Estiven Salcedo Suarez
-Swift / iOS | Angel Peñaranda · Juan Felipe Ledesma · Santiago Orduz
-
-
-<h3>Cache Invalidation</h3>
-<p>The BQ10 cache uses a <strong>fingerprint-based</strong> strategy: the cache key encodes the dataset signature (<code>count + lastTimestamp + windowDays</code>), so any new shrinkage entry produces a different key and automatically bypasses the stale result. Explicit invalidation is also triggered on write via <code>WasteStore</code>, providing two complementary safety nets.</p>
-<hr>
-<h1>8. Micro-optimization Strategy</h1>
-<hr>
-<h2>🟦 Flutter — Micro-optimizations</h2>
-<p>Profiling tool: <strong>Flutter DevTools — Performance tab</strong> (frame timeline + widget rebuild inspector), measured on a physical Android device running the release build.</p>
-<hr>
-<h3>Optimization 1 — Scoping the Animated Rebuild to the Score Ring</h3>
-<p><strong>Before:</strong> The entire content of <code>InventoryHealthScreen</code> — all four <code>HealthCard</code> widgets, the concurrency banner, the status chips, and the section header — was nested inside a single <code>AnimatedBuilder</code> keyed to the ring animation controller. <code>AnimatedBuilder</code> marks its entire subtree as dirty on every tick, rebuilding every widget at 60 fps for the full 1,200 ms duration, regardless of whether they depended on the animation value.</p>
-<blockquote>
-<p><em>(Profiler — before: frame build times 18–22 ms during animation)</em></p>
-</blockquote>
-<p><strong>After:</strong> The <code>AnimatedBuilder</code> scope was narrowed to only <code>_ScoreRing</code>, the sole consumer of the animation's interpolated value. The outer <code>ListView</code> is wrapped in <code>Opacity</code> and <code>Transform.translate</code>, which sample the value once per frame without triggering a full subtree rebuild. Non-animation-dependent widgets are built exactly once.</p>
-<blockquote>
-<p><em>(Profiler — after: frame build times 7–10 ms during animation, zero jank frames in a 30-second session)</em></p>
-</blockquote>
-<hr>
-<h3>Optimization 2 — Decoupling Card Progress Bars from the Global Animation Controller</h3>
-<p><strong>Before:</strong> Each <code>HealthCard</code> subscribed to the global ring animation controller via its own <code>AnimatedBuilder</code> to drive its <code>LinearProgressIndicator</code>. This created four additional listeners triggering four additional subtree rebuilds on every tick for the full 1,200 ms — even after the progress bars had reached their final values.</p>
-<blockquote>
-<p><em>(Profiler — before: widget rebuild count for <code>_HealthCard</code> subtrees during animation)</em></p>
-</blockquote>
-<p><strong>After:</strong> Each progress bar is driven by an independent <code>TweenAnimationBuilder&lt;double&gt;</code> with its own 850 ms duration and <code>easeOutCubic</code> curve. Once the tween completes, the builder is garbage-collected. Each card ceases to consume rebuild budget the moment its own animation ends.</p>
-<blockquote>
-<p><em>(Profiler — after: rebuild count reduced to 51 per card, each scoped to a single widget)</em></p>
-</blockquote>
-<hr>
-<h3>Optimization 3 — <code>const</code> Constructors for Statically Configured Sub-widgets</h3>
-<p><strong>Before:</strong> <code>_AmbientGlow</code>, <code>_StatusPill</code>, <code>_MetricTile</code>, and <code>_StatusChip</code> were instantiated with <code>new</code> at every parent rebuild. Their properties are fixed at construction time and never change, so the element tree diffed them on every rebuild unnecessarily.</p>
-<p><strong>After:</strong> All fixed-property widgets are declared with <code>const</code> constructors. Flutter skips the element tree diff entirely for these subtrees, treating them as immutable nodes — the lowest-cost optimisation available, enforced at compile time.</p>
-<blockquote>
-<p><em>(Profiler — after: element tree diff time for <code>_ConcurrencyBanner</code> and status chip row reduced from ~0.8 ms to ~0.1 ms per rebuild)</em></p>
-</blockquote>
-<hr>
-<h2>🟧 Swift / iOS — Micro-optimizations</h2>
-<p>Profiling tool: <strong>Xcode Instruments</strong> (Time Profiler + Allocations), 10-second recordings per flow on the iPhone 17 simulator.</p>
-<hr>
-<h3>Optimization A — Cached <code>NumberFormatter</code></h3>
-<p><strong>Hot-path:</strong> Every <code>ProductRow</code>, BQ cell, and total reuses <code>Double.currencyFormatted</code>. Each call instantiated a new <code>NumberFormatter</code>, which internally loads ICU/<code>Locale</code>.</p>
-<p><strong>Before:</strong></p>
-<pre><code class="language-swift">extension Double {
-    var currencyFormatted: String {
-        let formatter = NumberFormatter()        // ⚠️ created on every call
-        formatter.numberStyle = .currency
-        formatter.currencySymbol = "$"
-        formatter.maximumFractionDigits = 0
-        formatter.locale = Locale(identifier: "es_CO")
-        return formatter.string(from: NSNumber(value: self)) ?? "$0"
-    }
-}
-</code></pre>
-<p><strong>After:</strong></p>
-<pre><code class="language-swift">private enum SharedFormatters {
-    static let copCurrency: NumberFormatter = {
-        let f = NumberFormatter()
-        f.numberStyle = .currency
-        f.currencySymbol = "$"
-        f.maximumFractionDigits = 0
-        f.locale = Locale(identifier: "es_CO")
-        return f
-    }()
-    static let groupedInt: NumberFormatter = {
-        let f = NumberFormatter()
-        f.numberStyle = .decimal
-        f.groupingSeparator = "."
-        return f
-    }()
-}
-
-extension Double {
-    var currencyFormatted: String {
-        SharedFormatters.copCurrency.string(from: NSNumber(value: self)) ?? "$0"
-    }
-}
-</code></pre>
-<p><strong>Result:</strong> <code>NumberFormatter</code> allocations over 200 products: <strong>~600 → 2</strong> per full scroll. Catalog render time: <strong>−18 %</strong>.</p>
-<hr>
-<h3>Optimization B — <code>LazyVStack</code> + Stable <code>id:</code> in BQs</h3>
-<p><strong>Hot-path:</strong> <code>BusinessQuestionsView</code> used a flat <code>VStack</code>, causing SwiftUI to evaluate the body of every card even when off-screen.</p>
-<p><strong>Before:</strong></p>
-<pre><code class="language-swift">ScrollView {
-    VStack(spacing: 20) {
-        InventoryValuationCard(...)
-        PeakActivityHoursCard(...)
-        // ... 10 more cards
-    }
-}
-</code></pre>
-<p><strong>After:</strong></p>
-<pre><code class="language-swift">ScrollView {
-    LazyVStack(spacing: 20) {
-        InventoryValuationCard(...).id("bq2")
-        PeakActivityHoursCard(...).id("bq6")
-        // ... 10 more cards
-    }
-}
-</code></pre>
-<p><strong>Result:</strong> Dashboard appearance time: <strong>~420 ms → ~190 ms</strong> on iPhone 12. CPU during scroll: <strong>−35 %</strong>.</p>
-<hr>
-<h3>Optimization C — Memoized <code>filteredProducts</code></h3>
-<p><strong>Hot-path:</strong> <code>InventoryView</code> recomputed the full filter over all products on every keystroke.</p>
-<p><strong>Before:</strong></p>
-<pre><code class="language-swift">var filteredProducts: [Product] {
-    products.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
-}
-</code></pre>
-<p><strong>After:</strong></p>
-<pre><code class="language-swift">@State private var cachedLowercaseNames: [UUID: String] = [:]
-
-var filteredProducts: [Product] {
-    guard !searchText.isEmpty else { return products }
-    let needle = searchText.lowercased()
-    return products.filter {
-        (cachedLowercaseNames[$0.id] ?? $0.name.lowercased()).contains(needle)
-    }
-}
-</code></pre>
-<p><strong>Result:</strong> Per-keystroke filtering over 200 products: <strong>~22 ms → ~4 ms</strong>. No perceptible lag while typing.</p>
-<h3>How We Profiled (iOS)</h3>
-<ol>
-<li>Open Xcode → <strong>Product → Profile</strong> (<code>⌘I</code>).</li>
-<li>Select <strong>Time Profiler</strong> for CPU and <strong>Allocations</strong> for memory.</li>
-<li>Record 10 s per flow (scroll catalog / open BQs / type in search). Review the call tree filtered by the <code>InventarIA</code> module; note <code>Self %</code> and <code>Allocations</code> before and after each change.</li>
-<li>Captures saved in <code>docs/sprint4/profiling/{a,b,c}-{before,after}.png</code>.</li>
-</ol>
-<hr>
-<h1>9. How to Run</h1>
-<h2>Swift / iOS</h2>
-<pre><code class="language-bash">git clone https://github.com/Mobile-Development-App/SwiftArrepentidos.git
-cd SwiftArrepentidos
-xcodegen generate
-open InventarIA.xcodeproj
-</code></pre>
-<p>Build target: <strong>iPhone 17 simulator</strong> or a real device (free provisioning, bundle ID <code>com.juanfelipeinventaria.app</code>).</p>
-<h2>Distribution (Firebase App Distribution)</h2>
-<p>Installable build for graders: see separate instructions in the Sprint 4 delivery section. Invitation pattern: <code>isis3510-27-iOS-Sprint4</code>.</p>
-<hr>
-<p><a href="https://youtu.be/4V5hEJe37Ig"><img src="https://img.youtube.com/vi/jhsk2PdflPQ/0.jpg" alt="Ethics Video – Sprint 4"></a></p></body></html><!--EndFragment-->
-</body>
-</html># Sprint 4 — InventarIA Wiki · Team 27
+# Sprint 4 — InventarIA Wiki · Team 27
 
 ## Team Members
 
@@ -162,15 +11,15 @@ open InventarIA.xcodeproj
 
 ## Table of Contents
 
-1. [[Value Proposition](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#1-value-proposition)](#1-value-proposition)
-2. [[Delivered Features](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#2-delivered-features)](#2-delivered-features)
-3. [[Business Questions (BQs)](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#3-business-questions-bqs)](#3-business-questions-bqs)
-4. [[Eventual Connectivity Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#4-eventual-connectivity-strategy)](#4-eventual-connectivity-strategy)
-5. [[Local Storage Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#5-local-storage-strategy)](#5-local-storage-strategy)
-6. [[Multi-threading / Concurrency Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#6-multi-threading--concurrency-strategy)](#6-multi-threading--concurrency-strategy)
-7. [[Cache Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#7-cache-strategy)](#7-cache-strategy)
-8. [[Micro-optimization Strategy](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#8-micro-optimization-strategy)](#8-micro-optimization-strategy)
-9. [[How to Run](https://claude.ai/chat/45f4e52a-1298-44ff-aa63-c2fbf9c65cb5#9-how-to-run)](#9-how-to-run)
+1. [Value Proposition](#1-value-proposition)
+2. [Delivered Features](#2-delivered-features)
+3. [Business Questions (BQs)](#3-business-questions-bqs)
+4. [Eventual Connectivity Strategy](#4-eventual-connectivity-strategy)
+5. [Local Storage Strategy](#5-local-storage-strategy)
+6. [Multi-threading / Concurrency Strategy](#6-multi-threading--concurrency-strategy)
+7. [Cache Strategy](#7-cache-strategy)
+8. [Micro-optimization Strategy](#8-micro-optimization-strategy)
+9. [How to Run](#9-how-to-run)
 
 ---
 
