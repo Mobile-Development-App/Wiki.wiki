@@ -448,46 +448,154 @@ The BQ10 cache uses a **fingerprint-based** strategy: the cache key encodes the 
 
 ---
 
+
 ## 🟦 Flutter — Micro-optimizations
-
-Profiling tool: **Flutter DevTools — Performance tab** (frame timeline + widget rebuild inspector), measured on a physical Android device running the release build.
-
----
-
-### Optimization 1 — Scoping the Animated Rebuild to the Score Ring
-
-**Before:** The entire content of `InventoryHealthScreen` — all four `HealthCard` widgets, the concurrency banner, the status chips, and the section header — was nested inside a single `AnimatedBuilder` keyed to the ring animation controller. `AnimatedBuilder` marks its entire subtree as dirty on every tick, rebuilding every widget at 60 fps for the full 1,200 ms duration, regardless of whether they depended on the animation value.
-
-> *(Profiler — before: frame build times 18–22 ms during animation)*
-
-**After:** The `AnimatedBuilder` scope was narrowed to only `_ScoreRing`, the sole consumer of the animation's interpolated value. The outer `ListView` is wrapped in `Opacity` and `Transform.translate`, which sample the value once per frame without triggering a full subtree rebuild. Non-animation-dependent widgets are built exactly once.
-
-> *(Profiler — after: frame build times 7–10 ms during animation, zero jank frames in a 30-second session)*
+Profiling tool: **Flutter DevTools — Performance tab** (frame timeline + widget rebuild inspector) and **Instruments — Allocations / Time Profiler**, measured on a physical device running the release build.
 
 ---
 
-### Optimization 2 — Decoupling Card Progress Bars from the Global Animation Controller
+### Optimization 1 — `filterCounts`: O(4n) → O(n) single-pass aggregation
 
-**Before:** Each `HealthCard` subscribed to the global ring animation controller via its own `AnimatedBuilder` to drive its `LinearProgressIndicator`. This created four additional listeners triggering four additional subtree rebuilds on every tick for the full 1,200 ms — even after the progress bars had reached their final values.
+**Before:** The `filterCounts` getter in `InventoryState` (`lib/providers/inventory_provider.dart`) computed each filter badge count with a separate `.where(...).length` call — four independent full iterations over the product list. This getter is called on every rebuild of `ProductsScreen`, which occurs whenever the user types in the search bar, switches filters, or Riverpod propagates an inventory update.
 
-> *(Profiler — before: widget rebuild count for `_HealthCard` subtrees during animation)*
+```dart
+// ❌ BEFORE — 4 separate O(n) passes
+Map<StockFilter, int> get filterCounts => {
+  StockFilter.all:        products.length,
+  StockFilter.inStock:    products.where((p) => p.stockStatus == StockStatus.inStock).length,
+  StockFilter.lowStock:   products.where((p) => p.stockStatus == StockStatus.lowStock).length,
+  StockFilter.outOfStock: products.where((p) => p.stockStatus == StockStatus.outOfStock).length,
+  StockFilter.recentScans: 0,
+};
+```
 
-**After:** Each progress bar is driven by an independent `TweenAnimationBuilder<double>` with its own 850 ms duration and `easeOutCubic` curve. Once the tween completes, the builder is garbage-collected. Each card ceases to consume rebuild budget the moment its own animation ends.
+> *(Profiler — before: [insert screenshot])*
 
-> *(Profiler — after: rebuild count reduced to 51 per card, each scoped to a single widget)*
+**After:** Replaced with a single `for` loop using a `switch` on `stockStatus`. All three counters are accumulated in one pass, reducing the asymptotic cost from O(4n) to O(n).
+
+```dart
+// ✅ AFTER — 1 pass, O(n)
+Map<StockFilter, int> get filterCounts {
+  int inStock = 0, lowStock = 0, outOfStock = 0;
+  for (final p in products) {
+    switch (p.stockStatus) {
+      case StockStatus.inStock:    inStock++;    break;
+      case StockStatus.lowStock:   lowStock++;   break;
+      case StockStatus.outOfStock: outOfStock++; break;
+    }
+  }
+  return {
+    StockFilter.all:        products.length,
+    StockFilter.inStock:    inStock,
+    StockFilter.lowStock:   lowStock,
+    StockFilter.outOfStock: outOfStock,
+    StockFilter.recentScans: 0,
+  };
+}
+```
+
+> *(Profiler — after: [insert screenshot])*
 
 ---
 
-### Optimization 3 — `const` Constructors for Statically Configured Sub-widgets
+### Optimization 2 — `RepaintBoundary` isolation per product card
 
-**Before:** `_AmbientGlow`, `_StatusPill`, `_MetricTile`, and `_StatusChip` were instantiated with `new` at every parent rebuild. Their properties are fixed at construction time and never change, so the element tree diffed them on every rebuild unnecessarily.
+**Before:** The `ListView.builder` in `ProductsScreen` (`lib/screens/products/products_screen.dart`) rendered each `ProductCardRestockDaysV2` directly inside a `Padding`, with no repaint isolation. When Riverpod notified any change in `inventoryProvider` — even a single product quantity update — Flutter marked the entire `ListView` subtree as dirty and repainted every visible card, regardless of whether their underlying data had changed.
 
-**After:** All fixed-property widgets are declared with `const` constructors. Flutter skips the element tree diff entirely for these subtrees, treating them as immutable nodes — the lowest-cost optimisation available, enforced at compile time.
+```dart
+// ❌ BEFORE — all cards repaint on any state change
+ListView.builder(
+  padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+  itemCount: products.length,
+  itemBuilder: (_, i) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: ProductCardRestockDaysV2(
+      product: products[i],
+      onTap: () => _showDetail(context, products[i]),
+    ),
+  ),
+),
+```
 
-> *(Profiler — after: element tree diff time for `_ConcurrencyBanner` and status chip row reduced from ~0.8 ms to ~0.1 ms per rebuild)*
+> *(Profiler — before: [insert screenshot showing repaint rainbow across all cards])*
+
+**After:** Each list item is wrapped in `RepaintBoundary`. Flutter creates an independent compositor layer per card; a state change that affects only one card triggers a repaint on exactly that layer. All other cards are served from the texture cache.
+
+```dart
+// ✅ AFTER — each card has its own compositor layer
+ListView.builder(
+  padding: const EdgeInsets.fromLTRB(16, 4, 16, 100),
+  itemCount: products.length,
+  itemBuilder: (_, i) => RepaintBoundary(
+    child: Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: ProductCardRestockDaysV2(
+        product: products[i],
+        onTap: () => _showDetail(context, products[i]),
+      ),
+    ),
+  ),
+),
+```
+
+> *(Profiler — after: [insert screenshot showing only 1 layer repainting per update])*
 
 ---
 
+### Optimization 3 — `static final` caching of `TextStyle` objects in `ProductCardRestockDaysV2`
+
+**Before:** `ProductCardRestockDaysV2` (`lib/widgets/product_card_restock_days_v2.dart`) called `AppTypography.bodyMedium.copyWith(...)` and `AppTypography.caption.copyWith(...)` inside `build()`. `copyWith()` allocates a new `TextStyle` object on every invocation. With 20 cards visible and the list rebuilding at 60 fps during scroll, this produced hundreds of short-lived `TextStyle` allocations per second, increasing GC pressure.
+
+```dart
+// ❌ BEFORE — new TextStyle allocated on every build()
+Text(
+  product.name,
+  style: AppTypography.bodyMedium.copyWith(
+    fontWeight: FontWeight.w600,
+    color: isDark ? AppColors.darkTextPrimary : AppColors.textPrimary,
+  ),
+),
+Text(
+  product.sku,
+  style: AppTypography.caption.copyWith(
+    color: AppColors.textSecondary,
+  ),
+),
+```
+
+> *(Profiler — Instruments Allocations before: [insert screenshot showing TextStyle allocation rate])*
+
+**After:** The styles are promoted to `static final` fields on the widget class. They are constructed once at class initialization and reused across all instances and all rebuilds. The `build()` method now selects between pre-built references rather than constructing objects at runtime.
+
+```dart
+// ✅ AFTER — styles built once, reused forever
+class ProductCardRestockDaysV2 extends ConsumerWidget {
+  // ...
+
+  static final TextStyle _nameStyleLight = AppTypography.bodyMedium.copyWith(
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+  static final TextStyle _nameStyleDark = AppTypography.bodyMedium.copyWith(
+    fontWeight: FontWeight.w600,
+    color: AppColors.darkTextPrimary,
+  );
+  static final TextStyle _skuStyle = AppTypography.caption.copyWith(
+    color: AppColors.textSecondary,
+  );
+
+  // Inside build():
+  Text(
+    product.name,
+    style: isDark ? _nameStyleDark : _nameStyleLight,
+  ),
+  Text(
+    product.sku,
+    style: _skuStyle,
+  ),
+```
+
+> *(Profiler — Instruments Allocations after: [insert screenshot showing flat TextStyle allocation])*
 ## 🟧 Swift / iOS — Micro-optimizations
 
 Profiling tool: **Xcode Instruments** (Time Profiler + Allocations), 10-second recordings per flow on the iPhone 17 simulator.
