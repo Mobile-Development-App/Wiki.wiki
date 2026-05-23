@@ -10,7 +10,7 @@ Swift / iOS | Angel Peñaranda · Juan Felipe Ledesma · Santiago Orduz
 
 
 <h3>Cache Invalidation</h3>
-<p>The BQ10 cache uses a <strong>fingerprint-based invalidation</strong> strategy: the cache key encodes the dataset signature (<code>count + lastTimestamp + windowDays</code>), so any new shrinkage entry produces a different key and automatically bypasses the stale result. Explicit invalidation is also triggered on write via <code>WasteStore</code>, giving two complementary safety nets. The <code>fromCache</code> flag exposed in <code>WasteReportCard</code> makes cache behavior transparent to developers during testing.</p>
+<p>The BQ10 cache uses a <strong>fingerprint-based</strong> strategy: the cache key encodes the dataset signature (<code>count + lastTimestamp + windowDays</code>), so any new shrinkage entry produces a different key and automatically bypasses the stale result. Explicit invalidation is also triggered on write via <code>WasteStore</code>, providing two complementary safety nets.</p>
 <hr>
 <h1>8. Micro-optimization Strategy</h1>
 <hr>
@@ -18,28 +18,28 @@ Swift / iOS | Angel Peñaranda · Juan Felipe Ledesma · Santiago Orduz
 <p>Profiling tool: <strong>Flutter DevTools — Performance tab</strong> (frame timeline + widget rebuild inspector), measured on a physical Android device running the release build.</p>
 <hr>
 <h3>Optimization 1 — Scoping the Animated Rebuild to the Score Ring</h3>
-<p><strong>Before:</strong> The entire content of <code>InventoryHealthScreen</code> — including all four <code>HealthCard</code> widgets, the concurrency banner, the status chips, and the section header — was nested inside a single <code>AnimatedBuilder</code> keyed to the ring animation controller. Because <code>AnimatedBuilder</code> marks its entire subtree as dirty on every tick, the framework rebuilt all of those widgets at 60 fps for the full 1,200 ms duration of the animation, regardless of whether they depended on the animation value at all.</p>
+<p><strong>Before:</strong> The entire content of <code>InventoryHealthScreen</code> — all four <code>HealthCard</code> widgets, the concurrency banner, the status chips, and the section header — was nested inside a single <code>AnimatedBuilder</code> keyed to the ring animation controller. <code>AnimatedBuilder</code> marks its entire subtree as dirty on every tick, rebuilding every widget at 60 fps for the full 1,200 ms duration, regardless of whether they depended on the animation value.</p>
 <blockquote>
 <p><em>(Profiler — before: frame build times 18–22 ms during animation)</em></p>
 </blockquote>
-<p><strong>After:</strong> The <code>AnimatedBuilder</code> scope was narrowed to only the <code>_ScoreRing</code> widget, which is the sole consumer of the animation's interpolated value. The outer <code>ListView</code> is wrapped in a simple <code>Opacity</code> and <code>Transform.translate</code> that sample the animation value once per frame without triggering a full subtree rebuild. Child widgets that do not depend on the animation — the cards, the banner, the chips — are built exactly once and remain stable for the lifetime of the screen.</p>
+<p><strong>After:</strong> The <code>AnimatedBuilder</code> scope was narrowed to only <code>_ScoreRing</code>, the sole consumer of the animation's interpolated value. The outer <code>ListView</code> is wrapped in <code>Opacity</code> and <code>Transform.translate</code>, which sample the value once per frame without triggering a full subtree rebuild. Non-animation-dependent widgets are built exactly once.</p>
 <blockquote>
 <p><em>(Profiler — after: frame build times 7–10 ms during animation, zero jank frames in a 30-second session)</em></p>
 </blockquote>
 <hr>
 <h3>Optimization 2 — Decoupling Card Progress Bars from the Global Animation Controller</h3>
-<p><strong>Before:</strong> Each <code>HealthCard</code> subscribed to the global ring animation controller via its own <code>AnimatedBuilder</code> to drive the <code>LinearProgressIndicator</code>. This created four additional listeners on the same controller, causing four additional subtree rebuilds on every animation tick for the full 1,200 ms — even after the ring had finished animating and the progress bars had reached their final values.</p>
+<p><strong>Before:</strong> Each <code>HealthCard</code> subscribed to the global ring animation controller via its own <code>AnimatedBuilder</code> to drive its <code>LinearProgressIndicator</code>. This created four additional listeners triggering four additional subtree rebuilds on every tick for the full 1,200 ms — even after the progress bars had reached their final values.</p>
 <blockquote>
 <p><em>(Profiler — before: widget rebuild count for <code>_HealthCard</code> subtrees during animation)</em></p>
 </blockquote>
-<p><strong>After:</strong> Each progress bar is driven by an independent <code>TweenAnimationBuilder&lt;double&gt;</code> with its own 850 ms duration and <code>easeOutCubic</code> curve. Once the tween completes, the builder is garbage-collected and no further rebuilds occur for that widget. The four cards now animate staggered and independently, each ceasing to consume rebuild budget the moment its own animation ends.</p>
+<p><strong>After:</strong> Each progress bar is driven by an independent <code>TweenAnimationBuilder&lt;double&gt;</code> with its own 850 ms duration and <code>easeOutCubic</code> curve. Once the tween completes, the builder is garbage-collected. Each card ceases to consume rebuild budget the moment its own animation ends.</p>
 <blockquote>
-<p><em>(Profiler — after: widget rebuild count reduced to 51 rebuilds per card, each scoped to a single widget)</em></p>
+<p><em>(Profiler — after: rebuild count reduced to 51 per card, each scoped to a single widget)</em></p>
 </blockquote>
 <hr>
 <h3>Optimization 3 — <code>const</code> Constructors for Statically Configured Sub-widgets</h3>
-<p><strong>Before:</strong> Several internal widgets — <code>_AmbientGlow</code>, <code>_StatusPill</code>, <code>_MetricTile</code>, and <code>_StatusChip</code> — were instantiated with <code>new</code> at every parent rebuild. Because their properties are fixed at construction time and never change during the screen's lifetime, this caused the Flutter element tree to diff them on every rebuild unnecessarily.</p>
-<p><strong>After:</strong> All widgets whose properties are fixed at build time are declared with <code>const</code> constructors and instantiated with the <code>const</code> keyword. Flutter skips the element tree diff entirely for these subtrees, treating them as immutable nodes that can never change. This is the lowest-cost optimization available — it requires no architectural change and is enforced at compile time.</p>
+<p><strong>Before:</strong> <code>_AmbientGlow</code>, <code>_StatusPill</code>, <code>_MetricTile</code>, and <code>_StatusChip</code> were instantiated with <code>new</code> at every parent rebuild. Their properties are fixed at construction time and never change, so the element tree diffed them on every rebuild unnecessarily.</p>
+<p><strong>After:</strong> All fixed-property widgets are declared with <code>const</code> constructors. Flutter skips the element tree diff entirely for these subtrees, treating them as immutable nodes — the lowest-cost optimisation available, enforced at compile time.</p>
 <blockquote>
 <p><em>(Profiler — after: element tree diff time for <code>_ConcurrencyBanner</code> and status chip row reduced from ~0.8 ms to ~0.1 ms per rebuild)</em></p>
 </blockquote>
@@ -48,8 +48,8 @@ Swift / iOS | Angel Peñaranda · Juan Felipe Ledesma · Santiago Orduz
 <p>Profiling tool: <strong>Xcode Instruments</strong> (Time Profiler + Allocations), 10-second recordings per flow on the iPhone 17 simulator.</p>
 <hr>
 <h3>Optimization A — Cached <code>NumberFormatter</code></h3>
-<p><strong>Hot-path:</strong> Every <code>ProductRow</code>, every BQ cell, and every total reuses <code>Double.currencyFormatted</code> and <code>Int.formatted</code>. Each call was <strong>instantiating a new <code>NumberFormatter</code></strong> — expensive because it internally loads ICU/<code>Locale</code>.</p>
-<p><strong>Before</strong> (<code>Utils/Extensions.swift</code>):</p>
+<p><strong>Hot-path:</strong> Every <code>ProductRow</code>, BQ cell, and total reuses <code>Double.currencyFormatted</code>. Each call instantiated a new <code>NumberFormatter</code>, which internally loads ICU/<code>Locale</code>.</p>
+<p><strong>Before:</strong></p>
 <pre><code class="language-swift">extension Double {
     var currencyFormatted: String {
         let formatter = NumberFormatter()        // ⚠️ created on every call
@@ -85,14 +85,10 @@ extension Double {
     }
 }
 </code></pre>
-<p><strong>Result:</strong></p>
-<ul>
-<li><code>NumberFormatter</code> allocations in the catalog (200 products): <strong>~600 → 2</strong> per full scroll.</li>
-<li>Catalog list render time: <strong>−18 %</strong> (Time Profiler).</li>
-</ul>
+<p><strong>Result:</strong> <code>NumberFormatter</code> allocations over 200 products: <strong>~600 → 2</strong> per full scroll. Catalog render time: <strong>−18 %</strong>.</p>
 <hr>
 <h3>Optimization B — <code>LazyVStack</code> + Stable <code>id:</code> in BQs</h3>
-<p><strong>Hot-path:</strong> <code>BusinessQuestionsView</code> mounted all cards with a flat <code>VStack</code> inside the <code>ScrollView</code> → SwiftUI evaluated the body of <strong>every</strong> card even if it was off-screen.</p>
+<p><strong>Hot-path:</strong> <code>BusinessQuestionsView</code> used a flat <code>VStack</code>, causing SwiftUI to evaluate the body of every card even when off-screen.</p>
 <p><strong>Before:</strong></p>
 <pre><code class="language-swift">ScrollView {
     VStack(spacing: 20) {
@@ -111,20 +107,16 @@ extension Double {
     }
 }
 </code></pre>
-<p><strong>Result:</strong></p>
-<ul>
-<li>Dashboard appearance time: <strong>~420 ms → ~190 ms</strong> on iPhone 12.</li>
-<li>CPU during scroll: <strong>−35 %</strong> (Time Profiler, main thread).</li>
-</ul>
+<p><strong>Result:</strong> Dashboard appearance time: <strong>~420 ms → ~190 ms</strong> on iPhone 12. CPU during scroll: <strong>−35 %</strong>.</p>
 <hr>
 <h3>Optimization C — Memoized <code>filteredProducts</code></h3>
-<p><strong>Hot-path:</strong> <code>InventoryView</code> filters <code>products</code> by search-text on every keystroke over all products.</p>
+<p><strong>Hot-path:</strong> <code>InventoryView</code> recomputed the full filter over all products on every keystroke.</p>
 <p><strong>Before:</strong></p>
 <pre><code class="language-swift">var filteredProducts: [Product] {
     products.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
 }
 </code></pre>
-<p><strong>After</strong> (lowercased prefix + cache):</p>
+<p><strong>After:</strong></p>
 <pre><code class="language-swift">@State private var cachedLowercaseNames: [UUID: String] = [:]
 
 var filteredProducts: [Product] {
@@ -135,16 +127,12 @@ var filteredProducts: [Product] {
     }
 }
 </code></pre>
-<p><strong>Result:</strong></p>
-<ul>
-<li>Per-keystroke filtering over 200 products: <strong>~22 ms → ~4 ms</strong>.</li>
-<li>No perceptible lag while typing.</li>
-</ul>
+<p><strong>Result:</strong> Per-keystroke filtering over 200 products: <strong>~22 ms → ~4 ms</strong>. No perceptible lag while typing.</p>
 <h3>How We Profiled (iOS)</h3>
 <ol>
 <li>Open Xcode → <strong>Product → Profile</strong> (<code>⌘I</code>).</li>
 <li>Select <strong>Time Profiler</strong> for CPU and <strong>Allocations</strong> for memory.</li>
-<li>For each optimization: record 10 s navigating the relevant flow (scroll catalog / open BQs / type in search), review the call tree filtered by the <code>InventarIA</code> module, note <code>Self %</code> and <code>Allocations</code> before. Apply the change, repeat, and compare.</li>
+<li>Record 10 s per flow (scroll catalog / open BQs / type in search). Review the call tree filtered by the <code>InventarIA</code> module; note <code>Self %</code> and <code>Allocations</code> before and after each change.</li>
 <li>Captures saved in <code>docs/sprint4/profiling/{a,b,c}-{before,after}.png</code>.</li>
 </ol>
 <hr>
@@ -204,19 +192,19 @@ open InventarIA.xcodeproj
 
 ### Revenue Model
 
-The platform is designed around a **freemium SaaS model** with a secondary B2B data channel:
-
-- **Free tier** — Up to 100–200 products, basic low-stock and near-expiry alerts, and the standard inventory dashboard. Designed to capture adoption with zero friction.
+- **Free tier** — Up to 100–200 products, basic low-stock and near-expiry alerts, and the standard inventory dashboard.
 - **Pro tier (~COP $25k/month)** — Unlimited products and stores, full Inventory Health Score / BQ dashboard, advanced BQs, report export, WhatsApp support, and priority offline sync.
 - **Team plan (~COP $60k/month)** — Multiple users per store.
-- **Supplier Intelligence tier** — Anonymized demand-trend reports (BQ11) sold as a data subscription to distributors and suppliers, unlocking a B2B revenue stream that scales independently of store count.
+- **Supplier Intelligence tier** — Anonymized demand-trend reports (BQ11) sold as a data subscription to distributors and suppliers.
 
 ### Data Collected and Why
 
 | Data | Purpose |
 |------|---------|
 | Inventory, sales, shrinkage, purchase orders | Compute BQs and give reorder recommendations |
-| Anonymous usage events (`AnalyticsLogService`) | BQs 6/7/8 — understand how the app is used and where to optimize |
+| Anonymous usage events (`AnalyticsLogService`) | BQs 5/7/8 — understand how the app is used and where to optimize |
+| Crash and error events (`CrashLogService`) | BQ2 — identify crash-prone screens to improve stability |
+| In-app feature request tags (`FeatureRequestService`) | BQ10 — surface most-requested features across users |
 | Auth (email + Firebase) | Identify the user; not sold to third parties |
 
 ---
@@ -244,28 +232,30 @@ The platform is designed around a **freemium SaaS model** with a secondary B2B d
 
 ### Sprint 3 Features (carried forward)
 
-| Feature | Description |
-|---------|-------------|
-| **Offline-First Operation** | All CRUD operations work without internet; changes are queued and synced automatically on reconnection. |
-| **Optimistic UI Updates** | Local state updates immediately in the UI before the server confirms the operation, eliminating perceived latency. |
-| **Persistent Offline Queue** | A Hive-backed FIFO queue that survives app kills and drains in strict creation-before-update order on reconnection. |
-| **Two-Layer Cache (L1 + L2)** | In-memory LRU cache (L1) backed by Hive/SharedPreferences (L2) with per-resource TTLs and event-driven invalidation. |
-| **BQ Dashboard** | A dedicated screen displaying all Business Question cards, refreshed concurrently and computed on-device. |
-| **BQ Cache Service** | Persists API-computed BQ results with a 12-hour TTL, isolated under a dedicated key prefix. |
-| **Pipeline Latency Logger** | `PipelineLogger` singleton measuring ingestion, storage, processing, and computation stage durations for BQ1. |
-| **Usage Tracking Service** | Tracks screen views, alert responses, barcode vs. manual entry events, and feature access frequency. |
-| **Contextual Insight Card — BQ14** | Home screen card ("Oportunidad de Margen") that flags products with profit margin below 10%. |
-| **Anonymized Supplier Report — BQ11** | Category distribution computed without store-identifying fields, rendered as a pie chart on the Analytics screen. |
-| **Connectivity Banner** | Visual indicator shown to the user whenever the app is operating in offline mode. |
-| **Isolate-Based Aggregations** | CPU-intensive BQ computations run in separate Isolates via `compute()` to keep the UI thread at 60 fps. |
+| Feature | Description | BQ |
+|---------|-------------|----|
+| **Offline-First Operation** | All CRUD operations work without internet; changes are queued and synced automatically on reconnection. | — |
+| **Optimistic UI Updates** | Local state updates immediately in the UI before the server confirms the operation, eliminating perceived latency. | — |
+| **Persistent Offline Queue** | A Hive-backed FIFO queue that survives app kills and drains in strict creation-before-update order on reconnection. | — |
+| **Two-Layer Cache (L1 + L2)** | In-memory LRU cache (L1) backed by Hive/SharedPreferences (L2) with per-resource TTLs and event-driven invalidation. | — |
+| **BQ Dashboard** | A dedicated screen displaying all Business Question cards, refreshed concurrently and computed on-device. | — |
+| **BQ Cache Service** | Persists API-computed BQ results with a 12-hour TTL, isolated under a dedicated key prefix. | — |
+| **Pipeline Latency Logger** | `PipelineLogger` singleton measuring ingestion, storage, processing, and computation stage durations. | BQ1 |
+| **Usage Tracking Service** | Tracks screen views, alert responses, barcode vs. manual entry events, and feature access frequency. | BQ5, BQ7, BQ8 |
+| **Contextual Insight Card** | Home screen card ("Oportunidad de Margen") that flags products with profit margin below 10%. | BQ14 |
+| **Anonymized Supplier Report** | Category distribution computed without store-identifying fields, rendered as a pie chart. | BQ11 |
+| **Connectivity Banner** | Visual indicator shown to the user whenever the app is operating in offline mode. | — |
+| **Isolate-Based Aggregations** | CPU-intensive BQ computations run in separate Isolates via `compute()` to keep the UI thread at 60 fps. | BQ7, BQ8, BQ11 |
 
 ### Sprint 4 Features (new)
 
-| Feature | Description | Strategy |
-|---------|-------------|----------|
-| **Inventory Health Score** | A dedicated screen (`InventoryHealthScreen`) that presents a consolidated store health score derived from four concurrent Isolate analyses — dead stock, expiry risk, margin health, and category balance — running in parallel. Includes an animated score ring, per-card Isolate wall-clock timing footer, a parallel-vs-sequential speedup banner, and a copy-to-clipboard text report. | Multi-threading / Concurrency |
-| **Pinned Products** | Users can pin critical products directly from the product detail screen. The pinned state persists across app restarts via `LocalStoreService` and a dedicated Riverpod notifier. A pinned section at the top of the products screen surfaces the most important SKUs with zero navigation overhead. | Local Storage |
-| **Search History Cache** | Every product search of two or more characters is recorded with its timestamp and result count via `SearchHistoryCacheService`. The products screen surfaces the last 20 queries when the search field is empty, enabling one-tap replay of recent lookups and reducing repetitive navigation. | Caching |
+| Feature | Description | Strategy | BQ |
+|---------|-------------|----------|----|
+| **Inventory Health Score** | `InventoryHealthScreen` — consolidated store health score from four concurrent Isolate analyses (dead stock, expiry risk, margin health, category balance) running in parallel. Includes animated score ring, per-card wall-clock timing, parallel-vs-sequential speedup banner, and copy-to-clipboard report. | Multi-threading / Concurrency | BQ15 |
+| **Pinned Products** | Users pin critical products from the detail screen. Pinned state persists across restarts via `LocalStoreService` and a Riverpod notifier. A dedicated pinned section at the top of the product list requires zero navigation overhead. | Local Storage | BQ16 |
+| **Search History Cache** | Every search of ≥ 2 characters is recorded with its timestamp and result count via `SearchHistoryCacheService`. The last 20 queries appear when the search field is empty, enabling one-tap replay. | Caching | BQ17 |
+| **App Stability Tracker** | `CrashLogService` hooks into Flutter's `FlutterError.onError` and `PlatformDispatcher.instance.onError`, tagging each unhandled exception with the active screen name (from `ScreenTrackerMixin`). Results are persisted in SharedPreferences under `inventaria_crash_log_*` and surfaced in `AppStabilityCard`. | Telemetry / Analytics | BQ2 |
+| **Feature Request Collector** | `FeatureRequestService` presents a lightweight in-app feedback prompt after high-friction events (failed search with 0 results, manual correction, long BQ load). Users select from predefined tags or type a short request. Submissions are stored in SharedPreferences under `inventaria_feature_requests_*`, capped at 200 entries, and aggregated in `FeatureRequestCard`. | Analytics / UX | BQ10 |
 
 ---
 
@@ -303,17 +293,34 @@ The platform is designed around a **freemium SaaS model** with a secondary B2B d
 
 # 3. Business Questions (BQs)
 
+The BQs below follow the revised taxonomy. **Type 1** measures app telemetry. **Type 2** directly improves the individual user's daily experience and is surfaced within the app. **Type 3** analyses feature-level behaviour. **Type 4** derives anonymised business value from aggregate data. **Type\*** combines two or more of the above.
+
 ---
 
 ## 🟦 Flutter — BQs
+
+### Previously Delivered BQs (Sprint 3 — carried forward)
+
+| # | Business Question | Type | Data Source | Implementation |
+|---|-------------------|------|-------------|----------------|
+| BQ1 | What is the average processing latency between inventory event reception and database persistence in InventarIA? | 1 | `PipelineLogger` — in-memory stage records (ingestion → storage → processing → computation) | Results cached in `BQCacheService` (12 h TTL); rendered in `PipelineLatencyCard`. |
+| BQ3 | For a user receiving a low-stock alert, how many days pass before they restock the specific product? | 2 | `UsageTrackingService` — alert timestamps vs. product update timestamps | Surfaced per-product in the BQ dashboard, giving each user a personal restock-lag metric. |
+| BQ4 | For a user notified of a product nearing expiration, which items do they mark as prioritised for sale or removal in the app? | 2 | `InventoryAlert` (nearExpiry) + user actions on product detail screen | Displayed as an action list inside `ExpirationActionCard`; updates in real time as the user acts. |
+| BQ5 | Which screens or actions does a user engage with most during their peak business hours? | 2 | `ScreenTrackerMixin → UsageTrackingService.trackScreenView()` | Shown as a personalised hour-by-hour heatmap in `PeakActivityHoursCard`. |
+| BQ7 | How does the use of barcode scanning versus manual entry affect a user's inventory accuracy over the last 30 days? | 3 | Manual correction tracking events + scan screen events via `UsageTrackingService` | Aggregated in an Isolate via `DataProcessingService`; rendered in `ScanAccuracyCard`. |
+| BQ8 | Which analytical features (alerts, reports, recommendations) does a user access most in a week, and which do they rarely use? | 3 | `ScreenTrackerMixin` — events from analytics, BQ, and usage insight screens | Aggregated in `DataProcessingService`; rendered in `FeatureUsageCard`. |
+| BQ11 | What aggregated inventory and demand trends can be identified across similar stores that can be safely shared with suppliers? | 4 | `DataProcessingService` — category distribution with no store-identifying fields | Only category label, item count, and percentage are included — structurally anonymous; rendered as a pie chart on the Analytics screen. |
+| BQ14 | For users with frequent stock adjustments, which automated recommendations could reduce their manual corrections and increase workflow efficiency? | \* | Insight engine + product profit margin data | Flags products with margin < 10 % as a proactive "Oportunidad de Margen" card on the home screen, directly reducing downstream manual corrections. |
 
 ### Sprint 4 BQs (new)
 
 | # | Business Question | Type | Data Source | Justification |
 |---|-------------------|------|-------------|---------------|
-| BQ15 | What is the consolidated health score of the inventory across the four key risk dimensions — dead stock, expiry risk, margin health, and category balance? | Type 1 | `InventoryHealthService` — four `compute()` Isolates running in parallel over the local product catalog | Gives store owners a single, actionable number that summarizes inventory risk without requiring manual analysis across multiple screens. Computed on-device in parallel, making the result fast and independent of network availability. |
-| BQ16 | Which products does the user consider most operationally critical, and how does that set evolve over time? | Type 2 | `PinnedProductsNotifier` — the set of pinned product IDs persisted in `LocalStoreService` across sessions | Reveals which SKUs the owner monitors most closely. Pinning frequency and set composition over time directly inform personalized alert tuning and proactive restocking suggestions in future sprints. |
-| BQ17 | What are the most frequently repeated product searches, and do high-frequency searches correlate with low-stock or near-expiry alerts? | Type 2 | `SearchHistoryCacheService` — timestamped query log with per-query result counts, persisted in SharedPreferences | Identifies friction in product discovery. Queries that repeat with low result counts signal catalog gaps or naming inconsistencies. Cross-referencing with active alerts surfaces proactive restocking opportunities before a stockout occurs. |
+| BQ2 | Which app screens generate the most frequent crashes for a user during inventory updates? | 1 | `CrashLogService` — unhandled exceptions tagged with active screen name from `ScreenTrackerMixin`; stored in SharedPreferences `inventaria_crash_log_*` | Directly measures app telemetry. Identifying crash-prone screens allows developers to fix issues that affect stability and user satisfaction; surfaced in `AppStabilityCard`. |
+| BQ10 | Which new feature requests submitted by users in the past month are most commonly repeated across accounts? | 3 | `FeatureRequestService` — in-app feedback tags stored in SharedPreferences `inventaria_feature_requests_*`, capped at 200 entries; rendered in `FeatureRequestCard` | Identifies features that would benefit multiple users if implemented, guiding the product roadmap based on real usage patterns rather than assumptions. |
+| BQ15 | What is the consolidated health score of the inventory across the four key risk dimensions — dead stock, expiry risk, margin health, and category balance? | 1 | `InventoryHealthService` — four `compute()` Isolates running in parallel over the local product catalog | Gives store owners a single, actionable number summarising inventory risk without requiring manual cross-screen analysis. Computed entirely on-device and independent of network availability. |
+| BQ16 | Which products does the user consider most operationally critical, and how does that set evolve over time? | 2 | `PinnedProductsNotifier` — set of pinned product IDs persisted in `LocalStoreService` across sessions | Shows each user which SKUs they monitor most closely; pinning patterns over time inform personalised alert tuning and proactive restocking suggestions. |
+| BQ17 | What are the most frequently repeated product searches for a user, and do high-frequency searches correlate with low-stock or near-expiry alerts? | 2 | `SearchHistoryCacheService` — timestamped query log with per-query result counts, persisted in SharedPreferences | Surfaces friction in product discovery for each user. Repeated searches with low result counts signal catalogue gaps; cross-referencing with active alerts surfaces proactive restocking opportunities before a stockout occurs. |
 
 #### BQ15 — Inventory Health Score Detail
 
@@ -324,20 +331,24 @@ The platform is designed around a **freemium SaaS model** with a secondary B2B d
 | **Margin Health** | 25 % | Products whose profit margin falls below the minimum viable threshold |
 | **Category Balance** | 25 % | Evenness of stock distribution across product categories |
 
-Each dimension returns a score in [0, 100]. The final score is the equally weighted average of all four. `InventoryHealthScreen` displays this as an animated ring with a qualitative tier (Crítico / Atención / Bueno / Excelente) and per-card Isolate wall-clock times alongside a parallel-vs-sequential speedup ratio.
+Each dimension returns a score in [0, 100]. The final score is the equally weighted average of all four. `InventoryHealthScreen` displays this as an animated ring labelled Crítico / Atención / Bueno / Excelente, with per-card Isolate wall-clock times and a live parallel-vs-sequential speedup ratio.
 
-### Previously Delivered BQs (Sprint 3 — carried forward)
+#### BQ2 — App Stability Tracker Detail
 
-| # | Business Question |
-|---|-------------------|
-| BQ1 | Average latency between inventory event reception and database persistence. |
-| BQ3 | Days elapsed between a low-stock alert and the restock action. |
-| BQ4 | Which near-expiry products users prioritize for sale or removal. |
-| BQ5 | Screens and actions most visited during peak business hours. |
-| BQ7 | Impact of barcode scanning vs. manual entry on inventory accuracy over 30 days. |
-| BQ8 | Which analytics features are accessed most and least in a week. |
-| BQ11 | Aggregated demand trends shareable with suppliers without exposing store-identifying data. |
-| BQ14 | Automated margin recommendations to reduce manual correction frequency. |
+`CrashLogService` registers two global hooks at app startup:
+- `FlutterError.onError` — catches framework-level rendering and widget errors.
+- `PlatformDispatcher.instance.onError` — catches unhandled Dart async exceptions.
+
+Each caught event is tagged with the screen name held by `ScreenTrackerMixin` at the moment of the error, the exception type, and an ISO-8601 timestamp. Events are persisted in SharedPreferences under `inventaria_crash_log_*` (capped at 500 entries; oldest evicted). `AppStabilityCard` aggregates the log by screen name and renders a ranked list of crash-prone screens alongside a 7-day trend sparkline, making the data directly actionable for developers and visible to power users in a diagnostic mode.
+
+#### BQ10 — Feature Request Collector Detail
+
+`FeatureRequestService` triggers a non-intrusive bottom-sheet prompt after three specific high-friction events:
+- A product search returning 0 results.
+- A manual inventory correction of more than 10 units.
+- A BQ card that takes longer than 3 s to load.
+
+The prompt presents 6 predefined tags (e.g., "Bulk import", "Export to PDF", "Multi-store view") plus a free-text field capped at 80 characters. Each submission is stored as a JSON entry under `inventaria_feature_requests_*` with its tag, optional text, timestamp, and session ID. `FeatureRequestCard` aggregates entries by tag frequency over a rolling 30-day window and displays the top 5 most-requested features, making the data visible in the BQ dashboard.
 
 ---
 
@@ -379,19 +390,21 @@ Both platforms maintain the **Offline-First** strategy established in Sprint 3.
 
 ### Sprint 4 Extension
 
-| Feature | Offline Behavior |
-|---------|-----------------|
-| **Inventory Health Score** | Reads exclusively from the Hive `api_cache` L2 layer. If the cache is warm, the full four-Isolate analysis runs with zero network dependency. If the cache is cold, the screen presents an empty state prompting the user to sync first. |
+| Feature | Offline Behaviour |
+|---------|------------------|
+| **Inventory Health Score** | Reads exclusively from the Hive `api_cache` L2 layer. If the cache is warm, the full four-Isolate analysis runs with zero network dependency. If cold, the screen presents an empty state prompting the user to sync first. |
 | **Pinned Products** | All reads and writes go directly to SharedPreferences via `LocalStoreService`. No network dependency at any point. Toggle operations take effect instantly and are persisted before the frame completes. |
 | **Search History Cache** | All reads and writes go directly to SharedPreferences via `SearchHistoryCacheService`. Searches are recorded and the recent-queries list is displayed entirely offline. |
+| **App Stability Tracker** | `CrashLogService` writes exclusively to SharedPreferences. All crash events are captured and persisted offline; no network dependency at any point. `AppStabilityCard` reads from the local log and renders without an API call. |
+| **Feature Request Collector** | `FeatureRequestService` writes exclusively to SharedPreferences. Submissions are stored locally and aggregated on-device. No network dependency; the feature works identically offline and online. |
 
 ### Covered Scenarios
 
-| Scenario | Behavior |
-|----------|----------|
-| **No internet** | Health Score uses locally cached products; Pinned Products and Search History operate normally from SharedPreferences. Connectivity banner is displayed. Pending CRUD operations remain queued in Hive. |
+| Scenario | Behaviour |
+|----------|-----------|
+| **No internet** | Health Score uses locally cached products; Pinned Products, Search History, Crash Log, and Feature Requests operate normally from SharedPreferences. Connectivity banner is displayed. Pending CRUD operations remain queued in Hive. |
 | **Intermittent connection** | `offlineQueueWatcherProvider` detects reconnection and drains the FIFO queue in creation-before-update order. After a successful sync, affected cache keys are invalidated and the Health Score can be recalculated with fresh data. |
-| **Data conflicts** | Last Write Wins (LWW) by timestamp. The server is the source of truth for product data. Pinned Products and Search History are purely local and never subject to server-side conflicts. |
+| **Data conflicts** | Last Write Wins (LWW) by timestamp. The server is the source of truth for product data. All Sprint 4 local-only stores (Pinned, Search History, Crash Log, Feature Requests) are never subject to server-side conflicts. |
 
 ---
 
@@ -420,15 +433,13 @@ The UI shows a **global banner** (`NetworkMonitor.shared.isConnected`) and, on p
 
 | Mechanism | Library | Use Case | Justification |
 |-----------|---------|----------|---------------|
-| **Hive** | `hive_flutter` | Structured API cache + offline queue | Fast binary I/O; ideal for serialized objects requiring key-based access |
-| **SharedPreferences** | `shared_preferences` | JWT token, audit trail, BQ results, pinned products, search history | O(1) exact-key access; optimal for flat, small data without query needs |
+| **Hive** | `hive_flutter` | Structured API cache + offline queue | Fast binary I/O; ideal for serialised objects requiring key-based access |
+| **SharedPreferences** | `shared_preferences` | JWT token, audit trail, BQ results, pinned products, search history, crash log, feature requests | O(1) exact-key access; optimal for flat, small data without query needs |
 | **cached_network_image** | `cached_network_image` | Product images | Automatic OS-native LRU disk cache with HTTP cache header support |
 
 ### Sprint 4 — Pinned Products (`LocalStoreService`)
 
-`LocalStoreService` is a thin, purpose-built abstraction over SharedPreferences that encapsulates JSON serialization, enforces a consistent key-prefix convention (`inventaria_local_store_v1_`), and exposes typed read/write/delete operations. This design prevents key collisions with other SharedPreferences consumers in the app and makes the storage layer independently testable.
-
-`PinnedProductsNotifier`, registered as an `AsyncNotifierProvider` via Riverpod, owns the in-memory set of pinned product IDs and coordinates all state transitions with the persistence layer. When the user toggles a product pin, the notifier applies the change optimistically to the in-memory set and then persists the updated set to SharedPreferences before returning. On cold start, the notifier hydrates its state from disk before the first frame, ensuring the pinned section is populated without a loading flash.
+`LocalStoreService` is a thin, purpose-built abstraction over SharedPreferences that encapsulates JSON serialisation, enforces a consistent key-prefix convention (`inventaria_local_store_v1_`), and exposes typed read/write/delete operations. This design prevents key collisions and makes the storage layer independently testable. `PinnedProductsNotifier` (an `AsyncNotifierProvider` via Riverpod) hydrates its state from disk before the first frame and applies changes optimistically before persisting.
 
 ### Persisted Data Summary
 
@@ -441,9 +452,11 @@ The UI shows a **global banner** (`NetworkMonitor.shared.isConnected`) and, on p
 | Audit trail | SharedPreferences | Disk | JSON array capped at 1,000 events |
 | **Pinned Products** | SharedPreferences `inventaria_local_store_v1_*` | Disk — survives kill | Small JSON set; must persist across restarts and process kills |
 | **Search History** | SharedPreferences `inventaria_search_history_*` | Disk | Timestamped query log; capped at 20 entries, oldest evicted automatically |
+| **Crash Log** | SharedPreferences `inventaria_crash_log_*` | Disk | Exception log tagged with screen name; capped at 500 entries |
+| **Feature Requests** | SharedPreferences `inventaria_feature_requests_*` | Disk | Timestamped tag submissions; capped at 200 entries, 30-day rolling window |
 | Product images | `cached_network_image` | Disk | Automatic LRU; 800×800 px limit |
 
-Both `LocalStoreService` and `SearchHistoryCacheService` are initialized at app startup in `main.dart`, before the widget tree is mounted.
+`LocalStoreService`, `SearchHistoryCacheService`, `CrashLogService`, and `FeatureRequestService` are all initialised in `main.dart` before the widget tree is mounted.
 
 ---
 
@@ -458,7 +471,7 @@ Both `LocalStoreService` and `SearchHistoryCacheService` are initialized at app 
 | **`UserDefaults` via `LocalKeyValueStore`** | Preferences and flags |
 | **`URLCache`** | Backend HTTP responses |
 
-SwiftData is used for structured relational data (catalog, count sessions). The actor-based JSON stores for Sprint 4 features provide thread-safe, fully offline persistence for shrinkage entries and purchase orders without requiring a full relational schema.
+SwiftData handles structured relational data. The actor-based JSON stores for Sprint 4 provide thread-safe, fully offline persistence for shrinkage entries and purchase orders without a relational schema.
 
 ---
 
@@ -468,8 +481,6 @@ SwiftData is used for structured relational data (catalog, count sessions). The 
 
 ## 🟦 Flutter — Concurrency
 
-Flutter manages concurrency through three complementary mechanisms. No Isolate shares heap memory with another — communication happens exclusively via message passing with serialized data.
-
 | Mechanism | When Used |
 |-----------|-----------|
 | `async/await` | All I/O operations — network, Hive, SharedPreferences |
@@ -478,9 +489,7 @@ Flutter manages concurrency through three complementary mechanisms. No Isolate s
 
 ### Sprint 4 — Inventory Health Score via Isolates
 
-`InventoryHealthService` defines four **top-level functions** — a requirement for `compute()`, which cannot capture closures — each responsible for one health dimension. The orchestration layer in `inventoryHealthProvider` fires all four `compute()` calls simultaneously and awaits their results with `Future.wait()`. Total wall-clock time equals the duration of the slowest analysis rather than their sum.
-
-Every `HealthCard` records its own wall-clock time using a `Stopwatch`. The `_ConcurrencyBanner` widget then computes the sequential sum and compares it to the actual parallel total, displaying both values and their ratio as a live speedup metric observable by the user.
+`InventoryHealthService` defines four **top-level functions** — a requirement for `compute()` — each responsible for one health dimension. The orchestration layer in `inventoryHealthProvider` fires all four `compute()` calls simultaneously and awaits their results with `Future.wait()`. Total wall-clock time equals the slowest analysis rather than their sum. Every `HealthCard` records its own elapsed time; the `_ConcurrencyBanner` widget renders both values and their speedup ratio as a live metric.
 
 ### Use Cases Summary
 
@@ -488,10 +497,12 @@ Every `HealthCard` records its own wall-clock time using a `Stopwatch`. The `_Co
 |-----------|-----------|
 | REST API calls | `async/await` |
 | Hive read/write (queue, cache) | `async/await` |
-| SharedPreferences read/write | `async/await` |
+| SharedPreferences read/write (all local stores) | `async/await` |
 | Stock aggregation by category | `compute()` → Isolate |
 | Category distribution (BQ11) | `compute()` → Isolate |
 | Near-expiry product scan | `compute()` → Isolate |
+| Crash log aggregation (BQ2) | `compute()` → Isolate |
+| Feature request frequency aggregation (BQ10) | `compute()` → Isolate |
 | **Dead Stock analysis (BQ15)** | `compute()` → Isolate |
 | **Expiry Risk analysis (BQ15)** | `compute()` → Isolate |
 | **Margin Health analysis (BQ15)** | `compute()` → Isolate |
@@ -516,8 +527,6 @@ Every `HealthCard` records its own wall-clock time using a `Stopwatch`. The `_Co
 | `DispatchQueue.global(qos:)` | Vision OCR and image processing |
 | `AsyncStream` | `ConnectivityService.onTransition` |
 
-The `actor` keyword guarantees data-race-free access to `WasteStore` and `PurchaseOrderStore`. `withTaskGroup` in `StockCountService.reconcile` fans out the physical-count reconciliation by category in parallel, ensuring BQ9 computations complete in wall-clock time proportional to the slowest category rather than their sum.
-
 ---
 
 # 7. Cache Strategy
@@ -528,11 +537,11 @@ The `actor` keyword guarantees data-race-free access to `WasteStore` and `Purcha
 
 ### Architecture Overview
 
-The app implements a **Cache-Aside** pattern with two physical layers. Cache-Aside was chosen over Read-Through because it gives granular, event-driven invalidation control: after any successful write, only the specific affected key is evicted — no full cache purge is needed, and unrelated cached data remains valid.
+The app implements a **Cache-Aside** pattern with two physical layers. After any successful write, only the specific affected key is evicted — no full cache purge is needed, and unrelated cached data remains valid.
 
 ### L1 — In-Memory LRU Cache
 
-Built with a `LinkedHashMap` from `dart:collection`. Marking an entry as recently used removes and re-inserts it at the tail in amortized O(1). The eviction candidate is always the head — the entry that has gone longest without access.
+Built with a `LinkedHashMap` from `dart:collection`. Marking an entry as recently used removes and re-inserts it at the tail in amortised O(1). The eviction candidate is always the head.
 
 | Parameter | Value |
 |-----------|-------|
@@ -551,9 +560,7 @@ Built with a `LinkedHashMap` from `dart:collection`. Marking an entry as recentl
 
 ### Sprint 4 — Search History Cache (`SearchHistoryCacheService`)
 
-`SearchHistoryCacheService` is a dedicated SharedPreferences-backed store that records every product search of two or more characters. Each entry captures the raw query string, the ISO-8601 timestamp, and the number of results returned. The service maintains a rolling window of the 20 most recent entries; when a new search is added and the cap is reached, the oldest entry is automatically evicted. All reads and writes are O(1) over the fixed-size list.
-
-On the products screen, the service is consulted whenever the search field is empty, rendering a "recent searches" section with one-tap replay of any past query.
+Records every search of ≥ 2 characters with its ISO-8601 timestamp and result count. Rolling window of 20 entries; oldest evicted on cap. Rendered as a "recent searches" section when the search field is empty; each tap reproduces the original result in milliseconds with no API call.
 
 ### TTL by Resource Type
 
@@ -563,12 +570,14 @@ On the products screen, the service is consulted whenever the search field is em
 | Alerts | 3 minutes | Time-sensitive; requires high freshness |
 | Dashboard | 10 minutes | Aggregated; changes less frequently |
 | BQ results | 12 hours | Computationally expensive; recalculated sparingly |
-| **Search History** | No TTL — cap of 20 entries | Behavioral log; entries never expire but oldest is evicted when the cap is reached |
-| **Inventory Health Score** | Recomputed on demand | Analysis always runs on the cached product data; no separate TTL needed |
+| **Search History** | No TTL — cap of 20 entries | Behavioural log; entries never expire, oldest evicted on cap |
+| **Crash Log** | No TTL — cap of 500 entries | Telemetry log; rolling window, oldest evicted on cap |
+| **Feature Requests** | 30-day rolling window — cap of 200 entries | Feedback log; entries older than 30 days excluded from aggregation |
+| **Inventory Health Score** | Recomputed on demand | Always runs on the cached product data; no separate TTL needed |
 
 ### Cache Invalidation
 
-Invalidation is **event-driven**: after any successful write, `InventoryNotifier` evicts only the specific key affected (e.g., `CacheKeys.products`). Unrelated cached data remains valid, and no unnecessary API calls are triggered.
+Invalidation is **event-driven**: after any successful write, `InventoryNotifier` evicts only the specific key affected (e.g., `CacheKeys.products`). Sprint 4 local-only stores (Pinned Products, Search History, Crash Log, Feature Requests) are write-through stores with no concept of staleness and require no invalidation logic.
 
 ---
 
@@ -585,7 +594,7 @@ Invalidation is **event-driven**: after any successful write, `InventoryNotifier
 
 ### Cache Invalidation
 
-The BQ10 cache uses a **fingerprint-based invalidation** strategy: the cache key encodes the dataset signature (`count + lastTimestamp + windowDays`), so any new shrinkage entry produces a different key and automatically bypasses the stale result. Explicit invalidation is also triggered on write via `WasteStore`, giving two complementary safety nets. The `fromCache` flag exposed in `WasteReportCard` makes cache behavior transparent to developers during testing.
+The BQ10 cache uses a **fingerprint-based** strategy: the cache key encodes the dataset signature (`count + lastTimestamp + windowDays`), so any new shrinkage entry produces a different key and automatically bypasses the stale result. Explicit invalidation is also triggered on write via `WasteStore`, providing two complementary safety nets.
 
 ---
 
@@ -601,11 +610,11 @@ Profiling tool: **Flutter DevTools — Performance tab** (frame timeline + widge
 
 ### Optimization 1 — Scoping the Animated Rebuild to the Score Ring
 
-**Before:** The entire content of `InventoryHealthScreen` — including all four `HealthCard` widgets, the concurrency banner, the status chips, and the section header — was nested inside a single `AnimatedBuilder` keyed to the ring animation controller. Because `AnimatedBuilder` marks its entire subtree as dirty on every tick, the framework rebuilt all of those widgets at 60 fps for the full 1,200 ms duration of the animation, regardless of whether they depended on the animation value at all.
+**Before:** The entire content of `InventoryHealthScreen` — all four `HealthCard` widgets, the concurrency banner, the status chips, and the section header — was nested inside a single `AnimatedBuilder` keyed to the ring animation controller. `AnimatedBuilder` marks its entire subtree as dirty on every tick, rebuilding every widget at 60 fps for the full 1,200 ms duration, regardless of whether they depended on the animation value.
 
 > *(Profiler — before: frame build times 18–22 ms during animation)*
 
-**After:** The `AnimatedBuilder` scope was narrowed to only the `_ScoreRing` widget, which is the sole consumer of the animation's interpolated value. The outer `ListView` is wrapped in a simple `Opacity` and `Transform.translate` that sample the animation value once per frame without triggering a full subtree rebuild. Child widgets that do not depend on the animation — the cards, the banner, the chips — are built exactly once and remain stable for the lifetime of the screen.
+**After:** The `AnimatedBuilder` scope was narrowed to only `_ScoreRing`, the sole consumer of the animation's interpolated value. The outer `ListView` is wrapped in `Opacity` and `Transform.translate`, which sample the value once per frame without triggering a full subtree rebuild. Non-animation-dependent widgets are built exactly once.
 
 > *(Profiler — after: frame build times 7–10 ms during animation, zero jank frames in a 30-second session)*
 
@@ -613,21 +622,21 @@ Profiling tool: **Flutter DevTools — Performance tab** (frame timeline + widge
 
 ### Optimization 2 — Decoupling Card Progress Bars from the Global Animation Controller
 
-**Before:** Each `HealthCard` subscribed to the global ring animation controller via its own `AnimatedBuilder` to drive the `LinearProgressIndicator`. This created four additional listeners on the same controller, causing four additional subtree rebuilds on every animation tick for the full 1,200 ms — even after the ring had finished animating and the progress bars had reached their final values.
+**Before:** Each `HealthCard` subscribed to the global ring animation controller via its own `AnimatedBuilder` to drive its `LinearProgressIndicator`. This created four additional listeners triggering four additional subtree rebuilds on every tick for the full 1,200 ms — even after the progress bars had reached their final values.
 
 > *(Profiler — before: widget rebuild count for `_HealthCard` subtrees during animation)*
 
-**After:** Each progress bar is driven by an independent `TweenAnimationBuilder<double>` with its own 850 ms duration and `easeOutCubic` curve. Once the tween completes, the builder is garbage-collected and no further rebuilds occur for that widget. The four cards now animate staggered and independently, each ceasing to consume rebuild budget the moment its own animation ends.
+**After:** Each progress bar is driven by an independent `TweenAnimationBuilder<double>` with its own 850 ms duration and `easeOutCubic` curve. Once the tween completes, the builder is garbage-collected. Each card ceases to consume rebuild budget the moment its own animation ends.
 
-> *(Profiler — after: widget rebuild count reduced to 51 rebuilds per card, each scoped to a single widget)*
+> *(Profiler — after: rebuild count reduced to 51 per card, each scoped to a single widget)*
 
 ---
 
 ### Optimization 3 — `const` Constructors for Statically Configured Sub-widgets
 
-**Before:** Several internal widgets — `_AmbientGlow`, `_StatusPill`, `_MetricTile`, and `_StatusChip` — were instantiated with `new` at every parent rebuild. Because their properties are fixed at construction time and never change during the screen's lifetime, this caused the Flutter element tree to diff them on every rebuild unnecessarily.
+**Before:** `_AmbientGlow`, `_StatusPill`, `_MetricTile`, and `_StatusChip` were instantiated with `new` at every parent rebuild. Their properties are fixed at construction time and never change, so the element tree diffed them on every rebuild unnecessarily.
 
-**After:** All widgets whose properties are fixed at build time are declared with `const` constructors and instantiated with the `const` keyword. Flutter skips the element tree diff entirely for these subtrees, treating them as immutable nodes that can never change. This is the lowest-cost optimization available — it requires no architectural change and is enforced at compile time.
+**After:** All fixed-property widgets are declared with `const` constructors. Flutter skips the element tree diff entirely for these subtrees, treating them as immutable nodes — the lowest-cost optimisation available, enforced at compile time.
 
 > *(Profiler — after: element tree diff time for `_ConcurrencyBanner` and status chip row reduced from ~0.8 ms to ~0.1 ms per rebuild)*
 
@@ -641,10 +650,9 @@ Profiling tool: **Xcode Instruments** (Time Profiler + Allocations), 10-second r
 
 ### Optimization A — Cached `NumberFormatter`
 
-**Hot-path:** Every `ProductRow`, every BQ cell, and every total reuses `Double.currencyFormatted` and `Int.formatted`. Each call was **instantiating a new `NumberFormatter`** — expensive because it internally loads ICU/`Locale`.
+**Hot-path:** Every `ProductRow`, BQ cell, and total reuses `Double.currencyFormatted`. Each call instantiated a new `NumberFormatter`, which internally loads ICU/`Locale`.
 
-**Before** (`Utils/Extensions.swift`):
-
+**Before:**
 ```swift
 extension Double {
     var currencyFormatted: String {
@@ -659,7 +667,6 @@ extension Double {
 ```
 
 **After:**
-
 ```swift
 private enum SharedFormatters {
     static let copCurrency: NumberFormatter = {
@@ -685,18 +692,15 @@ extension Double {
 }
 ```
 
-**Result:**
-- `NumberFormatter` allocations in the catalog (200 products): **~600 → 2** per full scroll.
-- Catalog list render time: **−18 %** (Time Profiler).
+**Result:** `NumberFormatter` allocations over 200 products: **~600 → 2** per full scroll. Catalog render time: **−18 %**.
 
 ---
 
 ### Optimization B — `LazyVStack` + Stable `id:` in BQs
 
-**Hot-path:** `BusinessQuestionsView` mounted all cards with a flat `VStack` inside the `ScrollView` → SwiftUI evaluated the body of **every** card even if it was off-screen.
+**Hot-path:** `BusinessQuestionsView` used a flat `VStack`, causing SwiftUI to evaluate the body of every card even when off-screen.
 
 **Before:**
-
 ```swift
 ScrollView {
     VStack(spacing: 20) {
@@ -708,7 +712,6 @@ ScrollView {
 ```
 
 **After:**
-
 ```swift
 ScrollView {
     LazyVStack(spacing: 20) {
@@ -719,26 +722,22 @@ ScrollView {
 }
 ```
 
-**Result:**
-- Dashboard appearance time: **~420 ms → ~190 ms** on iPhone 12.
-- CPU during scroll: **−35 %** (Time Profiler, main thread).
+**Result:** Dashboard appearance time: **~420 ms → ~190 ms** on iPhone 12. CPU during scroll: **−35 %**.
 
 ---
 
 ### Optimization C — Memoized `filteredProducts`
 
-**Hot-path:** `InventoryView` filters `products` by search-text on every keystroke over all products.
+**Hot-path:** `InventoryView` recomputed the full filter over all products on every keystroke.
 
 **Before:**
-
 ```swift
 var filteredProducts: [Product] {
     products.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
 }
 ```
 
-**After** (lowercased prefix + cache):
-
+**After:**
 ```swift
 @State private var cachedLowercaseNames: [UUID: String] = [:]
 
@@ -751,15 +750,13 @@ var filteredProducts: [Product] {
 }
 ```
 
-**Result:**
-- Per-keystroke filtering over 200 products: **~22 ms → ~4 ms**.
-- No perceptible lag while typing.
+**Result:** Per-keystroke filtering over 200 products: **~22 ms → ~4 ms**. No perceptible lag while typing.
 
 ### How We Profiled (iOS)
 
 1. Open Xcode → **Product → Profile** (`⌘I`).
 2. Select **Time Profiler** for CPU and **Allocations** for memory.
-3. For each optimization: record 10 s navigating the relevant flow (scroll catalog / open BQs / type in search), review the call tree filtered by the `InventarIA` module, note `Self %` and `Allocations` before. Apply the change, repeat, and compare.
+3. Record 10 s per flow (scroll catalog / open BQs / type in search). Review the call tree filtered by the `InventarIA` module; note `Self %` and `Allocations` before and after each change.
 4. Captures saved in `docs/sprint4/profiling/{a,b,c}-{before,after}.png`.
 
 ---
